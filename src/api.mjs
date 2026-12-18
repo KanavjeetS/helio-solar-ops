@@ -1,0 +1,213 @@
+import {
+  ROLES,
+  OUTCOMES,
+  check,
+  DomainError,
+  principal,
+  graph,
+  snapshot,
+} from "./ontology.mjs";
+import { history, change, digest } from "./ledger.mjs";
+import { monitor, intervalAnswer } from "./monitor.mjs";
+import { ask } from "./assistant.mjs";
+
+const headers = {
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+  "cache-control": "no-store",
+  "content-security-policy":
+    "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'",
+  "permissions-policy": "geolocation=(), microphone=(), camera=()",
+};
+const json = (v, status = 200) => Response.json(v, { status, headers });
+export async function identify(request, env) {
+  if (env.sandbox === true) {
+    const role = request.headers.get("x-demo-role") ?? "operator";
+    return principal(
+      "demo." + role,
+      role,
+      role === "technician" && request.headers.get("x-demo-plant") === "A"
+        ? ["A"]
+        : undefined,
+    );
+  }
+  const auth = request.headers.get("authorization") ?? "";
+  check(
+    /^Bearer [a-zA-Z0-9_.-]{32,200}$/.test(auth),
+    401,
+    "Sign in with your assigned access token.",
+  );
+  const key = await digest(auth.slice(7));
+  const entry = env.principals?.[key];
+  check(entry, 401, "Invalid or expired access token.");
+  return principal(entry.id, entry.role, entry.sites);
+}
+export async function handle(request, env) {
+  try {
+    const url = new URL(request.url),
+      path = url.pathname;
+    if (request.method === "GET") {
+      if (path === "/healthz") return json({ ok: true });
+      if (path === "/readyz") {
+        check(
+          env.timeline?.source === env.data.source &&
+            env.timeline?.policy === env.data.policy,
+          503,
+          "Snapshot unavailable",
+        );
+        await Promise.all(
+          Object.keys(env.data.plants).map((site) => env.store.rows(site)),
+        );
+        return json({ ready: true });
+      }
+      const file = env.files.get(path);
+      if (file)
+        return new Response(file.content, {
+          headers: { ...headers, "content-type": file.type },
+        });
+    }
+    if (path === "/ingest/v1/interval") {
+      check(env.sandbox === false && env.feed, 404, "Collector disabled");
+      check(request.method === "POST", 405, "POST required");
+      check(!request.headers.has("origin"), 403, "Machine endpoint only");
+      check(
+        request.headers.get("content-type")?.split(";")[0] ===
+          "application/json",
+        415,
+        "JSON required",
+      );
+      const raw = await request.text();
+      check(
+        new TextEncoder().encode(raw).length <= 4096,
+        413,
+        "Request too large",
+      );
+      const receipt = env.feed.receive(request.headers, raw);
+      return json(receipt, receipt.duplicate ? 200 : 201);
+    }
+    check(path.startsWith("/api/"), 404, "Page not found");
+    check(["GET", "POST"].includes(request.method), 405, "Method not allowed");
+    check(
+      request.headers.get("sec-fetch-site") !== "cross-site",
+      403,
+      "Cross-site request refused",
+    );
+    const user = await identify(request, env);
+    const data = env.data,
+      dates = Object.keys(data.days).sort(),
+      q = url.searchParams;
+    const day =
+      q.get("day") ??
+      (dates.includes("2020-06-07") ? "2020-06-07" : dates.at(-1));
+    const site = q.get("site") ?? "all",
+      threshold = Number(q.get("threshold") ?? 70);
+    if (request.method === "GET") {
+      if (path === "/api/monitor")
+        return json(
+          await monitor(env, user, site, day, q.get("source") ?? "recorded"),
+        );
+      const events = await history(env.store, user);
+      if (path === "/api/graph")
+        return json(graph(data, user, day, events, threshold, site));
+      if (path === "/api/ledger") {
+        const rows = events
+          .map(
+            ({
+              day,
+              review,
+              action,
+              site,
+              status,
+              at,
+              hash,
+              seq,
+              previous,
+              role,
+              outcome,
+              note,
+              actor,
+              assets,
+            }) => ({
+              day,
+              review,
+              action,
+              site,
+              status,
+              at,
+              hash,
+              seq,
+              previous,
+              role,
+              outcome,
+              assets,
+              ...(user.role === "viewer" ? {} : { actor, note }),
+            }),
+          )
+          .sort((a, b) => b.at.localeCompare(a.at));
+        return json({ verified: true, rows });
+      }
+      if (path === "/api/view") {
+        const state = snapshot(data, user, day, events, threshold, site);
+        const trend = dates
+          .filter((d) => d <= day)
+          .slice(-7)
+          .map((d) => snapshot(data, user, d, [], threshold, site).summary);
+        return json({
+          ...state,
+          user,
+          feeds: user.sites.filter((s) => env.feed?.sites?.[s]),
+          dates,
+          trend,
+          outcomes: OUTCOMES,
+          sandbox: env.sandbox === true,
+          roles: env.sandbox === true ? Object.keys(ROLES) : [],
+          model: env.model ? "Configured" : "Rules",
+        });
+      }
+    } else {
+      check(
+        request.headers.get("content-type")?.split(";")[0] ===
+          "application/json",
+        415,
+        "JSON required",
+      );
+      check(
+        Number(request.headers.get("content-length") ?? 0) <= 4096,
+        413,
+        "Request too large",
+      );
+      const raw = await request.text();
+      check(raw.length <= 4096, 413, "Request too large");
+      let body;
+      try {
+        body = JSON.parse(raw);
+      } catch {
+        throw new DomainError(400, "Malformed JSON");
+      }
+      check(body && typeof body === "object" && !Array.isArray(body));
+      if (path === "/api/decide")
+        return json(await change(data, env.store, user, body));
+      if (path === "/api/ask") {
+        const interval = await intervalAnswer(env, user, body);
+        if (interval) return json(interval);
+        return json(
+          await ask(
+            data,
+            user,
+            await history(env.store, user),
+            body,
+            env.model,
+          ),
+        );
+      }
+    }
+    throw new DomainError(404, "Unknown endpoint");
+  } catch (e) {
+    if (e instanceof DomainError) return json({ error: e.message }, e.status);
+    console.error("helio_request_failed", e?.name ?? "Unknown");
+    return json(
+      { error: "Service unavailable. No change was confirmed." },
+      503,
+    );
+  }
+}
