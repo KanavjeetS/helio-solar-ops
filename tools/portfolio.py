@@ -9,13 +9,14 @@ INCLUDE = (
     ".github/workflows/*.yml", ".dockerignore", ".env.example", ".gitattributes", ".gitignore",
     "Dockerfile", "compose.yaml", "package.json", "*.md", "docs/*.md",
     "src/*.mjs", "src/schema.sql", "web/app.js", "web/index.html", "web/style.css",
-    "web/inter.woff2", "web/inter-license.txt", "tests/*.test.mjs", "tests/test_ingest.py", "tests/browser_smoke.py", "docs/dashboard.png",
+    "web/inter.woff2", "web/inter-license.txt", "tests/*.test.mjs", "tests/test_ingest.py", "tests/test_pvdaq.py", "tests/browser_smoke.py", "docs/dashboard.png",
     "tools/*.py", "tools/*.mjs", "model/*.py", "model/requirements.txt",
     "vendor/openfoundry/*.ts", "vendor/openfoundry/engine.mjs", "vendor/openfoundry/LICENSE",
     "vendor/openfoundry/NOTICE.md", "vendor/openfoundry/SHA256SUMS",
     "tests/operator-cases.json", "tests/oracle.json", "docs/replay-report.json", "docs/evaluation.json",
     "docs/paraphrases.json", "docs/acceptance.json", "docs/acceptance-model.json", "docs/baseline.json",
     "docs/external.json", "docs/field-study.json", "docs/review-packet.json", "docs/stress.json",
+    "docs/shadow.json", "docs/pvdaq.json",
     "docs/load.json", "docs/load-before.json"
 )
 

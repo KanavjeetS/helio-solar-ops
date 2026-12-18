@@ -1,10 +1,12 @@
-# Helio 1.2 · Solar operations evaluation
+# Helio 1.3 · Solar operations evaluation
 
-18 December 2026 · Two Indian solar plants · Historical pilot
+18 December 2026 · Two Indian plants and a Maryland array · Historical pilot
 
 **Use this release for supervised demonstrations and shadow evaluation.** Keep automated dispatch disabled. The original two plants lack verified fault tickets. The maintenance screens produce candidates for human review. Actual fault precision, recall, technician time saved and recovered energy remain unknown.
 
-## What changed for an operator
+**Version 1.3 adds a [read-only plant check](#moderate-loss-check).** A sustained 20% reduction can leave every inverter looking normal against peers. The check compares the full plant with a local sunlight reference. It leaves the existing alert logic, action permissions and daily review count unchanged.
+
+## What changed for an operator in 1.2
 
 Leave 7 June selected. Asking for Plant B generation on 6 June used to return 115,632.19 kWh, the value for the displayed day. The revised handler returns **128,782.96 kWh**, says which day it used and cites 22 generation records covering 2,112 readings. The estimate assumes each AC observation represents a 15-minute mean in kW. It is unsuitable for billing.
 
@@ -21,9 +23,9 @@ On 2 June at 12:30 IST, the same plant reported zero across all 22 devices. The 
 
 ## Answer evaluation
 
-The same request harness called the service handler in the previous release and this release. The earlier code corresponds to GitHub commit `ac6cb79703d5ee58ba8e215ef80f2b3ed877838f`, with its original timeline. All three runs use the same fixture hashes in their reports. The comparison targets the defects from the review. Most prompts are generated variants. Treat this suite as development regression coverage. No independent customer questions were available.
+The same request harness called the service handler at the original baseline and in releases 1.2 and 1.3. The earlier code corresponds to GitHub commit `ac6cb79703d5ee58ba8e215ef80f2b3ed877838f`, with its original timeline. All three runs use the same fixture hashes in their reports. The comparison targets the defects from the review. Most prompts are generated variants. Treat this suite as development regression coverage. No independent customer questions were available.
 
-| Cases | Count | Prior release, rules | Current rules | Local Qwen configured |
+| Cases | Count | Baseline, rules | Current rules | Local Qwen configured |
 | --- | ---: | ---: | ---: | ---: |
 | Daily generation by plant | 70 | 0 | 70 | 70 |
 | Daily generation by inverter | 68 | 2 | 68 | 68 |
@@ -47,7 +49,7 @@ Sixteen of the old 47 review groups lacked a simultaneous hour across all episod
 
 **Plant-wide checks.** The conversion screen learns a simple irradiance factor per site from full-coverage samples on 15–21 May. It becomes available on 22 May. Zero-count checks operate from day one. Nine all-zero intervals under sufficient sunlight formed seven distinct alert starts. Check starts are separate from the official peer review queue. The screen shares the existing plant measurements and cannot independently confirm a shutdown.
 
-### Controlled stress test
+### Controlled stress test for the existing alerts
 
 After calibration, select complete, bright, non-overlapping one-hour blocks with no zero device and an aggregate within 70–130% of the fitted reference on all four samples. Divide the observed power equally among 22 synthetic devices before applying a disturbance. The observed irradiance and aggregate shape are retained. Each row reuses the same 153 blocks, 150 from A and only three from B. They are correlated examples with severe site imbalance. No field prevalence can be inferred.
 
@@ -62,6 +64,34 @@ After calibration, select complete, bright, non-overlapping one-hour blocks with
 | Equal-output controls, gaps, missing sun, darkness, one transient device drop | 0 | 0 | Each control had 153 trials |
 
 A first run missed every 50% reduction. A four-sample advisory below 60% of the irradiance reference was added after inspecting those results. These scenarios therefore measure regression behavior after tuning. The original unmodified windows include one peer alert with no independent label. Avoid optimizing away moderate-loss misses without reliable curtailment records, equipment ratings, sensor checks and a costed false-alert budget.
+
+### Moderate-loss check
+
+For each eligible hour run a control and a paired trial with AC power multiplied by 0.8 for all four readings. Count an improvement only if the control was quiet and the changed copy triggered a signal. Keep hours without sufficient reference samples in the denominator. Score the first possible warning at the fourth reading. The [monitor specification](TELEMETRY.md#read-only-moderate-loss-check) gives the exact eligibility, thresholds and reset rules.
+
+| Experiment | Hours | Scorable | Signals before | Signals after | New signals |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| India A | 150 | 144 | 0 | 142 | 142 |
+| India B | 3 | 1 | 0 | 1 | 1 |
+| India combined | 153 | 145 | 0 | 143 | 143 (93.46%) |
+| NIST Ground 1 | 134 | 134 | 6 | 134 | 128 (95.52%) |
+
+**India.** Reuse the 153 non-overlapping hours above, including the equal-device control. Fit each curve on May 15–21. The May 22–31 development cases produced 56 new signals out of 63. June 1–17 produced 87 out of 90. Previous work had used this archive, so treat both as regression evidence. Eight hours lacked a continuous supported reference and two missed the threshold. Plant B contributed only one assessable example. The [Indian report](shadow.json) lists each exception.
+
+**Separate installation.** Freeze the detection code, then apply it to [PVDAQ](https://data.openei.org/submissions/4568) system 4902, NIST Ground 1 in Gaithersburg, Maryland. Use the single inverter's `ac_power_inv_14538` as kW and the plane-of-array channel `irradiance_poa_o_2204` in W/m² divided by 1,000. June 2017 contains 42,644 of 43,200 expected minute records. Preserve the source calendar. Average a quarter only if all 15 minutes have valid, finite, nonnegative values for both measurements. Reject duplicate minutes. Never fill a gap with zero.
+
+Fit only June 1–7 (205 qualifying samples). Score June 8–30. Of 2,208 quarters, 98 were missing or excluded. For the paired experiment, retain full, non-overlapping clock hours with positive output and sunlight of at least 0.35 kW/m² throughout. Apply no Indian reference-ratio filter. The 134 selected hours span 20 days. Six already signaled before perturbation (4.48%). Their condition is unknown. Treat these as existing warnings, with no improvement credit. See the [Maryland report](pvdaq.json).
+
+**Uncertainty.** Resampling entire site-days with replacement 2,000 times gives descriptive 95% ranges of 89.66–96.67% for India and 90.60–99.28% for Maryland. These ranges reflect only variation among the sampled days. Weather, season and repeated equipment remain correlated. Neither experiment estimates population fault recall.
+
+| Sensitivity test | India, signals / 153 | Maryland, signals / 134 |
+| --- | ---: | ---: |
+| Power down 5% for one hour | 1 | 23 |
+| Power down 10% for one hour | 19 | 71 |
+| Power down 80% for one quarter only | 0 | 0 |
+| Sunlight reading up 25%, power unchanged | 87 | 67 |
+
+The sensitivity table counts all signals, including any present at baseline. Real power loss and sensor bias can produce the same ratio. In unmodified, overlapping rolling windows, the monitor signaled on 0 of 513 assessed windows at A, 0 of 40 at B and 24 of 544 at NIST. A single event can span many windows. The data lack independent fault labels, so neither the rolling counts nor control counts are false-positive rates. Keep these signals out of dispatch. A pilot needs independent meters, operating limits, curtailment logs and a follow-up record for every reviewed warning.
 
 ### External checks
 
@@ -102,6 +132,17 @@ python -m pip download --only-binary=:all: --no-deps pvanalytics==0.2.2 -d /tmp/
 python tools/external.py /tmp/helio-pv/pvanalytics-0.2.2-py3-none-any.whl
 ```
 
-To compare the previous release, regenerate its two projections inside a separate checkout with its own ingestion code. From the current checkout, run `HELIO_TARGET=/path/to/previous node tools/acceptance.mjs`. The baseline intentionally exits nonzero. Review its individual failure categories. Runtime varies. The automated gate compares deterministic reports, input pins and fixture digests. The external wheel and optional model require separate runs.
+With the Indian projections built, reproduce both moderate-loss reports. The second command pair downloads the 30 daily CSVs from OEDI. For cached inputs use `python tools/pvdaq.py --directory /private/pvdaq` with names `4902-01.csv` through `4902-30.csv`.
+
+```sh
+node tools/shadow.mjs > /tmp/shadow.json
+cmp /tmp/shadow.json docs/shadow.json
+python tools/pvdaq.py > /tmp/pvdaq.json
+cmp /tmp/pvdaq.json docs/pvdaq.json
+```
+
+The SHA-256 of the raw daily bytes concatenated in date order is `33f67056e111c2e126304543378e9341d31bdee4c722954c541b9ed3a0f23bd3`. Both reports track the same detector hash, `dfe82de37d02b224ffd1973577deb4aeda94705e0b8e31d2c2439219428eec58`, with LF line endings. The default test suite checks the Indian output and shared detector digest offline. Reproduce the external score separately.
+
+To compare the original baseline, regenerate its two projections inside a separate checkout with its own ingestion code. From the current checkout, run `HELIO_TARGET=/path/to/previous node tools/acceptance.mjs`. The baseline intentionally exits nonzero. Review its individual failure categories. Runtime varies. The automated gate compares deterministic reports, input pins and fixture digests. The external wheel and optional model require separate runs.
 
 The machine-readable evidence in `docs/` includes `baseline.json`, `acceptance.json`, `acceptance-model.json`, `replay-report.json`, `external.json`, `stress.json`, `field-study.json`, `review-packet.json` and the load-test outputs. The evaluation approach draws on [Palantir AIP Evals](https://www.palantir.com/docs/foundry/aip-evals/overview), [evaluation of ontology edits](https://www.palantir.com/docs/foundry/aip-evals/ontology-edits) and the distinction between power measurements and availability analysis in [RdTools](https://rdtools.readthedocs.io/en/stable/generated/rdtools.availability.AvailabilityAnalysis.html). Helio runs its own implementation.

@@ -690,6 +690,51 @@ async function showMonitor(
     }, 15000);
   }
 }
+function outputCheck(f, archived, stale) {
+  if (stale) return "";
+  const p = f.performance;
+  const first =
+    archived &&
+    monitorData.frames.find((x) => x.performance.status === "assessed");
+  const reasons = {
+    uncalibrated: archived
+      ? "The first seven days are reserved for fitting the reference."
+      : "A commissioned reference has not been enabled for this feed.",
+    incomplete: "Missing measurements interrupt the hour.",
+    "outside-light-range": "Sunlight is outside the supported range.",
+    "check-devices":
+      "A device is at zero or below peers. Check the inverter readings first.",
+    "unsupported-light-band":
+      "Too few historical observations at this sunlight level.",
+    collecting: `${p.samples ?? 0} of 4 consecutive readings are available.`,
+  };
+  if (p.status !== "assessed")
+    return `<div class="soft"><h3>Hourly output check</h3><p>${esc(reasons[p.status] ?? "Insufficient evidence.")}</p>
+  ${first ? button("firstHour", "Go to first eligible hour · " + first.clock, "textbtn") : ""}</div>`;
+  const start = monitorData.frames.find((x) => x.at === p.start);
+  const bar = (item, label) => {
+    const width = Math.max(0, Math.min(320, item.ratio * 256));
+    const pct = fmt(100 * item.ratio, 1) + "%";
+    return `<div class="between cluster"><b>${label}</b><span>${fmt(item.observedKwh)} kWh · ${pct}</span></div>
+     <svg role="img" aria-label="${label} at ${pct} of the reference" viewBox="0 0 320 16" width="100%">
+     <rect x="0" y="4" width="320" height="8" rx="4" fill="#dde8e5"/>
+     <rect x="0" y="4" width="${width}" height="8" rx="4" fill="${item.watch ? "#b65d21" : "#14836f"}"/>
+     <path d="M256 0V16" stroke="#153c37" stroke-width="2"/></svg>`;
+  };
+  return `<section class="soft hourly-check" aria-label="Hourly output check">
+    <div class="between cluster"><h3>Hourly output check</h3>${tag(p.watch ? "Review signal" : "Read only", p.watch ? "warm" : "dim")}</div>
+    <p>Four samples · ${esc(start?.clock ?? "")} to ${esc(f.clock)} IST<br>Reference mark · ${fmt(p.expectedKwh)} kWh</p>
+    ${bar(p, "Observed estimate")}
+    ${
+      archived && p.simulation
+        ? `<details class="loss-simulation"><summary>Simulate a 20% drop</summary>
+     ${bar(p.simulation, "Simulation")}
+     <p>${p.simulation.watch ? "Review signal" : "No moderate-loss signal"} · Reduced power at the same sunlight level. The recorded chart and review queue stay unchanged.</p></details>`
+        : ""
+    }
+    <small>${archived ? "Reference fitted through " + when(monitorData.reference.through) : "Site reference supplied by the operator"}. Sensor bias can also lower the ratio.</small>
+  </section>`;
+}
 function drawMonitor() {
   const { site, frames, source, day, status, kind, receipt } = monitorData;
   const out = $("#monitorDetails"),
@@ -769,6 +814,7 @@ function drawMonitor() {
  <div><div class="fleet-grid">${assets.map((asset) => `<span class="device ${f.missing?.includes(asset) ? "unknown" : f.sustained.includes(asset) ? "persist" : f.low.includes(asset) ? "dip" : ""}" title="${asset} · ${f.missing?.includes(asset) ? "Unknown" : f.sustained.includes(asset) ? "Sustained drop" : f.low.includes(asset) ? "Below peers" : "No flag"}">${asset.slice(2)}</span>`).join("")}</div>
  <div class="cluster fleet-key"><small><i class="device unknown"></i>Missing</small><small><i class="device"></i>No peer flag</small><small><i class="device dip"></i>Below peers</small><small><i class="device persist"></i>Sustained</small></div></div>
  <div class="explain">${summary}</div>
+ ${outputCheck(f, archived, stale)}
  ${archived && f.sustained.length ? button("openInterval", "Open " + f.sustained[0] + " in daily review " + icon("arrow", 14), "textbtn", `data-ref="${f.sustained[0]}"`) : ""}
  ${!archived ? `<small>${kind === "simulation" ? "Simulation · " : ""}Last sample ${monitorData.ageMinutes} min ago · Receipt ${esc(receipt.slice(0, 12))}</small>` : ""}`;
 }
@@ -805,6 +851,17 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const { do: action, ref } = b.dataset;
   try {
+    if (action === "firstHour" && monitorData?.source === "recorded") {
+      const first = monitorData.frames.findIndex(
+        (f) => f.performance.status === "assessed",
+      );
+      if (first >= 0) {
+        pausePlayback();
+        stepMonitor(first);
+        $(".hourly-check")?.scrollIntoView({ block: "nearest" });
+      }
+      return;
+    }
     if (action === "plantCheck") {
       const c = data.siteChecks[Number(ref)];
       if (c) return showMonitor(c.site, "recorded", c.at);

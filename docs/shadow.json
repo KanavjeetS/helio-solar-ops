@@ -1,0 +1,242 @@
+{
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "policy": "daylight-shadow-v1",
+  "codeHash": "dfe82de37d02b224ffd1973577deb4aeda94705e0b8e31d2c2439219428eec58",
+  "fitThrough": "2020-05-21",
+  "from": "2020-05-22",
+  "through": "2020-06-17",
+  "calibration": {
+    "A": {
+      "curve": {
+        "policy": "daylight-shadow-v1",
+        "devices": 22,
+        "fitSamples": 179,
+        "factors": [
+          1385.8766,
+          1371.8886,
+          1356.0801,
+          1327.9956,
+          1320.5967,
+          1292.1037,
+          1282.7534,
+          null,
+          null
+        ]
+      },
+      "slope": 1339.36
+    },
+    "B": {
+      "curve": {
+        "policy": "daylight-shadow-v1",
+        "devices": 22,
+        "fitSamples": 52,
+        "factors": [
+          1354.2295,
+          1360.657,
+          1311.4844,
+          1271.6145,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "slope": 1059.77
+    }
+  },
+  "runtime": {
+    "A": {
+      "quarters": 2592,
+      "missingOrExcluded": 42,
+      "completeRollingWindows": 513,
+      "watches": 0
+    },
+    "B": {
+      "quarters": 2592,
+      "missingOrExcluded": 3,
+      "completeRollingWindows": 40,
+      "watches": 0
+    }
+  },
+  "totals": {
+    "hours": 153,
+    "siteDays": 30,
+    "assessed": 145,
+    "legacyAt20": 0,
+    "baselineWatch": 0,
+    "watchAt20": 143,
+    "newAt20": 143,
+    "newFraction": 0.9346,
+    "dayResample95": [
+      0.8966,
+      0.9667
+    ],
+    "fivePercent": 1,
+    "tenPercent": 19,
+    "sunSensorPlus25": 87,
+    "oneQuarterDrop": 0,
+    "skips": {
+      "collecting": 5,
+      "unsupported-light-band": 3
+    }
+  },
+  "bySite": {
+    "A": {
+      "hours": 150,
+      "siteDays": 27,
+      "assessed": 144,
+      "legacyAt20": 0,
+      "baselineWatch": 0,
+      "watchAt20": 142,
+      "newAt20": 142,
+      "newFraction": 0.9467,
+      "dayResample95": [
+        0.9145,
+        0.975
+      ],
+      "fivePercent": 1,
+      "tenPercent": 19,
+      "sunSensorPlus25": 86,
+      "oneQuarterDrop": 0,
+      "skips": {
+        "collecting": 5,
+        "unsupported-light-band": 1
+      }
+    },
+    "B": {
+      "hours": 3,
+      "siteDays": 3,
+      "assessed": 1,
+      "legacyAt20": 0,
+      "baselineWatch": 0,
+      "watchAt20": 1,
+      "newAt20": 1,
+      "newFraction": 0.3333,
+      "dayResample95": null,
+      "fivePercent": 0,
+      "tenPercent": 0,
+      "sunSensorPlus25": 1,
+      "oneQuarterDrop": 0,
+      "skips": {
+        "unsupported-light-band": 2
+      }
+    }
+  },
+  "may": {
+    "hours": 63,
+    "siteDays": 11,
+    "assessed": 57,
+    "legacyAt20": 0,
+    "baselineWatch": 0,
+    "watchAt20": 56,
+    "newAt20": 56,
+    "newFraction": 0.8889,
+    "dayResample95": [
+      0.8269,
+      0.9412
+    ],
+    "fivePercent": 1,
+    "tenPercent": 12,
+    "sunSensorPlus25": 30,
+    "oneQuarterDrop": 0,
+    "skips": {
+      "collecting": 4,
+      "unsupported-light-band": 2
+    }
+  },
+  "june": {
+    "hours": 90,
+    "siteDays": 19,
+    "assessed": 88,
+    "legacyAt20": 0,
+    "baselineWatch": 0,
+    "watchAt20": 87,
+    "newAt20": 87,
+    "newFraction": 0.9667,
+    "dayResample95": [
+      0.9231,
+      1
+    ],
+    "fivePercent": 0,
+    "tenPercent": 7,
+    "sunSensorPlus25": 57,
+    "oneQuarterDrop": 0,
+    "skips": {
+      "collecting": 1,
+      "unsupported-light-band": 1
+    }
+  },
+  "exceptions": [
+    {
+      "site": "A",
+      "day": "2020-05-23",
+      "hour": 12,
+      "reason": "collecting",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-05-26",
+      "hour": 12,
+      "reason": "collecting",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-05-28",
+      "hour": 12,
+      "reason": "collecting",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-05-29",
+      "hour": 11,
+      "reason": "unsupported-light-band",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-05-30",
+      "hour": 12,
+      "reason": "collecting",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-05-31",
+      "hour": 11,
+      "reason": "threshold",
+      "ratio": 0.9027
+    },
+    {
+      "site": "A",
+      "day": "2020-06-07",
+      "hour": 11,
+      "reason": "collecting",
+      "ratio": null
+    },
+    {
+      "site": "A",
+      "day": "2020-06-12",
+      "hour": 11,
+      "reason": "threshold",
+      "ratio": 0.8634
+    },
+    {
+      "site": "B",
+      "day": "2020-05-30",
+      "hour": 10,
+      "reason": "unsupported-light-band",
+      "ratio": null
+    },
+    {
+      "site": "B",
+      "day": "2020-06-01",
+      "hour": 9,
+      "reason": "unsupported-light-band",
+      "ratio": null
+    }
+  ]
+}

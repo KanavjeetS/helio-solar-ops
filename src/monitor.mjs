@@ -3,6 +3,13 @@ import { check, round } from "./ontology.mjs";
 import { period, canonical } from "./time.mjs";
 import { unsafe } from "./assistant.mjs";
 import { siteCheck, persistence, interpretation } from "./site-checks.mjs";
+import {
+  recordedCurve,
+  commissionedCurve,
+  screening,
+  describeScreen,
+  policy as watchPolicy,
+} from "./derating.mjs";
 export const intervalMs = 900_000;
 export const freshMs = 2 * intervalMs;
 export const framePolicy = "peer-ac-v1";
@@ -69,7 +76,14 @@ export function assess(known, ac, sun) {
 }
 
 // A gap, even one missing interval, breaks a run. Live data never reads the replay.
-export function project(site, points, devices = 22, slope = null) {
+export function project(
+  site,
+  points,
+  devices = 22,
+  slope = null,
+  curve = null,
+) {
+  const checkOutput = screening(curve?.site === site ? curve : null, devices);
   let plant, stats;
   let previous = null,
     runs = new Map();
@@ -89,6 +103,8 @@ export function project(site, points, devices = 22, slope = null) {
     stats = persistence(stats, at, observed === devices ? power : null);
     runs = new Map(low.map((i) => [i, (runs.get(i) ?? 0) + 1]));
     previous = at;
+    const performance = checkOutput(at, values);
+    if (curve?.commissioned) delete performance.simulation;
     const name = (i) => site + "-" + String(i).padStart(2, "0");
     const sustained = [...runs]
       .filter(([, count]) => count >= 4)
@@ -103,6 +119,7 @@ export function project(site, points, devices = 22, slope = null) {
       low: low.map(name),
       sustained,
       plant,
+      performance,
       possibleFreeze: stats.possibleFreeze,
       missing: values[6]?.map(name) ?? null,
       detail: interpretation(
@@ -118,7 +135,7 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
   const definition = env.data.plants[site],
     devices = Object.keys(definition.devices).length;
   check(["recorded", "incoming"].includes(source), 400, "Unknown time source.");
-  const base = { site, devices, policy: framePolicy, source };
+  const base = { site, devices, policy: framePolicy, source, watchPolicy };
   if (source === "recorded") {
     const archive = env.timeline;
     check(
@@ -133,6 +150,7 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
       "Unknown replay date.",
     );
     const midnight = Date.parse(day + "T00:00:00+05:30");
+    const curve = recordedCurve(archive, site, devices, day);
     return {
       ...base,
       day,
@@ -140,6 +158,13 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
         day >= archive.calibration?.validFrom
           ? archive.calibration[site]
           : null,
+      reference: curve
+        ? {
+            type: "replay",
+            through: curve.through,
+            fitSamples: curve.fitSamples,
+          }
+        : null,
       status: "historical",
       snapshot: archive.source,
       frames: project(
@@ -152,6 +177,7 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
         day >= archive.calibration?.validFrom
           ? archive.calibration[site]
           : null,
+        curve,
       ),
     };
   }
@@ -160,6 +186,10 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
   const rows = env.feed.recent(site);
   if (!rows.length)
     return { ...base, status: "waiting", kind: feed.kind, frames: [] };
+  const curve =
+    feed.performanceCheck === true
+      ? commissionedCurve(site, devices, feed.slope)
+      : null;
   const last = rows.at(-1);
   const age = now - last.at;
   const stale = age > freshMs || age < 0;
@@ -174,7 +204,8 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
     lastAt: last.at,
     receipt: last.digest,
     ageMinutes: Math.floor(age / 60000),
-    frames: project(site, rows, devices, feed.slope),
+    frames: project(site, rows, devices, feed.slope, curve),
+    reference: curve ? { type: "commissioned" } : null,
     calibration: feed.slope ?? null,
   };
 }
@@ -268,6 +299,7 @@ export async function intervalAnswer(env, user, input, now = Date.now()) {
         : `Estimated energy for this 15-minute interval was ${round(f.power / 4).toLocaleString("en-US")} kWh.${f.observed < view.devices ? " Incomplete coverage." : ""}`
       : "",
     f.detail,
+    describeScreen(f.performance),
     f.sustained.length
       ? "Sustained units include " + f.sustained.join(", ") + "."
       : "",
