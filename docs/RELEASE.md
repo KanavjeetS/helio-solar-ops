@@ -11,7 +11,9 @@ Helio is a single solar operations application. It implements the four concerns 
 
 [OpenFoundry integration details](OPENFOUNDRY.md) distinguish the bundled query and access components from the optional export client. There is no dependency on proprietary Foundry services. This project does not implement the whole Foundry platform, a general ontology designer, automatic integration with arbitrary systems, or customer controls outside the process.
 
-## Evaluation gates for version 1.2
+## Evaluation gates for version 1.3
+
+The default suite reproduces the Indian moderate-loss experiment and checks the detector digest against the separate PVDAQ results. The Python tests exercise timestamp and data quality rules. For a fresh external run, first build the Indian projections and then run `python tools/pvdaq.py`. Compare its output with `docs/pvdaq.json`. The external replay needs network access or the pinned daily files. Check the 20% scenario in the browser and verify that closing it leaves the measured values unchanged.
 
 The existing Node test job also runs the 348-case acceptance harness with the model disabled, freezes the fixture digests against the earlier baseline, reproduces the replay, field sample and stress reports, checks the draft receiver and exercises legacy case migration. Run the external-data, local-load and model checks separately using [the evaluation report](Helio-Evaluation.md). The Chromium walkthrough checks the cross-day citation, daylight warning, disconnected feed, approval chain, restricted viewer and small viewport.
 

@@ -1,0 +1,124 @@
+{
+  "source": "33f67056e111c2e126304543378e9341d31bdee4c722954c541b9ed3a0f23bd3",
+  "policy": "daylight-shadow-v1",
+  "codeHash": "dfe82de37d02b224ffd1973577deb4aeda94705e0b8e31d2c2439219428eec58",
+  "sourceUrl": "https://oedi-data-lake.s3.amazonaws.com/pvdaq/csv/pvdata/system_id=4902/year=2017/month=6",
+  "records": 42644,
+  "expectedMinutes": 43200,
+  "fitThrough": "2017-06-07",
+  "from": "2017-06-08",
+  "through": "2017-06-30",
+  "calibration": {
+    "4902": {
+      "curve": {
+        "policy": "daylight-shadow-v1",
+        "devices": 1,
+        "fitSamples": 205,
+        "factors": [
+          245.7085,
+          243.9895,
+          240.4136,
+          234.0029,
+          224.5737,
+          221.746,
+          220.7428,
+          220.7115,
+          null
+        ]
+      },
+      "slope": 234.21
+    }
+  },
+  "runtime": {
+    "4902": {
+      "quarters": 2208,
+      "missingOrExcluded": 98,
+      "completeRollingWindows": 544,
+      "watches": 24
+    }
+  },
+  "totals": {
+    "hours": 134,
+    "siteDays": 20,
+    "assessed": 134,
+    "legacyAt20": 0,
+    "baselineWatch": 6,
+    "watchAt20": 134,
+    "newAt20": 128,
+    "newFraction": 0.9552,
+    "dayResample95": [
+      0.906,
+      0.9928
+    ],
+    "fivePercent": 23,
+    "tenPercent": 71,
+    "sunSensorPlus25": 67,
+    "oneQuarterDrop": 0,
+    "skips": {}
+  },
+  "bySite": {
+    "4902": {
+      "hours": 134,
+      "siteDays": 20,
+      "assessed": 134,
+      "legacyAt20": 0,
+      "baselineWatch": 6,
+      "watchAt20": 134,
+      "newAt20": 128,
+      "newFraction": 0.9552,
+      "dayResample95": [
+        0.906,
+        0.9928
+      ],
+      "fivePercent": 23,
+      "tenPercent": 71,
+      "sunSensorPlus25": 67,
+      "oneQuarterDrop": 0,
+      "skips": {}
+    }
+  },
+  "exceptions": [
+    {
+      "site": "4902",
+      "day": "2017-06-18",
+      "hour": 11,
+      "reason": "already flagged",
+      "ratio": null
+    },
+    {
+      "site": "4902",
+      "day": "2017-06-18",
+      "hour": 12,
+      "reason": "already flagged",
+      "ratio": null
+    },
+    {
+      "site": "4902",
+      "day": "2017-06-20",
+      "hour": 12,
+      "reason": "already flagged",
+      "ratio": null
+    },
+    {
+      "site": "4902",
+      "day": "2017-06-20",
+      "hour": 13,
+      "reason": "already flagged",
+      "ratio": null
+    },
+    {
+      "site": "4902",
+      "day": "2017-06-21",
+      "hour": 12,
+      "reason": "already flagged",
+      "ratio": null
+    },
+    {
+      "site": "4902",
+      "day": "2017-06-23",
+      "hour": 11,
+      "reason": "already flagged",
+      "ratio": null
+    }
+  ]
+}

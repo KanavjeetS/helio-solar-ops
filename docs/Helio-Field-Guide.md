@@ -80,7 +80,13 @@ A defensible résumé line after you have run and can explain the project
 
 > Developed an OpenFoundry-based solar maintenance pilot that linked 142,917 historical generation and weather records across 44 inverters, grouped 312 flagged intervals into 65 reviews, and enforced role-separated approvals with evidence-linked AI queries.
 
-The strongest engineering tradeoff is excluding non-producing peers. This helps detect a silent inverter while neighbors are operating. It can overestimate expected output when productive devices are systematically different, and a plant-wide shutdown may leave too few peers. The independent daylight screen covers widespread zeros and severe output reductions. In controlled tests it missed every uniform 20% reduction. Meter validation, capacity data and curtailment logs are still needed.
+The strongest engineering tradeoff is excluding non-producing peers. This helps detect a silent inverter while neighbors are operating. It can overestimate expected output when productive devices are systematically different, and a plant-wide shutdown may leave too few peers. The independent daylight screen covers widespread zeros and severe output reductions. It missed all 153 uniform 20% reductions. A separate read-only check now catches 143 of those examples. Plant B accounts for just three trials, so broad claims about transfer would be premature.
+
+### Demonstrate the limitation
+
+Select 7 June and ask **Plant A at 10:15 on June 7**. Open the citation and expand **Simulate a 20% drop**. Every inverter can remain close to its peers while the whole plant falls below a local sunlight reference. Point out that the simulation leaves the recorded values and maintenance queue unchanged.
+
+In the independent Maryland replay, 128 of 134 paired hours gained a signal after a 20% power reduction. Six were already flagged. A separate test increased measured sunlight by 25% while holding output fixed and raised 67 warnings. Request an independent meter, plant operating limits and curtailment records before attributing an equipment fault. See the [evaluation](Helio-Evaluation.md#moderate-loss-check) for the exact denominator.
 
 Be precise about AI assistance. A small local model proposes a bounded read tool. The application computes quantities, verifies scope and supplies object references. The hosted sandbox uses deterministic routing by default. The local Qwen planner was tested separately. Describe which parts you reviewed, tested and changed yourself. Do not claim a field deployment, Palantir employment, recovered energy or a measured accuracy improvement.
 
