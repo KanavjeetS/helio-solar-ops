@@ -28,12 +28,18 @@ On 7 June 2020, ask **What happened at Plant B at 10:15?** Click the evidence an
 
 **Incoming** stays disconnected until a sender is configured. To run a signed eight-interval simulation with separate pilot credentials, follow the [collector walkthrough](docs/TELEMETRY.md). It cannot write to the historical review queue.
 
+## See why a fleet can look healthy while losing power
+
+With **7 Jun 2020** selected, ask **Plant A at 10:15 on June 7**. Open the interval citation and expand **Simulate a 20% drop**. The four readings imply 14,865.95 kWh against a sunlight-based reference of 14,346.68 kWh. The simulated 11,892.76 kWh would warrant a meter check. The scenario leaves the recorded series and work queue untouched.
+
+The original alerts missed every 20% uniform drop in 153 controlled hours. A new read-only check flagged 143 of them and added 128 signals in 134 paired hours from a separate Maryland site. A biased sunlight sensor also produced warnings at unchanged power. See the [paired results and limitations](docs/Helio-Evaluation.md#moderate-loss-check) before interpreting these numbers.
+
 ## Test the two failure cases
 
 - Keep June 7 selected and ask **How much energy did Plant B generate on June 6?** Helio should answer 128,782.96 kWh from 2,112 readings and link the 22 June 6 records.
 - Select **2 Jun 2020**, expand the plant-wide checks and open 12:30. All 22 units reported zero with a sunlight reading of 1.083 kW/m². No eligible peers remained. The independent plant check surfaces that disagreement for investigation.
 
-The [analysis](docs/Helio-Evaluation.md) covers the previous release, 348 answer checks, three additional PV time series, 153 matched daylight windows, a blinded field-review sample and HTTP load tests. Actual maintenance outcomes remain unknown.
+The [analysis](docs/Helio-Evaluation.md) covers the previous release, 348 answer checks, four external PV time series, two sets of matched daylight hours, a blinded field-review sample and HTTP load tests. Actual maintenance outcomes remain unknown.
 
 ## Three-minute demo
 
@@ -68,6 +74,9 @@ npm run evaluate
 npm run evaluate:challenge
 npm run evaluate:answers
 npm run evaluate:stress
+npm run evaluate:shadow
+# Optional. Downloads 30 public daily files for a separate evaluation.
+npm run evaluate:pvdaq
 npm run study
 npm run load:local
 npm run report
@@ -87,7 +96,7 @@ These counts come from [the replay report](docs/replay-report.json). The sample 
 
 Helio is an independent project inspired by [Palantir’s Ontology architecture](https://www.palantir.com/docs/foundry/architecture-center/ontology-system). It embeds specific Apache-licensed components of [Przyval/openfoundry](https://github.com/Przyval/openfoundry) and includes a separate, optional Rust OpenFoundry export adapter. See [integration notes](docs/OPENFOUNDRY.md) and [third-party notices](THIRD_PARTY.md).
 
-Generation and sensor measurements come from [Ani Kannal’s Solar Power Generation Data](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data). This distribution excludes both data files and includes code to regenerate them. The source data remains subject to the authors’ terms. Do not upload raw records, local databases, secrets or model weights to a public repository. Follow the [publication checklist](docs/RUNBOOK.md#public-portfolio).
+Generation and sensor measurements come from [Ani Kannal’s Solar Power Generation Data](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data). The GitHub checkout excludes both data files and includes code to regenerate them. The private offline archive includes the two derived projections. The source data remains subject to the authors’ terms. Do not upload raw records, local databases, secrets or model weights to a public repository. Follow the [publication checklist](docs/RUNBOOK.md#public-portfolio).
 
 ## Scope
 

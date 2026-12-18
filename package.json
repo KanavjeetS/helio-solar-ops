@@ -1,6 +1,6 @@
 {
   "name": "helio-solar-operations",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Evidence-backed inverter triage and governed maintenance reviews using OpenFoundry",
   "private": true,
   "type": "module",
@@ -18,6 +18,8 @@
     "export:plan": "node tools/openfoundry.mjs",
     "evaluate:answers": "node tools/acceptance.mjs",
     "evaluate:stress": "node tools/stress.mjs",
+    "evaluate:shadow": "node tools/shadow.mjs",
+    "evaluate:pvdaq": "python tools/pvdaq.py",
     "study": "node tools/field-study.mjs",
     "load:local": "node tools/load.mjs",
     "drafts": "node src/handoff.mjs --plan"
