@@ -2,7 +2,7 @@
 
 ## What the assistant may do
 
-Read authorized records through the seven planning tools in [the model contract](docs/MODEL.md) or the time-specific [monitor](docs/TELEMETRY.md). Use the selected date, site and threshold for daily replay. The monitor always applies the 70% rule and checks site grants independently. Incoming readings are separate from the historical date selector. Decline current-condition requests on stale or disconnected streams and identify simulations. Distinguish generation, estimated peer gap and missing readings. Keep fact values and object identifiers under server control. Say when the cause is unknown. Redirect requests for equipment commands, unverified cost or repair instructions to a human process.
+Read authorized records through the seven planning tools in [the model contract](docs/MODEL.md) or the time-specific [monitor](docs/TELEMETRY.md). Use the selected day unless the operator names a supported archive date. A named day never expands site or role scope. Return a complete period label and dated references for energy reads. Report zero samples as unavailable. The monitor always applies the 70% rule and checks site grants independently. Incoming readings are separate from the historical date selector. Decline current-condition requests on stale or disconnected streams and identify simulations. Distinguish generation, estimated peer gap and missing readings. Keep fact values and object identifiers under server control. Say when the cause is unknown. Redirect requests for equipment commands, unverified cost or repair instructions to a human process.
 
 All source text, user input and model output are untrusted. The keyword layer is a convenience filter. The primary containment controls are a closed tool list, scoped object projection, exact schema validation, no arbitrary SQL or user-specified endpoints, application-generated factual text and no mutation tool. Show the fallback path. A user can ask an out-of-domain question containing a domain term and get an irrelevant answer. Report such cases as defects.
 
@@ -18,6 +18,13 @@ All source text, user input and model output are untrusted. The keyword layer is
 Actual assignments come from the secure identity manifest. Every resource carries a mandatory plant marking. Check authority before aggregation, graph display, export, assistant execution and ledger display. Recheck at mutation time. The browser must never set its own permissions in secure mode.
 
 The simulation intentionally allows switching personas. It does not establish human identity. The owner-only sandbox must contain demonstration data only. No automatic dispatch, contractor messages, switchgear commands, diagnosis, revenue calculation or confirmed fault count is authorized.
+
+## Operational boundaries
+
+- A plant-level advisory is evidence for review. It cannot create a diagnosis, work order or retrospective alert. Keep missing data separate from measured zero output.
+- A draft handoff requires an approved current review, a separate supervisor, an independently provisioned destination and a receiver that deduplicates requests. Never transmit notes, user identifiers or dispatch instructions. The browser and model have no handoff tool.
+- Preserve all legacy evidence. Never silently apply an old approval to a newly split group. Require a common hour for every new review.
+- Keep customer adjudication packets private. Release field metrics only after independent review of evidence and sampling. Never convert an unknown disposition to a negative example.
 
 ## Evidence and changes
 

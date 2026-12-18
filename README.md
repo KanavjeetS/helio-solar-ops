@@ -8,7 +8,7 @@ Helio gives the operator one review of the shared event. It links the measuremen
 
 ![Helio dashboard with the Plant B inverter anomaly, measured power and peer estimate](docs/dashboard.png)
 
-[Release checks](docs/RELEASE.md) · [Field guide](docs/Helio-Field-Guide.md) · [Architecture](docs/ARCHITECTURE.md) · [Data contract](docs/DATA.md) · [Guardrails](GUARDRAILS.md) · [Deployment](docs/RUNBOOK.md) · [Model evaluation](docs/MODEL.md) · [Plant monitor and signed input](docs/TELEMETRY.md)
+[Evaluation report](docs/Helio-Evaluation.md) · [Release checks](docs/RELEASE.md) · [Field guide](docs/Helio-Field-Guide.md) · [Architecture](docs/ARCHITECTURE.md) · [Data contract](docs/DATA.md) · [Guardrails](GUARDRAILS.md) · [Deployment](docs/RUNBOOK.md) · [Model evaluation](docs/MODEL.md) · [Plant monitor and signed input](docs/TELEMETRY.md)
 
 ## Rebuild the source snapshot and start
 
@@ -28,6 +28,13 @@ On 7 June 2020, ask **What happened at Plant B at 10:15?** Click the evidence an
 
 **Incoming** stays disconnected until a sender is configured. To run a signed eight-interval simulation with separate pilot credentials, follow the [collector walkthrough](docs/TELEMETRY.md). It cannot write to the historical review queue.
 
+## Test the two failure cases
+
+- Keep June 7 selected and ask **How much energy did Plant B generate on June 6?** Helio should answer 128,782.96 kWh from 2,112 readings and link the 22 June 6 records.
+- Select **2 Jun 2020**, expand the plant-wide checks and open 12:30. All 22 units reported zero with a sunlight reading of 1.083 kW/m². No eligible peers remained. The independent plant check surfaces that disagreement for investigation.
+
+The [analysis](docs/Helio-Evaluation.md) covers the previous release, 348 answer checks, three additional PV time series, 153 matched daylight windows, a blinded field-review sample and HTTP load tests. Actual maintenance outcomes remain unknown.
+
 ## Three-minute demo
 
 1. Leave **7 Jun 2020** and **All plants** selected. The 16 flagged inverters form two site reviews. The chart highlights B-02's 09:30–15:15 interval.
@@ -44,9 +51,9 @@ On 7 June 2020, ask **What happened at Plant B at 10:15?** Click the evidence an
 | Ingestion | Four CSVs, archive pin, schema and identity checks, event-time join, gap handling, paired versioned outputs |
 | Monitoring | Quarter-hour replay, HMAC-authenticated machine input in secure mode, deduplication, age checks and time-specific citations |
 | Operational ontology | Seven object types, seven link types, mandatory plant markings, object sets, scoped sums and graph traversal |
-| Decision logic | Leave-one-out reference, persistence windows, connected components, capacity-limited prioritization and three threshold scenarios |
+| Decision logic | Leave-one-out reference, persistence windows, common-hour grouping, plant-level screening, capacity-limited prioritization and three threshold scenarios |
 | Assistant | One optional local or compatible model, seven planning choices for reads, direct interval lookups, checked plans, bounded follow-ups, calculated facts and clickable references |
-| Actions | Request, approve, return and close with revision checks, duplicate protection, role checks and per-plant hash chains |
+| Actions | Request, approve, return and close with revision checks, duplicate protection, role checks and per-plant hash chains. An [optional adapter](docs/RUNBOOK.md#maintenance-drafts) sends approved drafts to a configured intake service |
 | Delivery | Node HTTP and SQLite, an owner-only Worker adapter for D1, container recipe, pull-request tests and tagged image publication |
 
 ## Reproduce the results
@@ -59,16 +66,20 @@ npm test
 python -m unittest discover -s tests
 npm run evaluate
 npm run evaluate:challenge
+npm run evaluate:answers
+npm run evaluate:stress
+npm run study
+npm run load:local
 npm run report
 ```
 
-Python 3.12 is the tested ingestion runtime. The first command verifies both derived data files and the pinned vendor files. The report runs the full replay. Two evaluation suites check the selected tool and resolve each citation against objects visible to the caller. With the local Qwen model, 16 of 26 eligible requests used its proposals, ten used rules and seven further requests were declined. See the [recorded results and limitations](docs/MODEL.md#measured-result).
+Python 3.12 is the tested ingestion runtime. The first command verifies both derived data files and the pinned vendor files. The report runs the full replay. Two evaluation suites check the selected tool and resolve each citation against objects visible to the caller. With the local Qwen model, 16 of 24 planner calls produced accepted proposals, eight fell back to rules, two reads ran as deterministic energy queries and seven prompts were declined. See the [recorded results and limitations](docs/MODEL.md#measured-result).
 
 | Trigger relative to peers | Qualifying intervals | Review groups | Groups with ≥3 inverters |
 | --- | ---: | ---: | ---: |
-| 50% | 297 | 44 | 36 |
-| **70% operating policy** | **312** | **47** | **37** |
-| 85% | 373 | 71 | 38 |
+| 50% | 297 | 59 | 42 |
+| **70% operating policy** | **312** | **65** | **44** |
+| 85% | 373 | 105 | 47 |
 
 These counts come from [the replay report](docs/replay-report.json). The sample contains 142,917 observations over 34 days and has no work-order ground truth. A review group can contain unrelated events. Avoid translating grouping into labor savings, accuracy or recovered energy.
 

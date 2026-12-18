@@ -1,10 +1,12 @@
 {
   "name": "helio-solar-operations",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Evidence-backed inverter triage and governed maintenance reviews using OpenFoundry",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24.0.0"},
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "check": "node --check web/app.js && node tools/verify.mjs && node --test tests/*.test.mjs && python -m unittest discover -s tests && node tools/evaluate.mjs && node tools/evaluate.mjs --challenge",
     "start": "node src/server.mjs",
@@ -13,6 +15,11 @@
     "evaluate:challenge": "node tools/evaluate.mjs --challenge",
     "report": "node tools/report.mjs",
     "verify": "node tools/verify.mjs",
-    "export:plan": "node tools/openfoundry.mjs"
+    "export:plan": "node tools/openfoundry.mjs",
+    "evaluate:answers": "node tools/acceptance.mjs",
+    "evaluate:stress": "node tools/stress.mjs",
+    "study": "node tools/field-study.mjs",
+    "load:local": "node tools/load.mjs",
+    "drafts": "node src/handoff.mjs --plan"
   }
 }
