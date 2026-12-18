@@ -266,6 +266,13 @@ function render() {
     <div class="date">${button("prev", icon("left", 16), "", `aria-label="Previous day" ${i ? "" : "disabled"}`)}<select id="day" aria-label="Replay day">${options(dates, cfg.day, when)}</select>${button("next", icon("right", 16), "", `aria-label="Next day" ${i < dates.length - 1 ? "" : "disabled"}`)}</div>
     ${button("scenario", icon("tune") + `<span>${threshold === 70 ? "Simulate" : threshold + "% scenario"}</span>`, threshold === 70 ? "btn" : "btn chosen", 'aria-label="Simulate threshold"')}</div></section>
   ${threshold === 70 ? "" : `<p class="soft between">Read-only scenario · ${threshold}% threshold ${button("reset", "Restore 70%", "textbtn")}</p>`}
+  ${
+    data.siteChecks?.length
+      ? `<details class="plantNotice"><summary>${icon("activity", 16)} ${data.siteChecks.length} plant-wide check${data.siteChecks.length === 1 ? "" : "s"} · ${esc(data.siteChecks[0].site)} at ${esc(data.siteChecks[0].clock)} IST · View evidence</summary>
+  <p>These checks use a separate daylight rule. Each time marks the first alert in a sequence. Verify the site log before deciding what happened.</p>
+  ${data.siteChecks.map((c, i) => button("plantCheck", `<b>Plant ${esc(c.site)} · ${esc(c.clock)}</b> ${esc(c.detail)}`, "textbtn", `data-ref="${i}"`)).join("")}</details>`
+      : ""
+  }
   <section class="card stats">${stat("Generation", "energy", "bolt", mwh(s.energy), "MWh")}${stat("Estimated gap", "gap", "activity", mwh(s.gap), "MWh", "#dc8a33")}${stat("Flagged inverters", "flags", "warn", s.flags, "/ " + s.devices, "#c67643")}${stat("Data coverage", "coverage", "db", s.coverage + "%", "")}</section>
   <section class="columns"><section class="queue card"><div class="qhead"><div class="between"><h2>Review queue</h2><span class="count">${signals.length}</span></div><small>Intervals by estimated energy gap</small></div>
   <div class="scroll">${signals.map((x, j) => button("pick", `<span class="unit">${icon("unit", 18)}</span><span class="grow"><b>${x.asset}</b><small>Plant ${x.site} · ${clock(x.start)}–${clock(x.end)}</small></span><span class="amount">${mwh(x.kwh)}<small>MWh</small></span>`, "list-entry" + (x === signal ? " current" : ""), `data-i="${j}" aria-pressed="${x === signal}"`)).join("") || '<p class="empty">No qualifying intervals. Try another day or change the threshold.</p>'}</div>
@@ -328,8 +335,8 @@ async function query(question) {
   dialog(
     "Ask Helio",
     top +
-      `<div class="cluster">${tag(r.mode)}<small>${r.tool === "monitor" ? when(r.day) + " · 70% rule" : r.tool === "decline" ? "Scoped query" : when(data.day) + " · " + cfg.threshold + "% rule"}</small></div>
-  <div class="answer">${esc(r.answer)}</div>${r.refs.length ? `<div class="stack"><h3>Evidence</h3>${r.refs.map((ref, i) => button("ref", icon("file", 15) + esc(ref), "textbtn", `data-i="${i}"`)).join("")}</div>` : ""}
+      `<div class="cluster">${tag(r.mode)}<small>${r.tool === "monitor" ? when(r.day) + " · 70% rule" : r.tool === "decline" ? "Scoped query" : when(r.day ?? data.day) + " · " + cfg.threshold + "% rule"}</small></div>
+  <div class="answer">${esc(r.answer)}</div>${r.refs.length ? `<details class="sources" ${r.refs.length <= 5 ? "open" : ""}><summary>Evidence · ${r.refs.length} records</summary><div class="stack">${r.refs.map((ref, i) => button("ref", icon("file", 15) + esc(ref), "textbtn", `data-i="${i}"`)).join("")}</div></details>` : ""}
   <div class="rule"></div>${chips([
     ["history", "Check recurrence"],
     ["quality", "Data quality"],
@@ -337,13 +344,13 @@ async function query(question) {
     ["sensitivity", "Try another rule"],
     ["priority", "Prioritize work"],
   ])}${askForm()}
-  <small>${r.tool === "monitor" ? "Interval queries run directly against the selected source." : r.mode.startsWith("On-device") ? "The browser suggested a tool. Helio checked its scope and computed all figures." : data.model === "Rules" ? "Using server query rules." : "A model can propose a read-only tool. The server verifies it."} Responses use the current dashboard filters.</small>`,
+  <small>${r.tool === "monitor" ? "Interval queries run directly against the selected source." : r.mode.startsWith("On-device") ? "The browser suggested a tool. Helio checked its scope and computed all figures." : data.model === "Rules" ? "Using server query rules." : "A model can propose a read-only tool. The server verifies it."} Named dates override the selected replay date.</small>`,
   );
 }
 async function showRef(ref) {
   if (ref.startsWith("interval/") && result?.monitor) {
     const { site, source, at } = result.monitor;
-    return showMonitor(site, source, at);
+    return showMonitor(site, source, at, result.day);
   }
   const day = ref.match(/\d{4}-\d\d-\d\d/)?.[0] ?? cfg.day;
   const g = await api("graph?" + new URLSearchParams({ ...cfg, day }));
@@ -407,7 +414,7 @@ function showCase() {
     `Plant ${review.site} · Case review`,
     `<div class="cluster">${tag(states[review.status], "warm")}<small>${when(data.day)} · ${clock(review.start)}–${clock(review.end)} IST</small></div>
   <div><h2>${review.assets.length} affected inverter${review.assets.length > 1 ? "s" : ""}</h2><p class="muted">${review.assets.join(" · ")}</p></div>
-  <div class="soft"><h3>${mwh(review.kwh)} MWh estimated group gap</h3><p>${review.shared ? "Several inverters overlap for at least an hour. Check grid constraints, planned work and meter logs first." : "Verify the meter and maintenance history first."} This is a review of historical data. No field instruction is sent.</p></div>
+  <p class="muted">${review.common ? `Common window · ${clock(review.common.start)}–${clock(review.common.end)} IST` : "Legacy review · No common hour. Verify each episode individually."}</p><div class="soft"><h3>${mwh(review.kwh)} MWh estimated group gap</h3><p>${review.shared ? "Several inverters overlap for at least an hour. Check grid constraints, planned work and meter logs first." : "Verify the meter and maintenance history first."} This is a review of historical data. No field instruction is sent.</p></div>
   ${events.map((e) => `<div class="item"><div class="between"><b>${esc(e.role)} · ${esc(e.action)}</b>${tag(states[e.status])}</div><span>${esc(e.note)} ${esc(e.outcome)}</span><small>${esc(e.at)} · ${e.hash.slice(0, 12)}</small></div>`).join("")}
   <p>${cfg.threshold !== 70 ? "Return to the official 70% rule to record actions." : roleNext[review.status]} ${!can.length && data.sandbox && review.status !== "closed" && cfg.threshold === 70 ? "Use Demo role in the header to continue." : ""}</p>
   ${
@@ -442,7 +449,7 @@ function about() {
     "Data & methodology",
     `<p>Helio replays historical generation and weather data from two Indian solar plants. Plant names, case reviews, access roles and maintenance outcomes are illustrative.</p>
  <div class="soft"><h3>Why a flag appears</h3><p>The detector uses at least ten other producing inverters at the same plant and time. It requires a peer median of at least 200 kW and irradiance of at least 0.1 kW/m².</p>
- <p>Power below ${data.threshold}% of that median for an uninterrupted hour opens a flag. Missing samples interrupt it. Overlapping intervals form one review when they share an hour, including indirect links.</p></div>
+ <p>Power below ${data.threshold}% of that median for an uninterrupted hour opens a flag. Missing samples interrupt it. New reviews require a common hour across every interval. Separate daylight checks flag widespread drops even when too few peers are producing.</p></div>
  <p>Energy assumes each power reading represents a quarter hour. The estimated gap sums the difference between peers and observed power during qualifying intervals. It is not a fault diagnosis or a measure of recoverable energy.</p>
  <p>The curves show complete hourly means. The small trend lines cover up to seven replay days. Coverage counts generation and weather samples against 96 per device per day.</p>
  <div><h3>Source records</h3><p><a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/anikannal/solar-power-generation-data">Solar Power Generation Data ↗</a></p><small>SHA-256 · ${data.source}</small></div>
@@ -580,7 +587,9 @@ panel.addEventListener("click", (e) => {
   if (e.target === panel && e.clientX < panel.getBoundingClientRect().left)
     panel.close();
 });
-panel.addEventListener("close", () => askId++);
+panel.addEventListener("close", () => {
+  if (!panel.open) askId++;
+});
 let small = innerWidth < 600;
 window.addEventListener("resize", () => {
   if (small !== innerWidth < 600 && data) {
@@ -600,17 +609,20 @@ function stopMonitor() {
   monitorClock = null;
   monitorVersion++;
 }
-panel.addEventListener("close", stopMonitor);
+panel.addEventListener("close", () => {
+  if (!panel.open) stopMonitor();
+});
 async function showMonitor(
   site = reading.site,
   source = "recorded",
   target = null,
+  date = cfg.day,
 ) {
   stopMonitor();
   const version = monitorVersion;
   dialog("Plant monitor", '<p role="status">Reading plant intervals…</p>');
   const result = await api(
-    "monitor?" + new URLSearchParams({ site, source, day: cfg.day }),
+    "monitor?" + new URLSearchParams({ site, source, day: date }),
   );
   if (version !== monitorVersion || !panel.open) return;
   monitorData = result;
@@ -711,7 +723,7 @@ function drawMonitor() {
     const item = positions.get(at);
     const height =
       item?.power != null ? Math.max(2, (item.power / maximum) * 76) : 2;
-    return `<rect x="${2 + 4 * i}" y="${80 - height}" width="3" height="${height}" rx="1" fill="${at > now ? "#dce7e4" : !item || item.power == null ? "#b7b3b0" : item.sustained.length ? "#c67632" : item.low.length ? "#e9b16c" : "#15937c"}"/>`;
+    return `<rect x="${2 + 4 * i}" y="${80 - height}" width="3" height="${height}" rx="1" fill="${at > now ? "#dce7e4" : !item || item.power == null ? "#b7b3b0" : item.plant.attention ? "#ab4329" : item.sustained.length ? "#c67632" : item.low.length ? "#e9b16c" : "#15937c"}"/>`;
   }).join("");
   const assets = Object.keys(
     data.readings
@@ -723,17 +735,19 @@ function drawMonitor() {
   );
   const summary = stale
     ? "Readings have expired. Wait for a fresh interval before assessing conditions."
-    : f.sun == null || !f.observed
-      ? "The current interval lacks sensor or generation readings."
-      : !f.eligible
-        ? "There is insufficient sunlight or peer production for a comparison."
-        : f.sustained.length >= 3
-          ? "Multiple units have sustained drops. Check shared conditions before individual inspection."
-          : f.sustained.length
-            ? "Compare the affected units with the site log."
-            : f.low.length
-              ? "Output is below peers. The persistence rule has not been met yet."
-              : "No sustained drops at this point in the stream.";
+    : f.detail
+      ? f.detail
+      : f.sun == null || !f.observed
+        ? "The current interval lacks sensor or generation readings."
+        : !f.eligible
+          ? "There is insufficient sunlight or peer production for a comparison."
+          : f.sustained.length >= 3
+            ? "Multiple units have sustained drops. Check shared conditions before individual inspection."
+            : f.sustained.length
+              ? "Compare the affected units with the site log."
+              : f.low.length
+                ? "Output is below peers. The persistence rule has not been met yet."
+                : "No sustained drops at this point in the stream.";
   if (archived) {
     $("#scrub").value = tick;
     $("#scrub").setAttribute("aria-valuetext", f.clock + " IST");
@@ -749,9 +763,11 @@ function drawMonitor() {
    ["Irradiance", f.sun == null ? "Unknown" : fmt(f.sun, 3) + " kW/m²"],
    ["Below peers", f.low.length + " / " + f.eligible + " eligible"],
    ["Sustained drops", f.sustained.length],
+   ["Reporting zero", f.plant.zeros ?? "Unknown"],
+   ["Plant check", f.plant.state.replaceAll("-", " ")],
  ])}
- <div><div class="fleet-grid">${assets.map((asset) => `<span class="device ${f.sustained.includes(asset) ? "persist" : f.low.includes(asset) ? "dip" : ""}" title="${asset} · ${f.sustained.includes(asset) ? "Sustained drop" : f.low.includes(asset) ? "Below peers" : "No flag"}">${asset.slice(2)}</span>`).join("")}</div>
- <div class="cluster fleet-key"><small><i class="device"></i>No flag</small><small><i class="device dip"></i>Below peers</small><small><i class="device persist"></i>Sustained</small></div></div>
+ <div><div class="fleet-grid">${assets.map((asset) => `<span class="device ${f.missing?.includes(asset) ? "unknown" : f.sustained.includes(asset) ? "persist" : f.low.includes(asset) ? "dip" : ""}" title="${asset} · ${f.missing?.includes(asset) ? "Unknown" : f.sustained.includes(asset) ? "Sustained drop" : f.low.includes(asset) ? "Below peers" : "No flag"}">${asset.slice(2)}</span>`).join("")}</div>
+ <div class="cluster fleet-key"><small><i class="device unknown"></i>Missing</small><small><i class="device"></i>No peer flag</small><small><i class="device dip"></i>Below peers</small><small><i class="device persist"></i>Sustained</small></div></div>
  <div class="explain">${summary}</div>
  ${archived && f.sustained.length ? button("openInterval", "Open " + f.sustained[0] + " in daily review " + icon("arrow", 14), "textbtn", `data-ref="${f.sustained[0]}"`) : ""}
  ${!archived ? `<small>${kind === "simulation" ? "Simulation · " : ""}Last sample ${monitorData.ageMinutes} min ago · Receipt ${esc(receipt.slice(0, 12))}</small>` : ""}`;
@@ -777,13 +793,22 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   if (e.target.id === "monitorSite")
-    showMonitor(e.target.value, monitorData.source).catch(error);
+    showMonitor(
+      e.target.value,
+      monitorData.source,
+      null,
+      monitorData.day ?? cfg.day,
+    ).catch(error);
 });
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do]");
   if (!b) return;
   const { do: action, ref } = b.dataset;
   try {
+    if (action === "plantCheck") {
+      const c = data.siteChecks[Number(ref)];
+      if (c) return showMonitor(c.site, "recorded", c.at);
+    }
     if (action === "monitor") return await showMonitor();
     if (action === "recorded" || action === "incoming")
       return await showMonitor(monitorData.site, action);
@@ -802,6 +827,7 @@ document.addEventListener("click", async (e) => {
       stopMonitor();
       panel.close();
       cfg.threshold = 70;
+      cfg.day = monitorData.day;
       const id = ref;
       await load();
       if (!data) return;

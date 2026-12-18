@@ -1270,3 +1270,36 @@ pre {
 [hidden] {
   display: none !important;
 }
+
+.plantNotice {
+  background: #fff6e8;
+  color: #74370a;
+  border: 1px solid #f1d3ab;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.plantNotice button {
+  display: block;
+  text-align: left;
+  margin-top: 10px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.plantNotice summary,
+.sources summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.sources .stack {
+  max-height: 248px;
+  overflow: auto;
+  padding: 6px;
+}
+.device.unknown {
+  background: #edf0f1;
+  color: #47565f;
+  border: 1px dashed #98a6ac;
+}
