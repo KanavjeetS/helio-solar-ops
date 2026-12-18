@@ -33,6 +33,32 @@ def exercise(origin, out):
         expect(page.locator("#monitorDetails")).to_contain_text("No source is connected")
         page.keyboard.press("Escape")
 
+        def ask(question):
+            box = page.locator('#workspace input[name="question"]')
+            box.fill(question)
+            box.press("Enter")
+
+        ask("How much energy did Plant B generate on June 6?")
+        expect(page.locator(".answer")).to_contain_text("128,782.96 kWh")
+        page.locator(".sources summary").click()
+        page.locator('[data-do="ref"]').first.click()
+        expect(page.locator("dialog pre")).to_contain_text("2020-06-06")
+        page.keyboard.press("Escape")
+        ask("Plant B at 12:30 on June 2")
+        expect(page.locator(".answer")).to_contain_text("All 22 inverters reported zero")
+        page.locator('[data-do="ref"]').first.click()
+        expect(page.locator("#monitorDetails")).to_contain_text("2 Jun 2020")
+        expect(page.locator("#monitorDetails")).to_contain_text("12:30")
+        page.keyboard.press("Escape")
+        page.locator("#day").select_option("2020-06-02")
+        page.locator(".plantNotice summary").click()
+        page.locator('[data-do="plantCheck"]').first.click()
+        expect(page.locator("#monitorDetails")).to_contain_text("All 22")
+        page.keyboard.press("Escape")
+        with page.expect_response(lambda r: "/api/view" in r.url):
+            page.locator("#day").select_option("2020-06-07")
+        expect(page.locator("#detail h2")).to_contain_text("B-02")
+
         def role(value):
             with page.expect_response(lambda r: "/api/view" in r.url) as event:
                 page.locator("#role").select_option(value)
