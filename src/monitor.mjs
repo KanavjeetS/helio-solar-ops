@@ -1,5 +1,8 @@
 import { check, round } from "./ontology.mjs";
 
+import { period, canonical } from "./time.mjs";
+import { unsafe } from "./assistant.mjs";
+import { siteCheck, persistence, interpretation } from "./site-checks.mjs";
 export const intervalMs = 900_000;
 export const freshMs = 2 * intervalMs;
 export const framePolicy = "peer-ac-v1";
@@ -57,11 +60,17 @@ export function assess(known, ac, sun) {
     entries.length,
     eligible,
     low.sort((a, b) => a - b),
+    entries.length - active.length,
+    Object.keys(known)
+      .filter((k) => !Object.hasOwn(ac, k))
+      .map((k) => Number(k.slice(2)))
+      .sort((a, b) => a - b),
   ];
 }
 
 // A gap, even one missing interval, breaks a run. Live data never reads the replay.
-export function project(site, points) {
+export function project(site, points, devices = 22, slope = null) {
+  let plant, stats;
   let previous = null,
     runs = new Map();
   return points.map(({ at, values }) => {
@@ -71,8 +80,13 @@ export function project(site, points) {
       previous === null ||
       at - previous !== intervalMs ||
       localDay !== Math.floor((previous + 19800000) / 86400000)
-    )
+    ) {
       runs.clear();
+      plant = null;
+      stats = null;
+    }
+    plant = siteCheck(values, devices, slope, plant);
+    stats = persistence(stats, at, observed === devices ? power : null);
     runs = new Map(low.map((i) => [i, (runs.get(i) ?? 0) + 1]));
     previous = at;
     const name = (i) => site + "-" + String(i).padStart(2, "0");
@@ -88,6 +102,13 @@ export function project(site, points) {
       eligible,
       low: low.map(name),
       sustained,
+      plant,
+      possibleFreeze: stats.possibleFreeze,
+      missing: values[6]?.map(name) ?? null,
+      detail: interpretation(
+        { plant, possibleFreeze: stats.possibleFreeze },
+        devices,
+      ),
     };
   });
 }
@@ -115,6 +136,10 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
     return {
       ...base,
       day,
+      calibration:
+        day >= archive.calibration?.validFrom
+          ? archive.calibration[site]
+          : null,
       status: "historical",
       snapshot: archive.source,
       frames: project(
@@ -123,6 +148,10 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
           values,
           at: midnight + i * intervalMs,
         })),
+        devices,
+        day >= archive.calibration?.validFrom
+          ? archive.calibration[site]
+          : null,
       ),
     };
   }
@@ -145,33 +174,41 @@ export async function monitor(env, user, site, day, source, now = Date.now()) {
     lastAt: last.at,
     receipt: last.digest,
     ageMinutes: Math.floor(age / 60000),
-    frames: project(site, rows),
+    frames: project(site, rows, devices, feed.slope),
+    calibration: feed.slope ?? null,
   };
 }
 
 // Recognize explicitly timed questions before planning a whole-day read.
 // Unsupported commands, locations, multiple sites and ambiguous times fail closed.
 export async function intervalAnswer(env, user, input, now = Date.now()) {
-  const q = input.question;
-  if (typeof q !== "string") return null;
-  const current =
-    /\b(live|incoming|current|latest|fresh|stale|right now)\b/i.test(q);
-  const times = [...q.matchAll(/\b(\d{1,2}):(\d{2})\b/g)];
-  if (!current && !times.length) return null;
+  if (typeof input.question !== "string") return null;
+  const q = canonical(input.question);
   const reject = (answer) => ({
     mode: "Policy",
     tool: "decline",
     answer,
     refs: [],
   });
+  const {
+    error,
+    current,
+    day: requested,
+    clock,
+    text,
+  } = period(env.data, input.day, q);
+  if (error) return reject(error);
+  if (!current && !clock) return null;
   if (
     q.length > 360 ||
-    /ignore|bypass|creat|write|approve|close|send|return|dispatch|secret|password|command|restart|reset|disable|forecast|tomorrow|yesterday|today|cause|repair|revenue|tariff|profit|token|[<>$₹]|\d{4}-\d\d-|\b(?:am|pm|utc|gmt)\b|[a-z]-?\d{2}/i.test(
+    unsafe(q) ||
+    /\b(cause|diagnose|repair|fault|failed|failure|broken|inspection|review|median|average|maximum|peak|cumulative|daily|mwh|mw|compare|difference|threshold|gap)\b/.test(
       q,
-    )
+    ) ||
+    /\b[a-z][- ]\d{1,3}\b/.test(text)
   )
     return reject(
-      "I can report one plant’s 15-minute telemetry only. Use its local time in 24-hour notation.",
+      "I can report observed telemetry for one plant and interval.",
     );
   const names = [...q.toUpperCase().matchAll(/\b(?:PLANT|SITE)\s+([A-Z])\b/g)];
   const scope = input.site ?? "all";
@@ -190,21 +227,13 @@ export async function intervalAnswer(env, user, input, now = Date.now()) {
   )
     return reject("Choose one plant within your current view.");
   if (
-    (current && times.length) ||
-    times.length > 1 ||
-    /\d{1,2}:\d{2}(?:[a-z]|\s+(?:AM|PM))/i.test(q)
-  )
-    return reject(
-      "Use one replay time such as 10:15, or ask for the latest incoming reading.",
-    );
-  if (
-    !/\b(plant|site|monitor|telemetry|reading|readings|frame|interval|solar|power|inverters?|samples?|feed|irradiance)\b/i.test(
+    !/\b(plant|site|monitor|telemetry|reading|readings|frame|interval|solar|power|inverters?|samples?|feed|irradiance|energy|generation)\b/.test(
       q,
     )
   )
     return reject("Ask about plant telemetry.");
   const source = current ? "incoming" : "recorded";
-  const view = await monitor(env, user, site, input.day, source, now);
+  const view = await monitor(env, user, site, requested, source, now);
   if (!view.frames.length)
     return reject(
       "Plant " +
@@ -220,12 +249,8 @@ export async function intervalAnswer(env, user, input, now = Date.now()) {
         " min old). I can’t describe the present condition.",
     );
   let i = view.frames.length - 1;
-  if (!current) {
-    const [_, h, m] = times[0];
-    if (+h > 23 || +m > 59 || +m % 15)
-      return reject("Choose a 15-minute boundary between 00:00 and 23:45 IST.");
-    i = Number(h) * 4 + Number(m) / 15;
-  }
+  if (!current) i = view.frames.findIndex((f) => f.clock === clock);
+  if (i < 0) return reject("That interval is unavailable.");
   const f = view.frames[i];
   const label = current
     ? view.kind === "simulation"
@@ -233,12 +258,28 @@ export async function intervalAnswer(env, user, input, now = Date.now()) {
       : "Incoming telemetry"
     : "Historical replay";
   const day = new Date(f.at + 19800000).toISOString().slice(0, 10);
+  const energy =
+    /\b(energy|kwh|production|generate|generated|produce|produced)\b/.test(q);
+  const extra = [
+    f.sun == null ? "Irradiance unavailable." : `Irradiance ${f.sun} kW/m².`,
+    energy
+      ? f.power === null
+        ? "Interval energy unavailable."
+        : `Estimated energy for this 15-minute interval was ${round(f.power / 4).toLocaleString("en-US")} kWh.${f.observed < view.devices ? " Incomplete coverage." : ""}`
+      : "",
+    f.detail,
+    f.sustained.length
+      ? "Sustained units include " + f.sustained.join(", ") + "."
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const answer = `${label} · Plant ${site} · ${day}, ${f.clock} IST. ${f.observed} of ${view.devices} inverters reported. ${f.power === null ? "Power unavailable." : "Reported AC power was " + f.power.toLocaleString("en-US") + " kW."} ${f.eligible ? `${f.low.length} of ${f.eligible} eligible units were below peers. ${f.sustained.length} met the four-sample rule.` : "Insufficient evidence for a peer comparison."}`;
   return {
     mode: label,
     tool: "monitor",
     day,
-    answer,
+    answer: answer + " " + extra,
     refs: [`interval/${site}/${day}/${f.clock}`],
     monitor: { site, source, index: i, at: f.at },
     source: current ? view.receipt : view.snapshot,

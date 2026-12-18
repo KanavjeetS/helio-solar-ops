@@ -1,0 +1,188 @@
+{
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "fitThrough": "2020-05-21",
+  "sites": {
+    "A": 150,
+    "B": 3
+  },
+  "totals": {
+    "unaltered": {
+      "windows": 153,
+      "peerOnly": 1,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 1,
+      "firstCheckMinutes": {
+        "45": 1,
+        "missed": 152
+      },
+      "expected": null
+    },
+    "equal-output control": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": false
+    },
+    "zero 1": {
+      "windows": 153,
+      "peerOnly": 153,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 153,
+      "firstCheckMinutes": {
+        "45": 153
+      },
+      "expected": true
+    },
+    "zero 10": {
+      "windows": 153,
+      "peerOnly": 153,
+      "plantOnly": 135,
+      "urgent": 0,
+      "either": 153,
+      "firstCheckMinutes": {
+        "45": 153
+      },
+      "expected": true
+    },
+    "zero 12": {
+      "windows": 153,
+      "peerOnly": 153,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "15": 153
+      },
+      "expected": true
+    },
+    "zero 13": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "15": 153
+      },
+      "expected": true
+    },
+    "zero 18": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "15": 153
+      },
+      "expected": true
+    },
+    "zero 22": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "0": 153
+      },
+      "expected": true
+    },
+    "uniform 20% remaining": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "15": 153
+      },
+      "expected": true
+    },
+    "uniform 50% remaining": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 148,
+      "urgent": 0,
+      "either": 148,
+      "firstCheckMinutes": {
+        "45": 148,
+        "missed": 5
+      },
+      "expected": true
+    },
+    "uniform 80% remaining": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": true
+    },
+    "feed gap": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": false
+    },
+    "missing sun": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": false
+    },
+    "no sun": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": false
+    },
+    "one low sample": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 0,
+      "urgent": 0,
+      "either": 0,
+      "firstCheckMinutes": {
+        "missed": 153
+      },
+      "expected": false
+    },
+    "single site-wide zero": {
+      "windows": 153,
+      "peerOnly": 0,
+      "plantOnly": 153,
+      "urgent": 153,
+      "either": 153,
+      "firstCheckMinutes": {
+        "0": 153
+      },
+      "expected": true
+    }
+  }
+}

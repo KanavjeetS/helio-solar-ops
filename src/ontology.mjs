@@ -154,6 +154,22 @@ export function cluster(signals) {
   return groups;
 }
 
+// Each valid hour for a signal starts in [start, end-4]. Pick the earliest
+// closing window and take all windows that contain its last valid start.
+// Any cover must hit that first window, and moving its hit right to this
+// endpoint cannot uncover a later-ending window. Repeat on remaining windows.
+export function sharedHours(component) {
+  let rest = [...component].sort(
+    (a, b) => a.end - b.end || a.start - b.start || a.key.localeCompare(b.key),
+  );
+  const groups = [];
+  while (rest.length) {
+    const pivot = rest[0].end - 4;
+    groups.push(rest.filter((s) => s.start <= pivot));
+    rest = rest.filter((s) => s.start > pivot);
+  }
+  return groups;
+}
 export function graph(
   data,
   user,
@@ -222,66 +238,82 @@ export function graph(
     }
   }
   const groups = cluster(select(objects, "Signal").map((o) => o.properties));
-  for (const group of groups) {
-    const s = group[0].site,
-      start = Math.min(...group.map((g) => g.start)),
-      end = Math.max(...group.map((g) => g.end));
-    const key = `review/${s}/${day}/${threshold}/${start}`;
-    const actions = events.filter((e) => e.site === s && e.review === key);
-    const latest = actions.at(-1);
-    const assets = [...new Set(group.map((x) => x.asset))].sort();
-    const review = add("Review", key, s, {
-      key,
-      day,
-      start,
-      end,
-      assets,
-      kwh: round(group.reduce((a, b) => a + b.kwh, 0)),
-      status: latest?.status ?? "new",
-      outcome: latest?.outcome ?? null,
-      requester: actions.findLast((x) => x.action === "request")?.actor,
-      revision: actions.length,
-      shared: assets.length >= 3,
-    });
-    review.allowed =
-      threshold === 70
-        ? Object.keys(ACTIONS).filter((a) => allowed(user, review, a))
-        : [];
-    for (const item of group) {
-      item.review = key;
-      edge("groups", key, item.key);
-    }
-    for (const e of actions) {
-      const ref = `decision/${s}/${e.seq}`;
-      const {
-        seq,
-        action,
-        status,
-        at,
-        actor,
-        role,
-        hash,
-        outcome,
-        note,
-        source,
-        rule,
-      } = e;
-      add("Decision", ref, s, {
-        seq,
-        action,
-        status,
-        at,
-        role,
-        hash,
-        outcome,
-        review: key,
-        source,
-        rule,
-        ...(user.role === "viewer" ? {} : { actor, note }),
+  for (const component of groups) {
+    const s = component[0].site;
+    const parent = `review/${s}/${day}/${threshold}/${Math.min(...component.map((x) => x.start))}`;
+    const partitions = sharedHours(component);
+    // Once a v1 action exists, retain the original bounds and key. Splitting
+    // only new queues also prevents two actionable versions of the same case.
+    const legacy =
+      partitions.length > 1 &&
+      events.some((e) => e.site === s && e.review === parent);
+    for (const group of legacy ? [component] : partitions) {
+      const start = Math.min(...group.map((g) => g.start)),
+        end = Math.max(...group.map((g) => g.end));
+      const commonStart = Math.max(...group.map((g) => g.start)),
+        commonEnd = Math.min(...group.map((g) => g.end));
+      const key =
+        legacy || partitions.length === 1
+          ? parent
+          : parent + "/shared/" + commonStart;
+      const actions = events.filter((e) => e.site === s && e.review === key);
+      const latest = actions.at(-1);
+      const assets = [...new Set(group.map((x) => x.asset))].sort();
+      const review = add("Review", key, s, {
+        key,
+        day,
+        start,
+        end,
+        assets,
+        kwh: round(group.reduce((a, b) => a + b.kwh, 0)),
+        status: latest?.status ?? "new",
+        outcome: latest?.outcome ?? null,
+        requester: actions.findLast((x) => x.action === "request")?.actor,
+        revision: actions.length,
+        grouping: legacy ? "legacy-chain" : "shared-hour",
+        common: legacy ? null : { start: commonStart, end: commonEnd },
+        shared: !legacy && assets.length >= 3,
       });
-      edge("documents", key, ref);
+      review.allowed =
+        threshold === 70
+          ? Object.keys(ACTIONS).filter((a) => allowed(user, review, a))
+          : [];
+      for (const item of group) {
+        item.review = key;
+        edge("groups", key, item.key);
+      }
+      for (const e of actions) {
+        const ref = `decision/${s}/${e.seq}`;
+        const {
+          seq,
+          action,
+          status,
+          at,
+          actor,
+          role,
+          hash,
+          outcome,
+          note,
+          source,
+          rule,
+        } = e;
+        add("Decision", ref, s, {
+          seq,
+          action,
+          status,
+          at,
+          role,
+          hash,
+          outcome,
+          review: key,
+          source,
+          rule,
+          ...(user.role === "viewer" ? {} : { actor, note }),
+        });
+        edge("documents", key, ref);
+      }
+      delete review.requester;
     }
-    delete review.requester;
   }
   return { objects, links };
 }

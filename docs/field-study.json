@@ -1,0 +1,110 @@
+{
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "policy": "field-v1",
+  "unit": "plant-hour, IST, half-open",
+  "grouping": {
+    "chains": 47,
+    "bridges": 16,
+    "newCount": 65
+  },
+  "states": {
+    "low-sun": 3670,
+    "uncalibrated": 371,
+    "incomplete": 1088,
+    "within-screen": 1376,
+    "low-conversion": 11,
+    "all-zero": 9,
+    "conversion-watch": 2,
+    "many-zero": 1
+  },
+  "plantAlerts": [
+    {
+      "site": "B",
+      "day": "2020-06-02",
+      "clock": "12:30",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 1.083,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-02",
+      "clock": "16:15",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.378,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-06",
+      "clock": "14:30",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.603,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-10",
+      "clock": "11:15",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.768,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-11",
+      "clock": "12:00",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.621,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-13",
+      "clock": "10:45",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.503,
+      "peerEligible": 0
+    },
+    {
+      "site": "B",
+      "day": "2020-06-16",
+      "clock": "14:30",
+      "kind": "all-zero",
+      "observed": 22,
+      "zero": 22,
+      "kW": 0,
+      "sun": 0.563,
+      "peerEligible": 0
+    }
+  ],
+  "population": {
+    "plant": 7,
+    "peers": 159,
+    "quiet": 510,
+    "incomplete": 249,
+    "dark": 707
+  },
+  "sample": 103,
+  "adjudication": "pending",
+  "fieldPrecision": null,
+  "fieldRecall": null
+}

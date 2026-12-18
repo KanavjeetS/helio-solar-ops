@@ -60,3 +60,17 @@ The included code is suitable for a private repository and local evaluation. Bef
 On a fresh checkout, run `python tools/ingest.py` to rebuild the replay and timeline before starting. CI performs the pinned download when either file is missing. The upstream endpoint must be available. The container embeds derived features, so keep image releases private until authorized for redistribution.
 
 The checks workflow exercises Node on Linux and Windows, Python ingestion and a container smoke test. The release workflow is triggered by version tags, uses the release environment, and publishes an image to GHCR with package-write scope. Enable required reviewers in that environment before pushing release tags. No repository creation, tag or registry publication is performed by the source package itself.
+
+## Maintenance drafts
+
+The optional Node command reads a verified local SQLite ledger, selects a single site, excludes closed and ambiguous legacy cases, and emits minimal draft records. It requires a separate supervisor approval and matching source, asset list and estimate. Check pending output without sending anything.
+
+```sh
+DB_FILE=/private/helio.sqlite HANDOFF_SITE=B npm run drafts
+```
+
+For an approved integration, supply those variables plus `HANDOFF_URL` and `HANDOFF_KEY` through a secret manager and run `node src/handoff.mjs --deliver` on a schedule. Use an independent 32-byte key encoded as 64 lowercase hex characters. Only HTTPS and local IPv4 loopback are allowed. Credentials in URLs and redirects are rejected. No destination is set by default.
+
+The receiver must validate an HMAC-SHA256 hex signature in `x-helio-signature` over the UTF-8 bytes of `helio-draft-v1\n{sent}\n{body}`. Verify `x-helio-sent` in Unix milliseconds against a short clock-skew window. Require `idempotency-key` to equal the approved event hash and atomically deduplicate on that value. Return 2xx JSON with fields `approval` equal to that hash and `draft` containing a stable 1–80 character identifier from letters, digits, underscores and hyphens. A retry must receive the original ID. Payloads omit people, notes, tokens and commands. Every request sets `dispatch` to false.
+
+A network failure, timeout, invalid receipt or lost response leaves the same ID retryable. One invocation performs at most one attempt per item. Retry delays double from 60 seconds. Six attempts park an item for manual reconciliation. Monitor nonzero exits and the destination-specific `handoff_receipts` table. Compare the receiver’s ledger before resolving any uncertain delivery. Recheck open status in the receiving application before anyone acts. An in-flight draft can race with closure. External cancellations, retries after closure and work scheduling are outside this adapter. Verify reader permissions and never point a replay or test ledger at an operational system.

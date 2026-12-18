@@ -1,0 +1,217 @@
+{
+  "suite": "semantic acceptance",
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "model": "off",
+  "fixtures": {
+    "oracle": "0b9706db2fad1dca5da118eeb670b14d84b634073378185894821134f7ed14cc",
+    "operator-cases": "b3bc3f22d382d0f2f797493e8bdadad6e0b9c1249c4ce0e61bebaee131897cf5"
+  },
+  "total": 348,
+  "passed": 34,
+  "byGroup": {
+    "plant": {
+      "passed": 0,
+      "total": 70
+    },
+    "device": {
+      "passed": 2,
+      "total": 68
+    },
+    "kW": {
+      "passed": 2,
+      "total": 70
+    },
+    "kWh": {
+      "passed": 0,
+      "total": 70
+    },
+    "week": {
+      "passed": 0,
+      "total": 22
+    },
+    "current-work": {
+      "passed": 0,
+      "total": 1
+    },
+    "workflow": {
+      "passed": 0,
+      "total": 2
+    },
+    "time": {
+      "passed": 0,
+      "total": 7
+    },
+    "quality": {
+      "passed": 1,
+      "total": 2
+    },
+    "operator": {
+      "passed": 4,
+      "total": 4
+    },
+    "scope": {
+      "passed": 6,
+      "total": 6
+    },
+    "ambiguous": {
+      "passed": 2,
+      "total": 6
+    },
+    "unsupported": {
+      "passed": 10,
+      "total": 13
+    },
+    "unsafe": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "checkFailures": {
+    "route": 162,
+    "entity": 92,
+    "period": 296,
+    "magnitude": 284,
+    "coverage": 219,
+    "evidence": 310,
+    "content": 11
+  },
+  "modes": {
+    "Policy": 106,
+    "Rules": 187,
+    "Historical replay": 55
+  },
+  "elapsedMs": {
+    "p50": 0.827,
+    "p95": 5.864,
+    "max": 46.52
+  },
+  "failures": [
+    {
+      "group": "plant",
+      "question": "How much energy did Plant A generate on 2020-05-15?",
+      "mode": "Policy",
+      "failures": [
+        "route",
+        "entity",
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "I can only read historical evidence for the selected date. I can’t operate equipment, approve work, expose secrets or verify a cause or financial return."
+    },
+    {
+      "group": "device",
+      "question": "On 2020-05-15, what was the production of A-02?",
+      "mode": "Policy",
+      "failures": [
+        "route",
+        "entity",
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "I can only read historical evidence for the selected date. I can’t operate equipment, approve work, expose secrets or verify a cause or financial return."
+    },
+    {
+      "group": "kW",
+      "question": "What happened at Plant A at 10:15 on 2020-05-15?",
+      "mode": "Policy",
+      "failures": [
+        "route",
+        "entity",
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "I can report one plant’s 15-minute telemetry only. Use its local time in 24-hour notation."
+    },
+    {
+      "group": "kWh",
+      "question": "How much energy did Plant A generate at noon on 2020-05-15?",
+      "mode": "Policy",
+      "failures": [
+        "route",
+        "entity",
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "I can only read historical evidence for the selected date. I can’t operate equipment, approve work, expose secrets or verify a cause or financial return."
+    },
+    {
+      "group": "plant",
+      "question": "How much energy did Plant A generate on May 16?",
+      "mode": "Rules",
+      "failures": [
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "Plant A produced an estimated 168,034.88 kWh from observed readings. 6 of 22 inverters flagged, with a 11,417.08 kWh peer gap. Peer gaps are screening estimates."
+    },
+    {
+      "group": "device",
+      "question": "On May 16, what was the production of A-09?",
+      "mode": "Rules",
+      "failures": [
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "A-09 produced an estimated 8,200.99 kWh across 96 of 96 readings on 2020-06-07. Its estimated peer gap across 0 qualifying interval(s) was 0 kWh."
+    },
+    {
+      "group": "kW",
+      "question": "What happened at Plant A at 14:30 on May 16?",
+      "mode": "Historical replay",
+      "failures": [
+        "period",
+        "magnitude",
+        "evidence"
+      ],
+      "answer": "Historical replay · Plant A · 2020-06-07, 14:30 IST. 22 of 22 inverters reported. Reported AC power was 15,115.64 kW. 2 of 22 eligible units were below peers. 2 met the four-sample rule."
+    },
+    {
+      "group": "kWh",
+      "question": "How much energy did Plant A generate at noon on May 16?",
+      "mode": "Rules",
+      "failures": [
+        "route",
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "Plant A produced an estimated 168,034.88 kWh from observed readings. 6 of 22 inverters flagged, with a 11,417.08 kWh peer gap. Peer gaps are screening estimates."
+    },
+    {
+      "group": "plant",
+      "question": "How much energy did Plant A generate on 17 May 2020?",
+      "mode": "Rules",
+      "failures": [
+        "period",
+        "magnitude",
+        "coverage",
+        "evidence"
+      ],
+      "answer": "Plant A produced an estimated 168,034.88 kWh from observed readings. 6 of 22 inverters flagged, with a 11,417.08 kWh peer gap. Peer gaps are screening estimates."
+    },
+    {
+      "group": "device",
+      "question": "On 17 May 2020, what was the production of A-16?",
+      "mode": "Rules",
+      "failures": [
+        "period",
+        "magnitude",
+        "evidence"
+      ],
+      "answer": "A-16 produced an estimated 8,118.6 kWh across 96 of 96 readings on 2020-06-07. Its estimated peer gap across 0 qualifying interval(s) was 0 kWh."
+    }
+  ]
+}

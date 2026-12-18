@@ -1,0 +1,3598 @@
+{
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "selected": "2020-06-07",
+  "cases": [
+    {
+      "question": "How much energy did Plant A generate on 2020-05-15?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-15"
+      ],
+      "asset": null,
+      "value": 137707.75,
+      "observed": 1954,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-15, what was the production of A-02?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-15"
+      ],
+      "asset": "A-02",
+      "value": 6335.82,
+      "observed": 84,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on 2020-05-15?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-15"
+      ],
+      "time": "10:15",
+      "value": 15531.95,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-05-15?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-15"
+      ],
+      "time": "12:00",
+      "value": 3812.7020833,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on May 16?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-16"
+      ],
+      "asset": null,
+      "value": 142089.97,
+      "observed": 1934,
+      "possible": 2112
+    },
+    {
+      "question": "On May 16, what was the production of A-09?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-16"
+      ],
+      "asset": "A-09",
+      "value": 6694.78,
+      "observed": 88,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on May 16?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-16"
+      ],
+      "time": "14:30",
+      "value": 16046.5160714,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 16?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-16"
+      ],
+      "time": "12:00",
+      "value": 4852.345982125,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 17 May 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-17"
+      ],
+      "asset": null,
+      "value": 165243.85,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 17 May 2020, what was the production of A-16?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-17"
+      ],
+      "asset": "A-16",
+      "value": 7442.33,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on 17 May 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-17"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 17 May 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-17"
+      ],
+      "time": "12:00",
+      "value": 4392.420089325,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on May 18, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-18"
+      ],
+      "asset": null,
+      "value": 117742.43,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 18, 2020, what was the production of A-01?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-18"
+      ],
+      "asset": "A-01",
+      "value": 4992.63,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on May 18, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-18"
+      ],
+      "time": "08:45",
+      "value": 4149.9160714,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 18, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-18"
+      ],
+      "time": "12:00",
+      "value": 4402.04151785,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-05-19?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-19"
+      ],
+      "asset": null,
+      "value": 133062.6,
+      "observed": 1990,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-19, what was the production of A-08?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-19"
+      ],
+      "asset": "A-08",
+      "value": 6123.18,
+      "observed": 93,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on 2020-05-19?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-19"
+      ],
+      "time": "11:00",
+      "value": 22248.7232138,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-05-19?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-19"
+      ],
+      "time": "12:00",
+      "value": null,
+      "observed": 0
+    },
+    {
+      "question": "How much energy did Plant A generate on May 20?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-20"
+      ],
+      "asset": null,
+      "value": 131271.15,
+      "observed": 1672,
+      "possible": 2112
+    },
+    {
+      "question": "On May 20, what was the production of A-15?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-20"
+      ],
+      "asset": "A-15",
+      "value": 5918.52,
+      "observed": 76,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on May 20?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-20"
+      ],
+      "time": "10:15",
+      "value": 23596.942858,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 20?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-20"
+      ],
+      "time": "12:00",
+      "value": 6788.74776775,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 21 May 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-21"
+      ],
+      "asset": null,
+      "value": 165685.59,
+      "observed": 1368,
+      "possible": 2112
+    },
+    {
+      "question": "On 21 May 2020, what was the production of A-22?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-21"
+      ],
+      "asset": "A-22",
+      "value": 7756.43,
+      "observed": 65,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on 21 May 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-21"
+      ],
+      "time": "14:30",
+      "value": 15224.6696429,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 21 May 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-21"
+      ],
+      "time": "12:00",
+      "value": 5755.604464525,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through 21 May 2020?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-15",
+        "2020-05-16",
+        "2020-05-17",
+        "2020-05-18",
+        "2020-05-19",
+        "2020-05-20",
+        "2020-05-21"
+      ],
+      "asset": null,
+      "value": 992803.34,
+      "observed": 13142,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on May 22, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-22"
+      ],
+      "asset": null,
+      "value": 156957.53,
+      "observed": 2028,
+      "possible": 2112
+    },
+    {
+      "question": "On May 22, 2020, what was the production of A-07?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-22"
+      ],
+      "asset": "A-07",
+      "value": 7224.52,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on May 22, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-22"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 22, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-22"
+      ],
+      "time": "12:00",
+      "value": 6919.34062475,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-05-23?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-23"
+      ],
+      "asset": null,
+      "value": 186471.05,
+      "observed": 1958,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-23, what was the production of A-14?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-23"
+      ],
+      "asset": "A-14",
+      "value": 8349.79,
+      "observed": 89,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on 2020-05-23?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-23"
+      ],
+      "time": "08:45",
+      "value": 16490.969643,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-05-23?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-23"
+      ],
+      "time": "12:00",
+      "value": 6741.698214,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on May 24?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-24"
+      ],
+      "asset": null,
+      "value": 174954.46,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 24, what was the production of A-21?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-24"
+      ],
+      "asset": "A-21",
+      "value": 7266.17,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on May 24?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-24"
+      ],
+      "time": "11:00",
+      "value": 23046.9214279,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 24?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-24"
+      ],
+      "time": "12:00",
+      "value": 6389.51071425,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through May 24?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-18",
+        "2020-05-19",
+        "2020-05-20",
+        "2020-05-21",
+        "2020-05-22",
+        "2020-05-23",
+        "2020-05-24"
+      ],
+      "asset": null,
+      "value": 1066144.81,
+      "observed": 13240,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on 25 May 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-25"
+      ],
+      "asset": null,
+      "value": 192894.02,
+      "observed": 2060,
+      "possible": 2112
+    },
+    {
+      "question": "On 25 May 2020, what was the production of A-06?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-25"
+      ],
+      "asset": "A-06",
+      "value": 9017.01,
+      "observed": 94,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on 25 May 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-25"
+      ],
+      "time": "10:15",
+      "value": 22560.1714283,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 25 May 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-25"
+      ],
+      "time": "12:00",
+      "value": 6703.15625,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on May 26, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-26"
+      ],
+      "asset": null,
+      "value": 172370.94,
+      "observed": 2072,
+      "possible": 2112
+    },
+    {
+      "question": "On May 26, 2020, what was the production of A-13?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-26"
+      ],
+      "asset": "A-13",
+      "value": 7873.85,
+      "observed": 93,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on May 26, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-26"
+      ],
+      "time": "14:30",
+      "value": 15467.0714284,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 26, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-26"
+      ],
+      "time": "12:00",
+      "value": 5655.628124925,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-05-27?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-27"
+      ],
+      "asset": null,
+      "value": 146426.94,
+      "observed": 2052,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-27, what was the production of A-20?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-27"
+      ],
+      "asset": "A-20",
+      "value": 6685.37,
+      "observed": 91,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on 2020-05-27?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-27"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-05-27?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-27"
+      ],
+      "time": "12:00",
+      "value": 6492.98169625,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through 2020-05-27?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-21",
+        "2020-05-22",
+        "2020-05-23",
+        "2020-05-24",
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27"
+      ],
+      "asset": null,
+      "value": 1195760.53,
+      "observed": 13650,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on May 28?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-28"
+      ],
+      "asset": null,
+      "value": 183279.85,
+      "observed": 1980,
+      "possible": 2112
+    },
+    {
+      "question": "On May 28, what was the production of A-05?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-28"
+      ],
+      "asset": "A-05",
+      "value": 8538.52,
+      "observed": 90,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on May 28?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-28"
+      ],
+      "time": "08:45",
+      "value": 16322.875,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 28?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-28"
+      ],
+      "time": "12:00",
+      "value": 6467.644643,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 29 May 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-29"
+      ],
+      "asset": null,
+      "value": 178277.64,
+      "observed": 1490,
+      "possible": 2112
+    },
+    {
+      "question": "On 29 May 2020, what was the production of A-12?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-29"
+      ],
+      "asset": "A-12",
+      "value": 7465.18,
+      "observed": 71,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on 29 May 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-29"
+      ],
+      "time": "11:00",
+      "value": 25039.755357,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 29 May 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-29"
+      ],
+      "time": "12:00",
+      "value": 6373.6723215,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on May 30, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-30"
+      ],
+      "asset": null,
+      "value": 159010.78,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 30, 2020, what was the production of A-19?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-30"
+      ],
+      "asset": "A-19",
+      "value": 7294.87,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on May 30, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-30"
+      ],
+      "time": "10:15",
+      "value": 9409.9999999,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on May 30, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-30"
+      ],
+      "time": "12:00",
+      "value": 7287.55312475,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through May 30, 2020?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-24",
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30"
+      ],
+      "asset": null,
+      "value": 1207214.63,
+      "observed": 13878,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-05-31?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-05-31"
+      ],
+      "asset": null,
+      "value": 131484.77,
+      "observed": 2106,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-31, what was the production of A-04?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-05-31"
+      ],
+      "asset": "A-04",
+      "value": 5864.11,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on 2020-05-31?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-05-31"
+      ],
+      "time": "14:30",
+      "value": 4861.3928573,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-05-31?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-05-31"
+      ],
+      "time": "12:00",
+      "value": 4802.276785475,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 1?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-01"
+      ],
+      "asset": null,
+      "value": 127422.87,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 1, what was the production of A-11?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-01"
+      ],
+      "asset": "A-11",
+      "value": 6165.01,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on June 1?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-01"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 1?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-01"
+      ],
+      "time": "12:00",
+      "value": 2837.76160715,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2 June 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-02"
+      ],
+      "asset": null,
+      "value": 162166.9,
+      "observed": 2088,
+      "possible": 2112
+    },
+    {
+      "question": "On 2 June 2020, what was the production of A-18?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-02"
+      ],
+      "asset": "A-18",
+      "value": 7479.43,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on 2 June 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-02"
+      ],
+      "time": "08:45",
+      "value": 15895.6160714,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2 June 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-02"
+      ],
+      "time": "12:00",
+      "value": 4432.77857145,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through 2 June 2020?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30",
+        "2020-05-31",
+        "2020-06-01",
+        "2020-06-02"
+      ],
+      "asset": null,
+      "value": 1088069.75,
+      "observed": 13940,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on June 3, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-03"
+      ],
+      "asset": null,
+      "value": 164627.11,
+      "observed": 2094,
+      "possible": 2112
+    },
+    {
+      "question": "On June 3, 2020, what was the production of A-03?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-03"
+      ],
+      "asset": "A-03",
+      "value": 7504.24,
+      "observed": 95,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on June 3, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-03"
+      ],
+      "time": "11:00",
+      "value": 20952.2249998,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 3, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-03"
+      ],
+      "time": "12:00",
+      "value": 5022.101339275,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-06-04?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-04"
+      ],
+      "asset": null,
+      "value": 178943.79,
+      "observed": 2052,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-04, what was the production of A-10?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-04"
+      ],
+      "asset": "A-10",
+      "value": 8031.69,
+      "observed": 91,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on 2020-06-04?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-04"
+      ],
+      "time": "10:15",
+      "value": 17488.6357142,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-06-04?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-04"
+      ],
+      "time": "12:00",
+      "value": 6219.395536075,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 5?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-05"
+      ],
+      "asset": null,
+      "value": 168643.54,
+      "observed": 2080,
+      "possible": 2112
+    },
+    {
+      "question": "On June 5, what was the production of A-17?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-05"
+      ],
+      "asset": "A-17",
+      "value": 7717.62,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on June 5?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-05"
+      ],
+      "time": "14:30",
+      "value": 24731.517857,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 5?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-05"
+      ],
+      "time": "12:00",
+      "value": 2544.704017825,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through June 5?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-30",
+        "2020-05-31",
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03",
+        "2020-06-04",
+        "2020-06-05"
+      ],
+      "asset": null,
+      "value": 1092299.76,
+      "observed": 14644,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on 6 June 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": null,
+      "value": 140083.15,
+      "observed": 2052,
+      "possible": 2112
+    },
+    {
+      "question": "On 6 June 2020, what was the production of A-02?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": "A-02",
+      "value": 6537.38,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on 6 June 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 6 June 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "12:00",
+      "value": 4386.298214275,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 7, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-07"
+      ],
+      "asset": null,
+      "value": 168034.88,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 7, 2020, what was the production of A-09?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-07"
+      ],
+      "asset": "A-09",
+      "value": 8200.99,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on June 7, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "08:45",
+      "value": 10804.35,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 7, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "12:00",
+      "value": 7038.65892875,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-06-08?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-08"
+      ],
+      "asset": null,
+      "value": 182521.86,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-08, what was the production of A-16?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-08"
+      ],
+      "asset": "A-16",
+      "value": 8299.92,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on 2020-06-08?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-08"
+      ],
+      "time": "11:00",
+      "value": 25516.403571,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-06-08?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-08"
+      ],
+      "time": "12:00",
+      "value": 5492.3464285,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through 2020-06-08?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-06-02",
+        "2020-06-03",
+        "2020-06-04",
+        "2020-06-05",
+        "2020-06-06",
+        "2020-06-07",
+        "2020-06-08"
+      ],
+      "asset": null,
+      "value": 1165021.23,
+      "observed": 14590,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on June 9?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-09"
+      ],
+      "asset": null,
+      "value": 176809.38,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 9, what was the production of A-01?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-09"
+      ],
+      "asset": "A-01",
+      "value": 7369.22,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on June 9?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-09"
+      ],
+      "time": "10:15",
+      "value": 21183.8553576,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 9?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-09"
+      ],
+      "time": "12:00",
+      "value": 4947.1049107,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 10 June 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-10"
+      ],
+      "asset": null,
+      "value": 141484.39,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 10 June 2020, what was the production of A-08?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-10"
+      ],
+      "asset": "A-08",
+      "value": 6400.99,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on 10 June 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-10"
+      ],
+      "time": "14:30",
+      "value": 12736.875,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 10 June 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-10"
+      ],
+      "time": "12:00",
+      "value": 7106.18794675,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 11, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-11"
+      ],
+      "asset": null,
+      "value": 123543.71,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 11, 2020, what was the production of A-15?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-11"
+      ],
+      "asset": "A-15",
+      "value": 5650.03,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on June 11, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-11"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 11, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-11"
+      ],
+      "time": "12:00",
+      "value": 4993.23437505,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through June 11, 2020?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-06-05",
+        "2020-06-06",
+        "2020-06-07",
+        "2020-06-08",
+        "2020-06-09",
+        "2020-06-10",
+        "2020-06-11"
+      ],
+      "asset": null,
+      "value": 1101120.91,
+      "observed": 14692,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-06-12?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-12"
+      ],
+      "asset": null,
+      "value": 127822.43,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-12, what was the production of A-22?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-12"
+      ],
+      "asset": "A-22",
+      "value": 5864.24,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on 2020-06-12?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-12"
+      ],
+      "time": "08:45",
+      "value": 8834.8910714,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-06-12?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-12"
+      ],
+      "time": "12:00",
+      "value": 5464.910268,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 13?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-13"
+      ],
+      "asset": null,
+      "value": 185508.14,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 13, what was the production of A-07?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-13"
+      ],
+      "asset": "A-07",
+      "value": 8290.16,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 11:00 on June 13?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-13"
+      ],
+      "time": "11:00",
+      "value": 23667.8285709,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 13?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-13"
+      ],
+      "time": "12:00",
+      "value": 6960.829464,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 14 June 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-14"
+      ],
+      "asset": null,
+      "value": 155377.33,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 14 June 2020, what was the production of A-14?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-14"
+      ],
+      "asset": "A-14",
+      "value": 7190.12,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on 14 June 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-14"
+      ],
+      "time": "10:15",
+      "value": 16705.044643,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 14 June 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-14"
+      ],
+      "time": "12:00",
+      "value": 3637.747767875,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through 14 June 2020?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-06-08",
+        "2020-06-09",
+        "2020-06-10",
+        "2020-06-11",
+        "2020-06-12",
+        "2020-06-13",
+        "2020-06-14"
+      ],
+      "asset": null,
+      "value": 1093067.24,
+      "observed": 14784,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant A generate on June 15, 2020?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-15"
+      ],
+      "asset": null,
+      "value": 148120.96,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 15, 2020, what was the production of A-21?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-15"
+      ],
+      "asset": "A-21",
+      "value": 6816.76,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 14:30 on June 15, 2020?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-15"
+      ],
+      "time": "14:30",
+      "value": 21599.617858,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 15, 2020?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-15"
+      ],
+      "time": "12:00",
+      "value": 5147.8879463,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on 2020-06-16?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-16"
+      ],
+      "asset": null,
+      "value": 136376.69,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-16, what was the production of A-06?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-16"
+      ],
+      "asset": "A-06",
+      "value": 6336.93,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 00:00 on 2020-06-16?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-16"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on 2020-06-16?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-16"
+      ],
+      "time": "12:00",
+      "value": 1817.320535725,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate on June 17?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-17"
+      ],
+      "asset": null,
+      "value": 130095.89,
+      "observed": 2068,
+      "possible": 2112
+    },
+    {
+      "question": "On June 17, what was the production of A-13?",
+      "kind": "device",
+      "site": "A",
+      "days": [
+        "2020-06-17"
+      ],
+      "asset": "A-13",
+      "value": 5952.99,
+      "observed": 94,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant A at 08:45 on June 17?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-17"
+      ],
+      "time": "08:45",
+      "value": 8452.9375,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon on June 17?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-17"
+      ],
+      "time": "12:00",
+      "value": 6192.763839425,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant A in the last 7 days through June 17?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-06-11",
+        "2020-06-12",
+        "2020-06-13",
+        "2020-06-14",
+        "2020-06-15",
+        "2020-06-16",
+        "2020-06-17"
+      ],
+      "asset": null,
+      "value": 1006845.15,
+      "observed": 14740,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did A-02 produce last week?",
+      "kind": "week",
+      "site": "A",
+      "days": [
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30",
+        "2020-05-31"
+      ],
+      "asset": "A-02",
+      "value": 54074.95,
+      "observed": 640,
+      "possible": 672
+    },
+    {
+      "question": "How much energy did Plant A generate on June 6?",
+      "kind": "plant",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": null,
+      "value": 140083.15,
+      "observed": 2052,
+      "possible": 2112
+    },
+    {
+      "question": "What happened at Plant A at 10:15 on June 6?",
+      "kind": "kW",
+      "site": "A",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "10:15",
+      "value": 18540.1107147,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant A generate at noon?",
+      "kind": "kWh",
+      "site": "A",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "12:00",
+      "value": 7038.65892875,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-05-15?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-15"
+      ],
+      "asset": null,
+      "value": 162859.43,
+      "observed": 2090,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-15, what was the production of B-03?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-15"
+      ],
+      "asset": "B-03",
+      "value": 9243.34,
+      "observed": 95,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on 2020-05-15?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-15"
+      ],
+      "time": "10:15",
+      "value": 17041.513333333332,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-05-15?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-15"
+      ],
+      "time": "12:00",
+      "value": 4136.198690476191,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on May 16?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-16"
+      ],
+      "asset": null,
+      "value": 138563.35,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 16, what was the production of B-10?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-16"
+      ],
+      "asset": "B-10",
+      "value": 2980.41,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on May 16?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-16"
+      ],
+      "time": "14:30",
+      "value": 18605.33714285714,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 16?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-16"
+      ],
+      "time": "12:00",
+      "value": 3931.924761904762,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 17 May 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-17"
+      ],
+      "asset": null,
+      "value": 136098.24,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 17 May 2020, what was the production of B-17?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-17"
+      ],
+      "asset": "B-17",
+      "value": 7008.43,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on 17 May 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-17"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 17 May 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-17"
+      ],
+      "time": "12:00",
+      "value": 4021.265952380952,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on May 18, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-18"
+      ],
+      "asset": null,
+      "value": 129753.14,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 18, 2020, what was the production of B-02?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-18"
+      ],
+      "asset": "B-02",
+      "value": 3455.07,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on May 18, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-18"
+      ],
+      "time": "08:45",
+      "value": 12061.288571428571,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 18, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-18"
+      ],
+      "time": "12:00",
+      "value": 4221.068452380952,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-05-19?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-19"
+      ],
+      "asset": null,
+      "value": 108388.71,
+      "observed": 2020,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-19, what was the production of B-09?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-19"
+      ],
+      "asset": "B-09",
+      "value": 6652.05,
+      "observed": 88,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on 2020-05-19?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-19"
+      ],
+      "time": "11:00",
+      "value": 15573.375238095237,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-05-19?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-19"
+      ],
+      "time": "12:00",
+      "value": 3943.4005952380953,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on May 20?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-20"
+      ],
+      "asset": null,
+      "value": 86165.36,
+      "observed": 1510,
+      "possible": 2112
+    },
+    {
+      "question": "On May 20, what was the production of B-16?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-20"
+      ],
+      "asset": "B-16",
+      "value": 2446.04,
+      "observed": 39,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on May 20?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-20"
+      ],
+      "time": "10:15",
+      "value": 5346.84,
+      "observed": 12
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 20?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-20"
+      ],
+      "time": "12:00",
+      "value": 1281.9216666666669,
+      "observed": 12
+    },
+    {
+      "question": "How much energy did Plant B generate on 21 May 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-21"
+      ],
+      "asset": null,
+      "value": 120755.36,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On 21 May 2020, what was the production of B-01?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-21"
+      ],
+      "asset": "B-01",
+      "value": 9135.16,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on 21 May 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-21"
+      ],
+      "time": "14:30",
+      "value": 18591.08952380952,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 21 May 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-21"
+      ],
+      "time": "12:00",
+      "value": 3003.8616666666667,
+      "observed": 18
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through 21 May 2020?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-15",
+        "2020-05-16",
+        "2020-05-17",
+        "2020-05-18",
+        "2020-05-19",
+        "2020-05-20",
+        "2020-05-21"
+      ],
+      "asset": null,
+      "value": 882583.59,
+      "observed": 13684,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on May 22, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-22"
+      ],
+      "asset": null,
+      "value": 121852.98,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On May 22, 2020, what was the production of B-08?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-22"
+      ],
+      "asset": "B-08",
+      "value": 9801.86,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on May 22, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-22"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 22, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-22"
+      ],
+      "time": "12:00",
+      "value": 3138.112261904762,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-05-23?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-23"
+      ],
+      "asset": null,
+      "value": 122612.63,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-23, what was the production of B-15?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-23"
+      ],
+      "asset": "B-15",
+      "value": null,
+      "observed": 0,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on 2020-05-23?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-23"
+      ],
+      "time": "08:45",
+      "value": 12937.260476190475,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-05-23?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-23"
+      ],
+      "time": "12:00",
+      "value": 3123.2040476190477,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on May 24?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-24"
+      ],
+      "asset": null,
+      "value": 117152.35,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On May 24, what was the production of B-22?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-24"
+      ],
+      "asset": "B-22",
+      "value": 9068.87,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on May 24?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-24"
+      ],
+      "time": "11:00",
+      "value": 12448.370476190477,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 24?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-24"
+      ],
+      "time": "12:00",
+      "value": 2430.77,
+      "observed": 18
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through May 24?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-18",
+        "2020-05-19",
+        "2020-05-20",
+        "2020-05-21",
+        "2020-05-22",
+        "2020-05-23",
+        "2020-05-24"
+      ],
+      "asset": null,
+      "value": 806680.53,
+      "observed": 12554,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on 25 May 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-25"
+      ],
+      "asset": null,
+      "value": 142394.06,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On 25 May 2020, what was the production of B-07?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-25"
+      ],
+      "asset": "B-07",
+      "value": 8809.26,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on 25 May 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-25"
+      ],
+      "time": "10:15",
+      "value": 16861.33380952381,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 25 May 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-25"
+      ],
+      "time": "12:00",
+      "value": 4273.1483333333335,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on May 26, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-26"
+      ],
+      "asset": null,
+      "value": 140870.8,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On May 26, 2020, what was the production of B-14?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-26"
+      ],
+      "asset": "B-14",
+      "value": 9311.7,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on May 26, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-26"
+      ],
+      "time": "14:30",
+      "value": 17324.253333333334,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 26, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-26"
+      ],
+      "time": "12:00",
+      "value": 3943.695,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-05-27?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-27"
+      ],
+      "asset": null,
+      "value": 108866.56,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-27, what was the production of B-21?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-27"
+      ],
+      "asset": "B-21",
+      "value": null,
+      "observed": 0,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on 2020-05-27?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-27"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-05-27?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-27"
+      ],
+      "time": "12:00",
+      "value": 2395.392738095238,
+      "observed": 18
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through 2020-05-27?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-21",
+        "2020-05-22",
+        "2020-05-23",
+        "2020-05-24",
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27"
+      ],
+      "asset": null,
+      "value": 874504.74,
+      "observed": 12096,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on May 28?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-28"
+      ],
+      "asset": null,
+      "value": 121935.72,
+      "observed": 1728,
+      "possible": 2112
+    },
+    {
+      "question": "On May 28, what was the production of B-06?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-28"
+      ],
+      "asset": "B-06",
+      "value": 3459.88,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on May 28?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-28"
+      ],
+      "time": "08:45",
+      "value": 13433.65380952381,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 28?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-28"
+      ],
+      "time": "12:00",
+      "value": 3404.570476190476,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on 29 May 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-29"
+      ],
+      "asset": null,
+      "value": 121344.29,
+      "observed": 1834,
+      "possible": 2112
+    },
+    {
+      "question": "On 29 May 2020, what was the production of B-13?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-29"
+      ],
+      "asset": "B-13",
+      "value": 7925.92,
+      "observed": 95,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on 29 May 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-29"
+      ],
+      "time": "11:00",
+      "value": 10344.173333333334,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 29 May 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-29"
+      ],
+      "time": "12:00",
+      "value": 2673.0994047619047,
+      "observed": 18
+    },
+    {
+      "question": "How much energy did Plant B generate on May 30, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-30"
+      ],
+      "asset": null,
+      "value": 150214.11,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On May 30, 2020, what was the production of B-20?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-30"
+      ],
+      "asset": "B-20",
+      "value": 6597.17,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on May 30, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-30"
+      ],
+      "time": "10:15",
+      "value": 14249.540476190476,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on May 30, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-30"
+      ],
+      "time": "12:00",
+      "value": 3475.1477380952383,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through May 30, 2020?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-24",
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30"
+      ],
+      "asset": null,
+      "value": 902777.89,
+      "observed": 12586,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-05-31?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-05-31"
+      ],
+      "asset": null,
+      "value": 136091.53,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-05-31, what was the production of B-05?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-05-31"
+      ],
+      "asset": "B-05",
+      "value": 6668.83,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on 2020-05-31?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-05-31"
+      ],
+      "time": "14:30",
+      "value": 8659.581904761904,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-05-31?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-05-31"
+      ],
+      "time": "12:00",
+      "value": 5697.464642857143,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 1?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-01"
+      ],
+      "asset": null,
+      "value": 90920.32,
+      "observed": 2090,
+      "possible": 2112
+    },
+    {
+      "question": "On June 1, what was the production of B-12?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-01"
+      ],
+      "asset": "B-12",
+      "value": 3657.27,
+      "observed": 95,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on June 1?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-01"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 1?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-01"
+      ],
+      "time": "12:00",
+      "value": 2124.280238095238,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2 June 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-02"
+      ],
+      "asset": null,
+      "value": 127067.39,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2 June 2020, what was the production of B-19?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-02"
+      ],
+      "asset": "B-19",
+      "value": 3888.45,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on 2 June 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-02"
+      ],
+      "time": "08:45",
+      "value": 13840.97619047619,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2 June 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-02"
+      ],
+      "time": "12:00",
+      "value": 2602.0202380952383,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through 2 June 2020?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30",
+        "2020-05-31",
+        "2020-06-01",
+        "2020-06-02"
+      ],
+      "asset": null,
+      "value": 856439.92,
+      "observed": 13716,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on June 3, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-03"
+      ],
+      "asset": null,
+      "value": 101511.27,
+      "observed": 2090,
+      "possible": 2112
+    },
+    {
+      "question": "On June 3, 2020, what was the production of B-04?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-03"
+      ],
+      "asset": "B-04",
+      "value": 3800.58,
+      "observed": 95,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on June 3, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-03"
+      ],
+      "time": "11:00",
+      "value": 7721.113333333334,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 3, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-03"
+      ],
+      "time": "12:00",
+      "value": 3345.1239285714287,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-06-04?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-04"
+      ],
+      "asset": null,
+      "value": 116197.38,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-04, what was the production of B-11?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-04"
+      ],
+      "asset": "B-11",
+      "value": 6927.43,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on 2020-06-04?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-04"
+      ],
+      "time": "10:15",
+      "value": 12707.40380952381,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-06-04?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-04"
+      ],
+      "time": "12:00",
+      "value": 3187.7659523809525,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 5?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-05"
+      ],
+      "asset": null,
+      "value": 126834.5,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 5, what was the production of B-18?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-05"
+      ],
+      "asset": "B-18",
+      "value": 2892.56,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on June 5?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-05"
+      ],
+      "time": "14:30",
+      "value": 11401.65238095238,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 5?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-05"
+      ],
+      "time": "12:00",
+      "value": 4287.363333333334,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through June 5?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-30",
+        "2020-05-31",
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03",
+        "2020-06-04",
+        "2020-06-05"
+      ],
+      "asset": null,
+      "value": 848836.5,
+      "observed": 14740,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on 6 June 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": null,
+      "value": 128782.96,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 6 June 2020, what was the production of B-03?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": "B-03",
+      "value": 8175.88,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on 6 June 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 6 June 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "12:00",
+      "value": 2945.2015476190477,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 7, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-07"
+      ],
+      "asset": null,
+      "value": 115632.19,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 7, 2020, what was the production of B-10?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-07"
+      ],
+      "asset": "B-10",
+      "value": 7570.66,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on June 7, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "08:45",
+      "value": 15648.873333333333,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 7, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "12:00",
+      "value": 3512.781428571429,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-06-08?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-08"
+      ],
+      "asset": null,
+      "value": 147661.14,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-08, what was the production of B-17?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-08"
+      ],
+      "asset": "B-17",
+      "value": 9066.27,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on 2020-06-08?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-08"
+      ],
+      "time": "11:00",
+      "value": 15456.74142857143,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-06-08?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-08"
+      ],
+      "time": "12:00",
+      "value": 3182.862619047619,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through 2020-06-08?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-06-02",
+        "2020-06-03",
+        "2020-06-04",
+        "2020-06-05",
+        "2020-06-06",
+        "2020-06-07",
+        "2020-06-08"
+      ],
+      "asset": null,
+      "value": 863686.83,
+      "observed": 14762,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on June 9?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-09"
+      ],
+      "asset": null,
+      "value": 135478.42,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 9, what was the production of B-02?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-09"
+      ],
+      "asset": "B-02",
+      "value": 4688.15,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on June 9?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-09"
+      ],
+      "time": "10:15",
+      "value": 13797.033333333333,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 9?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-09"
+      ],
+      "time": "12:00",
+      "value": 3217.3772619047622,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 10 June 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-10"
+      ],
+      "asset": null,
+      "value": 96271.62,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 10 June 2020, what was the production of B-09?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-10"
+      ],
+      "asset": "B-09",
+      "value": 2619.65,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on 10 June 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-10"
+      ],
+      "time": "14:30",
+      "value": 9958.727142857142,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 10 June 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-10"
+      ],
+      "time": "12:00",
+      "value": 3680.5817857142856,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 11, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-11"
+      ],
+      "asset": null,
+      "value": 83961.96,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 11, 2020, what was the production of B-16?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-11"
+      ],
+      "asset": "B-16",
+      "value": 3965.86,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on June 11, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-11"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 11, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-11"
+      ],
+      "time": "12:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through June 11, 2020?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-06-05",
+        "2020-06-06",
+        "2020-06-07",
+        "2020-06-08",
+        "2020-06-09",
+        "2020-06-10",
+        "2020-06-11"
+      ],
+      "asset": null,
+      "value": 834622.79,
+      "observed": 14784,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-06-12?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-12"
+      ],
+      "asset": null,
+      "value": 100726.27,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-12, what was the production of B-01?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-12"
+      ],
+      "asset": "B-01",
+      "value": 4576.53,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on 2020-06-12?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-12"
+      ],
+      "time": "08:45",
+      "value": 3931.352857142857,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-06-12?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-12"
+      ],
+      "time": "12:00",
+      "value": 3394.342380952381,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 13?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-13"
+      ],
+      "asset": null,
+      "value": 111376.95,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 13, what was the production of B-08?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-13"
+      ],
+      "asset": "B-08",
+      "value": 3216.05,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 11:00 on June 13?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-13"
+      ],
+      "time": "11:00",
+      "value": 7473.6866666666665,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 13?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-13"
+      ],
+      "time": "12:00",
+      "value": 3181.7765476190475,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 14 June 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-14"
+      ],
+      "asset": null,
+      "value": 123768.37,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 14 June 2020, what was the production of B-15?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-14"
+      ],
+      "asset": "B-15",
+      "value": 5942.59,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on 14 June 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-14"
+      ],
+      "time": "10:15",
+      "value": 14106.534285714286,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 14 June 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-14"
+      ],
+      "time": "12:00",
+      "value": 2977.139285714286,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through 14 June 2020?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-06-08",
+        "2020-06-09",
+        "2020-06-10",
+        "2020-06-11",
+        "2020-06-12",
+        "2020-06-13",
+        "2020-06-14"
+      ],
+      "asset": null,
+      "value": 799244.73,
+      "observed": 14784,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did Plant B generate on June 15, 2020?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-15"
+      ],
+      "asset": null,
+      "value": 100580.55,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 15, 2020, what was the production of B-22?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-15"
+      ],
+      "asset": "B-22",
+      "value": 6262.37,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 14:30 on June 15, 2020?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-15"
+      ],
+      "time": "14:30",
+      "value": 11757.338095238094,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 15, 2020?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-15"
+      ],
+      "time": "12:00",
+      "value": 2417.5299999999997,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on 2020-06-16?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-16"
+      ],
+      "asset": null,
+      "value": 117707.61,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On 2020-06-16, what was the production of B-07?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-16"
+      ],
+      "asset": "B-07",
+      "value": 5340.04,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 00:00 on 2020-06-16?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-16"
+      ],
+      "time": "00:00",
+      "value": 0.0,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on 2020-06-16?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-16"
+      ],
+      "time": "12:00",
+      "value": 3683.5411904761904,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate on June 17?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-17"
+      ],
+      "asset": null,
+      "value": 93109.07,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "On June 17, what was the production of B-14?",
+      "kind": "device",
+      "site": "B",
+      "days": [
+        "2020-06-17"
+      ],
+      "asset": "B-14",
+      "value": 4343.37,
+      "observed": 96,
+      "possible": 96
+    },
+    {
+      "question": "What happened at Plant B at 08:45 on June 17?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-17"
+      ],
+      "time": "08:45",
+      "value": 5865.463333333333,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon on June 17?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-17"
+      ],
+      "time": "12:00",
+      "value": 2820.8703571428573,
+      "observed": 22
+    },
+    {
+      "question": "Energy from Plant B in the last 7 days through June 17?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-06-11",
+        "2020-06-12",
+        "2020-06-13",
+        "2020-06-14",
+        "2020-06-15",
+        "2020-06-16",
+        "2020-06-17"
+      ],
+      "asset": null,
+      "value": 731230.78,
+      "observed": 14784,
+      "possible": 14784
+    },
+    {
+      "question": "How much energy did B-02 produce last week?",
+      "kind": "week",
+      "site": "B",
+      "days": [
+        "2020-05-25",
+        "2020-05-26",
+        "2020-05-27",
+        "2020-05-28",
+        "2020-05-29",
+        "2020-05-30",
+        "2020-05-31"
+      ],
+      "asset": "B-02",
+      "value": 40641.59,
+      "observed": 671,
+      "possible": 672
+    },
+    {
+      "question": "How much energy did Plant B generate on June 6?",
+      "kind": "plant",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "asset": null,
+      "value": 128782.96,
+      "observed": 2112,
+      "possible": 2112
+    },
+    {
+      "question": "What happened at Plant B at 10:15 on June 6?",
+      "kind": "kW",
+      "site": "B",
+      "days": [
+        "2020-06-06"
+      ],
+      "time": "10:15",
+      "value": 16831.050952380952,
+      "observed": 22
+    },
+    {
+      "question": "How much energy did Plant B generate at noon?",
+      "kind": "kWh",
+      "site": "B",
+      "days": [
+        "2020-06-07"
+      ],
+      "time": "12:00",
+      "value": 3512.781428571429,
+      "observed": 22
+    }
+  ]
+}

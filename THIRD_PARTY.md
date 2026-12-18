@@ -11,3 +11,7 @@
 | Palantir architecture and training | [Ontology](https://www.palantir.com/docs/foundry/architecture-center/ontology-system) and [Workshop](https://www.palantir.com/docs/foundry/workshop/getting-started) | Design references only. No proprietary code, branding, accounts or access rights are included. |
 
 Helio is an independent portfolio implementation. No open-source license is selected on the owner’s behalf for original application code. Choose one deliberately before offering that code for reuse. Keep upstream licenses and attribution intact.
+
+## Evaluation data
+
+The optional evaluation imports three CSVs from [PVAnalytics 0.2.2](https://pypi.org/project/pvanalytics/0.2.2/) by the [PVAnalytics contributors](https://github.com/pvlib/pvanalytics). These include a normalized PV Fleets trace with inserted stale periods and NREL RSF II and SERF West examples. The script pins the wheel and reads the CSVs in memory. The wheel, library implementation and raw observations are excluded from this repository. Respect the original data owners' terms. Results and processing assumptions appear in [the evaluation](docs/Helio-Evaluation.md).

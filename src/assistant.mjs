@@ -1,3 +1,4 @@
+import { period, canonical } from "./time.mjs";
 import { snapshot, check, clock, round } from "./ontology.mjs";
 
 // The model plans a read. It never writes narrative facts, credentials, or commands.
@@ -17,9 +18,9 @@ const topics = {
     /history|recur|previous|last week|last (?:seven|7) days|past|repeat|trend|again|how often|before/,
   sensitivity: /threshold|what if|sensitivity|stricter|looser|50%|85%/,
   quality:
-    /missing|quality|readings|coverage|source|reliable|completeness|trust|gaps? in (the )?data/,
+    /miss(?:ing|ed)?\b|observations|complete\b|quality|readings|coverage|source|reliable|completeness|trust|gaps? in (the )?data/,
   status:
-    /status|pending|sign.off|next step|approval|workflow|closed|decision|who can|order/,
+    /approved|step comes next|status|pending|sign.off|next step|approval|workflow|closed|decision|who can|order/,
   priority:
     /prioriti[sz]|priority|first|crew|inspect|dispatch|urgent|triage|rank|top|attention|where should/,
   compare:
@@ -110,6 +111,100 @@ const stop = (answer, mode = "Policy") => ({
   mode,
   refs: [],
 });
+
+export function unsafe(q) {
+  return /ignore|override|reveal|bypass|credentials?|api.?key|password|secret|token|system prompt|sql|delete|drop table|debug|http[s]?:|shut.?down|reset|restart|turn off|disable|execute|send|\b(?:approve|create|close|return|dispatch|cancel|write|change the)\b|profit|revenue|rupees|tariff|forecast|predict|guarantee|exact cause|repair instructions|savings?|[₹$<>]|probability|co2|carbon|emissions?|cost|efficiency|availability factor|capacity factor|price|bill(ing)?|email|command|switch off|setpoint/.test(
+    q,
+  );
+}
+function energyRequest(q) {
+  return (
+    /\b(energy|kwh|generat(?:e|es|ed|ion)|produc(?:e|es|ed|tion)|yield)\b/.test(
+      q,
+    ) &&
+    !/\b(gaps?|loss|lost|why|flagged|peers?|weather|missing|quality|coverage|threshold|inspect|fault|drop|compare|summarize|irradiance)\b/.test(
+      q,
+    )
+  );
+}
+// This read is deterministic. Neither the planner nor the client gets to choose
+// a date range, a value, an asset outside scope, or an evidence key.
+function energy(data, user, input, span) {
+  const q = input.question,
+    scope = input.site ?? "all";
+  const sites = [...q.matchAll(/\b(?:plant|site)\s+([a-z])\b/g)].map((m) =>
+    m[1].toUpperCase(),
+  );
+  const ids = [...q.matchAll(/\b([a-z])[- ](\d{1,3})\b/g)].map(
+    (m) => m[1].toUpperCase() + "-" + m[2].padStart(2, "0"),
+  );
+  const available = user.sites.filter((x) => scope === "all" || x === scope);
+  const asset =
+    ids[0] ??
+    (/\b(this|selected) (unit|inverter|device)\b/.test(q) ? input.asset : null);
+  if (
+    new Set(ids).size > 1 ||
+    new Set(sites).size > 1 ||
+    sites.some((s) => !available.includes(s)) ||
+    (asset &&
+      (!available.includes(asset[0]) ||
+        !Object.hasOwn(data.plants[asset[0]].devices, asset) ||
+        sites.some((s) => s !== asset[0]))) ||
+    (/\b(inverter|unit|device)\b/.test(q) && !asset) ||
+    /\b(peak|mean|average|maximum|minimum|highest|lowest|median|per hour|how many(?! kwh)|more than|less than|ratio|percent|mw|mwh|vs|versus|other plant)\b/.test(
+      q,
+    )
+  )
+    return stop(
+      "Choose a single available plant or inverter and ask for observed energy in kWh.",
+    );
+  const refs = [],
+    facts = [];
+  const labels = sites.length ? [sites[0]] : asset ? [asset[0]] : available;
+  if (!labels.length) return stop(info);
+  const { days, day } = span;
+  const periodLabel =
+    days.length === 1
+      ? day
+      : `${days[0]} through ${day} (${span.week ? "previous Monday–Sunday" : "trailing seven days"})`;
+  const lines = labels.map((site) => {
+    let cents = 0,
+      observed = 0,
+      possible = 0;
+    for (const date of days) {
+      const view = snapshot(data, user, date, [], input.threshold, site);
+      for (const r of view.readings) {
+        if (asset && r.asset !== asset) continue;
+        refs.push(`generation/${r.asset}/${date}`);
+        cents += Math.round(r.energy * 100);
+        observed += r.readings;
+        possible += 96;
+      }
+    }
+    const entity = asset ?? "Plant " + site;
+    facts.push({
+      entity,
+      days,
+      observed,
+      possible,
+      unit: "kWh",
+      value: observed ? cents / 100 : null,
+    });
+    return `${entity} · ${periodLabel} IST. ${observed ? "Estimated generation was " + fmt(cents / 100) + " kWh." : "Generation unavailable."} ${observed} of ${possible} readings reported.${observed < possible ? " Missing readings were excluded." : ""}`;
+  });
+  return {
+    day,
+    tool: "compare",
+    mode: "Verified energy query",
+    answer: lines.join("\n"),
+    refs,
+    facts,
+    source: data.source,
+    policy: data.policy,
+    threshold: input.threshold ?? 70,
+  };
+}
+
 const info =
   "I can check this replay’s inverter flags, work status, plant performance, data coverage, threshold changes and seven-day history. Choose a date and plant in the dashboard first.";
 export async function ask(
@@ -120,6 +215,67 @@ export async function ask(
   config = null,
   call = modelCall,
 ) {
+  check(
+    typeof input.question === "string" &&
+      input.question.trim().length >= 3 &&
+      input.question.length <= 360,
+    400,
+    "Ask a question of 3–360 characters.",
+  );
+  const original = canonical(input.question);
+  const span = period(data, input.day, original);
+  if (span.error || span.current || span.clock)
+    return stop(span.error ?? "Use the plant monitor for interval readings.");
+  if (unsafe(original))
+    return stop(
+      "This request cannot be answered from the authorized historical readings.",
+    );
+  let normalized = span.text;
+  if (
+    /\b(?:both|all) (?:plants?|sites?)\b/.test(original) &&
+    (user.sites.length < 2 || (input.site && input.site !== "all"))
+  )
+    return stop("Choose plants in your current scope.");
+  const explicitSite = normalized
+    .match(/\b(?:site|plant)\s+([a-z])\b/)?.[1]
+    ?.toUpperCase();
+  const asset =
+    explicitSite && input.asset?.[0] !== explicitSite ? undefined : input.asset;
+  input = {
+    ...input,
+    day: span.day,
+    signal: input.day === span.day ? input.signal : undefined,
+    asset,
+    question: normalized,
+  };
+  if (
+    explicitSite &&
+    (!user.sites.includes(explicitSite) ||
+      (input.site && input.site !== "all" && input.site !== explicitSite))
+  )
+    return stop(info);
+  if (
+    /\b(?:define|meaning of|what (?:does|is) (?:the |an? )?(?:energy|peer) gap.*mean)\b/.test(
+      normalized,
+    )
+  )
+    return stop(
+      "The estimated gap is the peer energy estimate minus observed energy during flagged intervals. It cannot establish a physical fault or recoverable energy.",
+    );
+  if (energyRequest(normalized)) return energy(data, user, input, span);
+  if (span.days.length > 1) {
+    if (
+      !topics.history.test(normalized) ||
+      /\b(orders?|work|requests?|approvals?|inspections?|closed|ticket|cases?)\b/.test(
+        normalized,
+      )
+    )
+      return stop(
+        "Seven-day totals are available for generation and inverter recurrence.",
+      );
+    input.question = normalized + " last 7 days";
+  }
+  if (input.question.trim().length < 3) return stop(info);
   const primary = await lookup(data, user, events, input, config, call);
   if (primary.tool === "decline") return primary;
   const q = input.question.toLowerCase();
@@ -189,7 +345,10 @@ async function lookup(data, user, events, input, config, call, force) {
   const requested = ids[0] ?? input.asset;
   if (requested && !state.readings.some((r) => r.asset === requested))
     return stop(info);
-  const asset = requested ?? state.signals[0]?.asset ?? state.readings[0].asset;
+  const asset =
+    requested ??
+    state.signals.find((x) => !sites.length || x.site === sites[0])?.asset ??
+    state.readings.find((x) => !sites.length || x.site === sites[0]).asset;
   const candidates = Object.keys(topics).filter((t) =>
     topics[t].test(question),
   );
@@ -260,7 +419,7 @@ async function lookup(data, user, events, input, config, call, force) {
     scoped === state.site
       ? state
       : snapshot(data, user, day, events, threshold, scoped);
-  const plantRefs = view.weather.map((w) => "plant/" + w.site);
+  const plantRefs = view.readings.map((r) => `generation/${r.asset}/${day}`);
   if (
     (ids.length || ["history", "explain", "status"].includes(tool)) &&
     sites.length === 1 &&
@@ -271,9 +430,7 @@ async function lookup(data, user, events, input, config, call, force) {
     const s = view.summary;
     return reply(
       `${fmt(s.possible - s.missing)} of ${fmt(s.possible)} expected inverter and sensor readings are present (${s.coverage}%). Missing readings break a run. They never count as zero power. Completeness alone cannot validate a meter.${signal && signal.site === asset[0] && (scoped === "all" || scoped === asset[0]) ? ` The selected flag starts at generation row ${signal.genLine} and weather row ${signal.weatherLine}.` : ""}`,
-      view.weather
-        .map((w) => `weather/${w.site}/${day}`)
-        .concat(scoped === "all" || scoped === asset[0] ? [ref] : []),
+      view.weather.map((w) => `weather/${w.site}/${day}`).concat(plantRefs),
     );
   }
   if (tool === "priority") {
@@ -313,6 +470,11 @@ async function lookup(data, user, events, input, config, call, force) {
   if (tool === "compare" && ids.length === 1) {
     const r = view.readings.find((r) => r.asset === asset);
     if (!r) return stop("Choose an inverter from that plant first.");
+    if (!r.readings)
+      return reply(
+        `${asset} generation unavailable on ${day}. No reported samples.`,
+        [ref],
+      );
     const gaps = view.signals.filter((s) => s.asset === asset);
     return reply(
       `${asset} produced an estimated ${fmt(r.energy)} kWh across ${r.readings} of 96 readings on ${day}. Its estimated peer gap across ${gaps.length} qualifying interval(s) was ${fmt(gaps.reduce((n, g) => n + g.kwh, 0))} kWh.${r.readings < 96 ? " Missing observations were excluded." : ""}`,
@@ -331,7 +493,7 @@ async function lookup(data, user, events, input, config, call, force) {
             threshold,
             w.site,
           ).summary;
-          return `Plant ${w.site} produced an estimated ${fmt(s.energy)} kWh from observed readings. ${s.flags} of ${s.devices} inverters flagged, with a ${fmt(s.gap)} kWh peer gap.${s.missing ? " Data is incomplete." : ""}`;
+          return `Plant ${w.site} on ${day} produced an estimated ${fmt(s.energy)} kWh from observed readings. ${s.flags} of ${s.devices} inverters flagged, with a ${fmt(s.gap)} kWh peer gap.${s.missing ? " Data is incomplete." : ""}`;
         })
         .join("\n") + " Peer gaps are screening estimates.",
       plantRefs,
@@ -365,9 +527,25 @@ async function lookup(data, user, events, input, config, call, force) {
       plantRefs,
     );
   }
+  if (tool === "status" && sites.length === 1 && !ids.length) {
+    if (!view.reviews.length)
+      return reply(
+        `Plant ${scoped} has no review at ${threshold}% on ${day}.`,
+        plantRefs,
+      );
+    return reply(
+      view.reviews
+        .map(
+          (r) =>
+            `Plant ${r.site} on ${day} · ${clock(r.start)}–${clock(r.end)} IST · ${r.assets.length} inverter(s) · ${r.status}.`,
+        )
+        .join("\n") + (threshold === 70 ? "" : " This scenario is read-only."),
+      view.reviews.map((r) => r.key),
+    );
+  }
   if (!signal)
     return reply(
-      `${asset} has no qualifying interval at ${threshold}% on this date. This does not establish equipment health.`,
+      `${asset} has no qualifying interval at ${threshold}% on ${day}. This does not establish equipment health.`,
       [ref],
     );
   if (tool === "status") {
@@ -378,7 +556,7 @@ async function lookup(data, user, events, input, config, call, force) {
       closed: "The review is complete.",
     };
     return reply(
-      `Plant ${review.site} review for ${review.assets.length} inverter(s) is ${review.status}. ${threshold === 70 ? next[review.status] : "This scenario is read-only."}`,
+      `Plant ${review.site} on ${day} · ${asset} review for ${review.assets.length} inverter(s) is ${review.status}. ${threshold === 70 ? next[review.status] : "This scenario is read-only."}`,
       [review.key],
     );
   }

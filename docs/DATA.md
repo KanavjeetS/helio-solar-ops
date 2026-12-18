@@ -9,11 +9,11 @@
 | A | 4135001 | 22 | 68,778 | 3,182 |
 | B | 4136001 | 22 | 67,698 | 3,259 |
 
-The archive SHA-256 is `fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32`. The replay JSON SHA-256 is `d572e7d651d48b0b46188363f7989cd3495e406b960a66f0e6c5fd900cc408bf`. The timeline SHA-256 is `501f03a2d12e0e91629136053c9eded6985ec6147f09ad86799221212a74d0d7`. Python computes the batch features. Node processes validated measurements on stdin to derive the timeline with the same detector used by the signed collector. Both round at published aggregation boundaries.
+The archive SHA-256 is `fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32`. The replay JSON SHA-256 is `d572e7d651d48b0b46188363f7989cd3495e406b960a66f0e6c5fd900cc408bf`. The timeline SHA-256 is `c42a63c26c55f779cc964eacac474c6e3359488213474f3b469e6c354b4f9fd4`. Python computes the batch features. Node processes validated measurements on stdin to derive the timeline with the same detector used by the signed collector. Both round at published aggregation boundaries.
 
 ## Event time and detection time
 
-For each of 6,528 plant-time combinations, the [monitor](TELEMETRY.md) tracks reporting count, aggregate AC output, irradiance, eligible count and low-device ordinals. A run first becomes detectable on sample four. Tests compare the sustained device list at every time with the daily batch windows shifted by three slots, including days with missing measurements. Agreement measures implementation consistency. Fault labels are unavailable.
+For each of 6,528 plant-time combinations, the [monitor](TELEMETRY.md) tracks reporting count, aggregate AC output, irradiance, eligible count, low-device ordinals, zero count and missing-device ordinals. A run first becomes detectable on sample four. Tests compare the sustained device list at every time with the daily batch windows shifted by three slots, including days with missing measurements. Agreement measures implementation consistency. Fault labels are unavailable.
 
 ## Rebuild
 
@@ -33,7 +33,7 @@ If the endpoint requires a browser session, obtain the dataset from the linked a
 - Use `AC_POWER` for comparisons and assume kW, with each sample representing a 15-minute average. Assume `IRRADIATION` is a kW/m² proxy. These engineering assumptions require meter validation. DC quantities and cumulative yield fields do not enter the calculation. The two plants' DC scales differ. No missing values are filled.
 - For each device, exclude itself and take the median of at least ten positive other outputs at the same time and plant. Require median ≥200 kW and irradiance ≥0.1. A reading must be strictly below the selected fraction of that median. At least four consecutive eligible readings form a half-open interval. Night, missing weather, missing output and insufficient peers terminate a run.
 - Estimated interval gap in kWh equals 0.25 times the sum of peer reference minus measured AC power within that interval. Generation integrates all present readings. Curves show complete hourly means for 05:00 through 19:59, plotted at hour midpoints. A missing segment is unknown. Coverage counts all expected readings, including nighttime and weather.
-- Intervals at the same plant sharing at least four consecutive slots form an undirected edge. Connected components become reviews. The group window is the union span and can be longer than an individual overlap. Groups with three or more distinct devices receive a shared-event prompt. A bridge can combine two distinct physical causes.
+- A review now requires one simultaneous hour across every episode. For an episode [start,end), the possible hour starts are [start,end−4]. Pick the earliest ending start range, group all ranges containing that endpoint, remove them and repeat. Moving an earlier intersection to that endpoint preserves every later-ending range containing the original point. This produces a minimum-size cover for the interval model. Physical causes can still differ. Existing cases with decisions keep their original membership.
 - The 70% threshold is the only writable policy. The 50% and 85% variants are independently recomputed during ingestion. The thresholds are engineering hypotheses. No fault labels or technician notes were available to calibrate them.
 
 ## Spot-check a claim

@@ -26,7 +26,7 @@ assert.equal(
 assert.equal(
   sha(readFileSync("data/monitor.json")),
   process.env.MONITOR_SHA256 ||
-    "501f03a2d12e0e91629136053c9eded6985ec6147f09ad86799221212a74d0d7",
+    "c42a63c26c55f779cc964eacac474c6e3359488213474f3b469e6c354b4f9fd4",
   "Unexpected timeline file",
 );
 if (process.env.DB_FILE) {

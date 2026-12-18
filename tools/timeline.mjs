@@ -1,3 +1,4 @@
+import { calibrate } from "../src/site-checks.mjs";
 import { assess, framePolicy } from "../src/monitor.mjs";
 import { readFileSync } from "node:fs";
 
@@ -8,4 +9,13 @@ for (const record of Object.values(days))
       assess(plants[site].devices, ac, sun),
     );
   }
-process.stdout.write(JSON.stringify({ source, policy: framePolicy, days }));
+const dates = Object.keys(days).sort(),
+  calibration = { validFrom: dates[7] };
+for (const [site, p] of Object.entries(plants))
+  calibration[site] = calibrate(
+    dates.slice(0, 7).flatMap((d) => days[d][site]),
+    Object.keys(p.devices).length,
+  );
+process.stdout.write(
+  JSON.stringify({ source, policy: framePolicy, calibration, days }),
+);

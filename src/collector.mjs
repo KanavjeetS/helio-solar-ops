@@ -33,6 +33,10 @@ export function collector(db, data, sites) {
       Object.hasOwn(data.plants, site) &&
         /^[0-9a-f]{64}$/.test(config.key) &&
         !seen.has(config.key) &&
+        (config.slope == null ||
+          (Number.isFinite(config.slope) &&
+            config.slope > 0 &&
+            config.slope <= 10000)) &&
         ["simulation", "plant"].includes(config.kind),
       500,
       "Each known plant must have a unique key and explicit origin.",
@@ -131,7 +135,10 @@ export function collector(db, data, sites) {
     receive,
     recent,
     sites: Object.fromEntries(
-      Object.entries(sites).map(([s, c]) => [s, { kind: c.kind }]),
+      Object.entries(sites).map(([s, c]) => [
+        s,
+        { kind: c.kind, slope: c.slope ?? null },
+      ]),
     ),
   };
 }

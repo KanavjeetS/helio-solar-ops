@@ -154,6 +154,31 @@ export async function handle(request, env) {
           .map((d) => snapshot(data, user, d, [], threshold, site).summary);
         return json({
           ...state,
+          siteChecks: env.timeline
+            ? (
+                await Promise.all(
+                  state.weather.map(async (w) => {
+                    const v = await monitor(env, user, w.site, day, "recorded");
+                    return v.frames
+                      .filter(
+                        (f, i) =>
+                          f.plant.attention &&
+                          (!v.frames[i - 1]?.plant.attention ||
+                            (f.plant.urgent && !v.frames[i - 1].plant.urgent)),
+                      )
+                      .map((f) => ({
+                        site: v.site,
+                        clock: f.clock,
+                        at: f.at,
+                        detail: f.detail,
+                        state: f.plant.state,
+                      }));
+                  }),
+                )
+              )
+                .flat()
+                .sort((a, b) => a.at - b.at)
+            : [],
           user,
           feeds: user.sites.filter((s) => env.feed?.sites?.[s]),
           dates,
@@ -188,6 +213,30 @@ export async function handle(request, env) {
       if (path === "/api/decide")
         return json(await change(data, env.store, user, body));
       if (path === "/api/ask") {
+        check(
+          typeof body.question === "string" &&
+            body.question.trim().length >= 3 &&
+            body.question.length <= 360,
+          400,
+          "Ask a question of 3–360 characters.",
+        );
+        check(
+          typeof body.day === "string" && dates.includes(body.day),
+          400,
+          "Unknown replay date",
+        );
+        check(
+          body.site == null ||
+            body.site === "all" ||
+            user.sites.includes(body.site),
+          403,
+          "Site outside your assignment",
+        );
+        check(
+          [50, 70, 85].includes(body.threshold ?? 70),
+          400,
+          "Unapproved scenario",
+        );
         const interval = await intervalAnswer(env, user, body);
         if (interval) return json(interval);
         return json(

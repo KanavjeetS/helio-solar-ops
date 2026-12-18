@@ -10,6 +10,11 @@ const outputs = [50, 70, 85].map((threshold) => {
     days: views.length,
     signals: sum((v) => v.signals.length),
     groups: sum((v) => v.reviews.length),
+    groupsWithoutCommonHour: sum(
+      (v) =>
+        v.reviews.filter((r) => !r.common || r.common.end - r.common.start < 4)
+          .length,
+    ),
     sharedReviews: sum((v) => v.reviews.filter((r) => r.shared).length),
     missingReadings: sum((v) => v.summary.missing),
     expectedReadings: sum((v) => v.summary.possible),

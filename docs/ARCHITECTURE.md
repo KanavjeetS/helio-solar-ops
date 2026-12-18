@@ -37,7 +37,7 @@ Python validates the four CSVs and passes interval measurements to a Node subpro
 | Review | `review/B/{day}/70/38` | assets, estimate, status, allowed actions, revision | groups Signal, documents Decision |
 | Decision | `decision/B/1` | action, role, outcome, wall time, evidence version, digest | belongs to Review |
 
-A day and a threshold define a projection. The final key segment in a signal or review is its starting quarter-hour counted from local midnight. No episode crosses midnight. Object identifiers are strings. The authoritative type and link registry is in `src/ontology.mjs`. Every edge is checked against declared endpoint types for every date and threshold in tests.
+A day and a threshold define a projection. Signals and unsplit reviews end in the starting quarter-hour measured from local midnight. Split reviews retain the original parent key plus `/shared/{commonStart}`. A recorded decision on a legacy parent preserves its original group, shown with an explicit warning and excluded from draft export. No episode crosses midnight. Object identifiers are strings. The authoritative type and link registry is in `src/ontology.mjs`. Every edge is checked against declared endpoint types for every date and threshold in tests.
 
 The monitor exposes a time projection associated with the plant and its inverters. A replay reference such as `interval/B/2020-06-07/10:15` opens the corresponding point. This projection is kept separate from the seven object types in the daily graph. A signed interval is a read-only observation with no action privileges.
 
@@ -56,6 +56,8 @@ stateDiagram-v2
 A request must carry the day, review key, current archive digest, 70% policy, expected revision, action, a fresh idempotency key and a reason. Closing additionally requires a declared outcome. The service reprojects the review from the same data and validated plant history. A case is unique per group and day. Retries for the same actor and request return the original receipt. If a supervisor returns a case, the next request increments its revision.
 
 **Atomicity.** Each plant stream has a primary key on plant and sequence and a second uniqueness constraint on plant and operation token. A writer calculates a proposed sequence from validated history. A competing writer can win only once. A lost race prompts a re-read and either replay of the same receipt or a 409 conflict. Contention on separate cases at the same plant can cause a conservative conflict. There is no multi-plant transaction.
+
+The Node service compares every ledger column to a previous verified copy for that store and plant. A changed row must pass a new digest check. Each read still verifies ordering and links and parses a fresh payload. The cache holds at most 10,000 rows per plant. Workers create a new store per request and receive no cross-request caching benefit. Reads remain linear in ledger size.
 
 **Audit scope.** Each digest covers plant, sequence, hashed request key and exact serialized payload, including the preceding digest. Verify continuity before projecting any view. SQLite triggers reject ordinary edits and deletes. The Worker uses insert-only application paths. An administrator able to rewrite the database can rebuild the chain or truncate its tail. Archive signed checkpoints in separate storage for stronger guarantees.
 
