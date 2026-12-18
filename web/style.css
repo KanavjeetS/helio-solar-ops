@@ -1303,3 +1303,27 @@ pre {
   color: #47565f;
   border: 1px dashed #98a6ac;
 }
+
+.hourly-check {
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.hourly-check svg,
+.hourly-check small {
+  display: block;
+}
+.hourly-check p,
+.hourly-check svg {
+  margin-bottom: 9px;
+}
+.loss-simulation {
+  margin: 12px 0;
+  border-block: 1px solid var(--line);
+}
+.loss-simulation summary {
+  cursor: pointer;
+  padding: 11px 0;
+  color: #075f53;
+  font-weight: 600;
+}
