@@ -1,0 +1,41 @@
+{
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "policy": "peer-ac-v1",
+  "from": "2020-05-15",
+  "through": "2020-06-17",
+  "outputs": [
+    {
+      "threshold": 50,
+      "days": 34,
+      "signals": 297,
+      "groups": 44,
+      "sharedReviews": 36,
+      "missingReadings": 7227,
+      "expectedReadings": 150144,
+      "estimatedPeerGapKwh": 839776.84,
+      "energyFromObservedSamplesKwh": 9376020.94
+    },
+    {
+      "threshold": 70,
+      "days": 34,
+      "signals": 312,
+      "groups": 47,
+      "sharedReviews": 37,
+      "missingReadings": 7227,
+      "expectedReadings": 150144,
+      "estimatedPeerGapKwh": 870112.1,
+      "energyFromObservedSamplesKwh": 9376020.94
+    },
+    {
+      "threshold": 85,
+      "days": 34,
+      "signals": 373,
+      "groups": 71,
+      "sharedReviews": 38,
+      "missingReadings": 7227,
+      "expectedReadings": 150144,
+      "estimatedPeerGapKwh": 908285.17,
+      "energyFromObservedSamplesKwh": 9376020.94
+    }
+  ]
+}

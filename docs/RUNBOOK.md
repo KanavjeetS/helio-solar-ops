@@ -1,0 +1,62 @@
+# Deployment, evidence retention and rollback
+
+## Local modes
+
+**Sandbox.** Run `npm start` with Node 24. It binds to 127.0.0.1 and writes to `helio.sqlite`. The browser can choose a demo role. Never expose it through a public tunnel. To start a fresh practice ledger without erasing history, run `DB_FILE=practice.sqlite npm start` in a POSIX shell.
+
+**Authenticated pilot.** Use independent identities for operator, supervisor and technicians. The provisioner creates a new private directory and refuses existing or in-project paths. The files ending in `.token` contain credentials. Protect and distribute them using a secret manager. The identity manifest contains hashes and grants. The generated `simulation.json` contains private test signing keys. The collector stays off unless `FEED_KEYS` is configured. Follow the [signed input procedure](TELEMETRY.md). Keep it outside Git as well.
+
+```sh
+python tools/issue.py "$HOME/.helio-pilot"
+export IDENTITIES="$HOME/.helio-pilot/principals.json"
+export DB_FILE="$HOME/.helio-pilot/operations.sqlite"
+MODE=secure npm start
+```
+
+In a private browser session use the assigned token in the sign-in form. The local secure browser keeps the token in memory. Refresh or sign out to discard it. Rotate credentials by replacing the relevant manifest hash and restarting the process. Keep principal IDs stable and unique to people. The local manifest is intended for testing role separation. For a customer environment, replace it with a verified identity-provider adapter that checks issuer, audience, expiry and revocation, and map server-side plant assignments.
+
+**Configuration.** The service reads process environment variables. It does not automatically load a .env file. See [the example](../.env.example). `MODE=demo` refuses a non-loopback bind. `MODE=secure` requires a valid identity file. Use separate databases per mode, customer and environment. Connection details for one optional planner are in [MODEL.md](MODEL.md).
+
+## Container
+
+The image targets Node 24 as a non-root user with a writable state volume. Use a private identity manifest readable by container UID 1000. A mapping may be needed on rootless Docker or a different host UID. Grant access only to the intended service account. Do not mount the directory of plaintext tokens. After creating the pilot manifest, run
+
+```sh
+export IDENTITIES="$HOME/.helio-pilot/principals.json"
+docker compose up --build -d
+curl --fail http://127.0.0.1:8787/readyz
+docker compose logs --tail=30 helio
+```
+
+The compose stack is host-local and rule-based. A loopback model running on the host is outside the container network. Supply a trusted endpoint for a container pilot. Terminate TLS upstream, limit inbound traffic and egress, assign a dedicated persistent disk and set conservative memory and request budgets. The image recipe and workflows are provided for validation on a Docker host. No Docker runtime was available in the original build environment.
+
+## Private Worker
+
+The owner-only demonstration uses the same API handler compiled as ESM, static assets embedded at build time, and an external D1 `DB` binding. For a separate deployment the owner must provision private access and apply the one-time database schema from `src/schema.sql` with the platform migration tool. Never expose the Worker adapter publicly because it includes persona switching.
+
+To generate the portable ESM entry in a disposable copy, run `npm install --no-save --package-lock=false esbuild@0.25.10` and `node tools/bundle.mjs dist/index.js`. The source package contains no hosting account IDs or publish credentials. Do not share the Worker’s demonstration identity model with an authenticated installation.
+
+## Validation and operations
+
+| Symptom | Response |
+| --- | --- |
+| No process | Check the Node version, chosen database path, bound port and manifest readability. Probe `/healthz` for liveness and `/readyz` for matching snapshot metadata and database reads. Confirm access with an authenticated `/api/view`. |
+| Repeated 401 or 403 | Check the assigned role and plant before rotating a token. Never add a default identity to bypass access. |
+| 409 after submit | Read Activity, compare the decision, refresh the snapshot, and retry only an uncommitted operation. |
+| Unverified history or 503 | Freeze writes. Preserve the database and WAL. Compare chain heads against an independently retained checkpoint. Investigate before restoring. |
+| No recent feed | Confirm secure Node mode, site mapping, last signed receipt and UTC clock. Inspect the [collector contract](TELEMETRY.md). The hosted demo has no sender. |
+| Low coverage | Check clock alignment, device registration and source completeness. Do not infer a fault from an absent interval. |
+| Poor model result | Capture a sanitized prompt, role, date, proposed route and evidence IDs. Disable the endpoint and reproduce with the fallback. |
+| Data refresh fails | Retain the last reviewed snapshot with its date visible. Quarantine the replacement and follow [the ingestion contract](DATA.md). |
+
+**Audit and recovery.** Run `DB_FILE=/absolute/path/to/existing.sqlite npm run verify` against the correct existing ledger. Record sequence counts and head digests in a separately controlled, signed checkpoint store. Verification opens the ledger read-only and a missing database fails. Confirm the expected site heads and counts independently. SQLite uses WAL. Use a consistent online backup or stop writes before copying all state. Test restoration in isolation and compare head digests, object counts, one known review and its permission boundary. Keep the matching application version and dataset with every backup. Deploy the last compatible image and snapshot together and reconcile newer decisions before reopening writes.
+
+**Operating limits.** SQLite is single-writer. The replay checks complete accessible ledgers on reads. Request cost rises with history. The local process limits requests by socket address, which can group users behind a proxy. Add distributed per-identity controls, provider cost limits, capacity tests, retained metrics and incident alerts for a production rollout. Monitor ingest rejection rate, age of last complete data, model fallback rate, scope denials, audit errors, 409s, review turnaround and disputed groupings.
+
+## Public portfolio
+
+The included code is suitable for a private repository and local evaluation. Before publishing any data, check the original authors’ usage terms. Run `python tools/portfolio.py` to produce a code-only archive. It removes the owner-private link and excludes both replay files, raw source, local state, weights and secrets. It includes aggregate reports and the data recipe. Check attribution, third-party terms, public suitability of the reports, and your own licensing choice before posting. Review changes to allowlisted source files for secrets.
+
+On a fresh checkout, run `python tools/ingest.py` to rebuild the replay and timeline before starting. CI performs the pinned download when either file is missing. The upstream endpoint must be available. The container embeds derived features, so keep image releases private until authorized for redistribution.
+
+The checks workflow exercises Node on Linux and Windows, Python ingestion and a container smoke test. The release workflow is triggered by version tags, uses the release environment, and publishes an image to GHCR with package-write scope. Enable required reviewers in that environment before pushing release tags. No repository creation, tag or registry publication is performed by the source package itself.

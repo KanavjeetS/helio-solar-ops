@@ -1,0 +1,71 @@
+# Reading a plant over time
+
+## Reproduce the incident
+
+On **7 June 2020** choose **Monitor → Plant B → Replay**. Drag back to 09:30 IST and press **Play replay**. Look at the instant below-peer count and the sustained count separately.
+
+| Plant B local time | Observation | Operator interpretation |
+| --- | --- | --- |
+| 09:30 | Nine inverters below the peer threshold | A first low reading is insufficient for a flag. |
+| 10:00 | Zero sustained flags | The earliest affected devices have three observations. |
+| 10:15 | 22 reporting, 14,145.56 kW measured in aggregate, ten low and eight sustained | The eight have reached four consecutive low observations. Inspect shared context before requesting work. |
+| 11:00 | Ten sustained | Two additional inverters now pass the duration test. |
+
+Ask **What happened at Plant B at 10:15?** on this date and click the reference. The monitor opens the cited sample. The daily review uses the complete day and can include later devices. Its start time records the beginning of the run, while the earliest possible detection occurs on the fourth observation. The monitor always uses the 70% operating policy. No replay time is interpreted as the current time.
+
+## Test signed input without hardware
+
+Use Node 24 and Python 3.12. In a code-only checkout, first rebuild the dataset per the README. Stop any other local instance on port 8787. The following POSIX commands use a new, private directory outside the repository. Choose another directory if it already exists.
+
+```sh
+python tools/issue.py "$HOME/.helio-demo-11"
+export IDENTITIES="$HOME/.helio-demo-11/principals.json"
+export FEED_KEYS="$HOME/.helio-demo-11/simulation.json"
+export DB_FILE="$HOME/.helio-demo-11/operations.sqlite"
+MODE=secure npm start
+```
+
+In another terminal, from the same repository, run
+
+```sh
+curl --fail http://127.0.0.1:8787/readyz
+FEED_KEYS="$HOME/.helio-demo-11/simulation.json" node tools/frame.mjs B --simulate
+```
+
+At [the local dashboard](http://127.0.0.1:8787), sign in with the contents of `field-b.token` from the private directory. Choose **Monitor → Incoming**. Expect eight quarter-hour samples marked as simulated. Ask **Latest Plant B readings?**. Open a separate private session as `viewer.token` and confirm that Plant B is unavailable. Sending the same eight bodies a second time within the same quarter-hour returns duplicate receipts.
+
+The simulator sets four units to zero. The assumed radiation is artificial, even at night. Across local midnight the consecutive count resets, so the number of sustained flags depends on the time of the test. The private hosted demo and local role-switching sandbox cannot ingest data. Their disconnected state is intentional.
+
+## Collector contract
+
+The authenticated Node service reads `FEED_KEYS` at startup. It points to a protected JSON map keyed by site alias. Each value has a unique 32-byte random `key` encoded as 64 lowercase hexadecimal characters and an explicit `kind` of `simulation` or `plant`. A sender should have only its own key. Issue separate keys and use a separate database for any physical pilot. The sender cannot choose the origin label in a packet. Human tokens cannot substitute for feed keys.
+
+- Send a machine request to `POST /ingest/v1/interval` with no `Origin` header, media type `application/json` and a UTF-8 body of at most 4,096 bytes. Use HTTPS outside a loopback test. The reference client supports `COLLECTOR_URL` and `node tools/frame.mjs B /private/reading.json`.
+- Include exactly four body fields. The string `plantId` is `4135001` for A or `4136001` for B. The integer `at` is Unix milliseconds on a UTC 15-minute boundary in the past 24 hours. The object `ac` maps registered site aliases such as `B-02` to numeric readings from 0 through 5,000 kW. Omit missing devices. The number `sun` is the irradiance proxy from 0 through 3, or JSON null when missing.
+- Set `x-helio-plant` to A or B and `x-helio-sent` to the sender’s 13-digit Unix milliseconds within five minutes of the receiver. For `x-helio-signature` use lowercase hex HMAC-SHA256 with the decoded key over the following fields joined by single LF bytes, with no additional newline after the body.
+
+```text
+helio-v1
+POST
+/ingest/v1/interval
+<site>
+<sent>
+<exact JSON body>
+```
+
+| HTTP result | Sender action |
+| --- | --- |
+| 201 | Store the digest and timestamp as a new receipt. |
+| 200 | Same body already recorded. Treat as success. |
+| 401 | Check clock, site and key. Re-sign the identical body after resolving the issue. |
+| 409 | Same site, origin and time with different bytes. Quarantine and reconcile at the source. |
+| 413, 415 or 422 | Correct the size, media type or data contract before retrying. |
+| 429 or transient server error | Back off and re-sign the original body. Stop when the event ages out. |
+
+Retain the original serialized bytes for retries, since even changed whitespace changes the digest. An HMAC authenticates a key holder. It cannot prove sensor accuracy, time synchronization or the accuracy of the upstream equipment map.
+
+## Operational boundaries
+
+The collector stores derived measurements, the low-device list and a body digest in SQLite. Each successful new interval prunes entries older than seven days for that site and origin. Idle streams need a separate retention job for a hard deletion deadline. The reader takes the most recent 96 stored observations in time order. A gap or local date change breaks persistence. Late arrivals can change the reconstructed sequence. Values older than 30 minutes are marked stale. The unpinned incoming panel refreshes every 15 seconds. A cited sample stays pinned until the monitor is reopened.
+
+Incoming telemetry is read-only. It cannot change the historical archive, approve a ticket or issue equipment commands. Any conversion to a work queue needs a separate evidence version, late-data policy, correction workflow and operator sign-off. Before a field connection, reconcile aliases, units and time zones against the site registry, test key rotation and outage recovery, and configure an isolated network endpoint with TLS and rate limits.

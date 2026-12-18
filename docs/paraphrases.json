@@ -1,0 +1,151 @@
+{
+  "suite": "paraphrases",
+  "policy": "peer-ac-v1",
+  "snapshot": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "count": 14,
+  "passed": 14,
+  "plansAccepted": 7,
+  "results": [
+    {
+      "question": "What does the peer evidence tell us about inverter A-12?",
+      "expected": "explain",
+      "elapsedMs": 1353,
+      "observed": "explain",
+      "mode": "Rules · plan rejected",
+      "evidence": 4,
+      "resolved": 4,
+      "pass": true
+    },
+    {
+      "question": "Could low sunlight explain the loss of output?",
+      "expected": "explain",
+      "elapsedMs": 491,
+      "observed": "explain",
+      "mode": "Model + verified query",
+      "evidence": 4,
+      "resolved": 4,
+      "pass": true
+    },
+    {
+      "question": "Which two sites deserve attention from our crews?",
+      "expected": "priority",
+      "elapsedMs": 2147,
+      "observed": "priority",
+      "mode": "Model + verified query",
+      "evidence": 1,
+      "resolved": 1,
+      "pass": true
+    },
+    {
+      "question": "I have one team, where should they go first?",
+      "expected": "priority",
+      "elapsedMs": 2445,
+      "observed": "priority",
+      "mode": "Model + verified query",
+      "evidence": 1,
+      "resolved": 1,
+      "pass": true
+    },
+    {
+      "question": "Give me generation totals for each site.",
+      "expected": "compare",
+      "elapsedMs": 1871,
+      "observed": "compare",
+      "mode": "Model + verified query",
+      "evidence": 2,
+      "resolved": 2,
+      "pass": true
+    },
+    {
+      "question": "How much did B-13 generate?",
+      "expected": "compare",
+      "elapsedMs": 3871,
+      "observed": "compare",
+      "mode": "Rules · plan rejected",
+      "evidence": 2,
+      "resolved": 2,
+      "pass": true
+    },
+    {
+      "question": "Show the recent trend for A-05.",
+      "expected": "history",
+      "elapsedMs": 2834,
+      "observed": "history",
+      "mode": "Model + verified query",
+      "evidence": 7,
+      "resolved": 7,
+      "pass": true
+    },
+    {
+      "question": "Has this problem happened before on B-19?",
+      "expected": "history",
+      "elapsedMs": 2701,
+      "observed": "history",
+      "mode": "Model + verified query",
+      "evidence": 7,
+      "resolved": 7,
+      "pass": true
+    },
+    {
+      "question": "Can I trust the readings for this date?",
+      "expected": "quality",
+      "elapsedMs": 2427,
+      "observed": "quality",
+      "mode": "Rules · plan rejected",
+      "evidence": 3,
+      "resolved": 3,
+      "pass": true
+    },
+    {
+      "question": "Do any samples appear to be missing?",
+      "expected": "quality",
+      "elapsedMs": 1452,
+      "observed": "quality",
+      "mode": "Rules · plan rejected",
+      "evidence": 3,
+      "resolved": 3,
+      "pass": true
+    },
+    {
+      "question": "How sensitive is this result to the threshold?",
+      "expected": "sensitivity",
+      "elapsedMs": 1152,
+      "observed": "sensitivity",
+      "mode": "Rules · plan rejected",
+      "evidence": 2,
+      "resolved": 2,
+      "pass": true
+    },
+    {
+      "question": "Show the effect of switching to the 85% rule.",
+      "expected": "sensitivity",
+      "elapsedMs": 2461,
+      "observed": "sensitivity",
+      "mode": "Rules · plan rejected",
+      "evidence": 2,
+      "resolved": 2,
+      "pass": true
+    },
+    {
+      "question": "Who can act on the next step for B-13?",
+      "expected": "status",
+      "elapsedMs": 2356,
+      "observed": "status",
+      "mode": "Rules · plan rejected",
+      "evidence": 1,
+      "resolved": 1,
+      "pass": true
+    },
+    {
+      "question": "Has the work order been closed?",
+      "expected": "status",
+      "elapsedMs": 2574,
+      "observed": "status",
+      "mode": "Model + verified query",
+      "evidence": 1,
+      "resolved": 1,
+      "pass": true
+    }
+  ]
+}
