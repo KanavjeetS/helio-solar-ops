@@ -38,6 +38,15 @@ def exercise(origin, out):
             box.fill(question)
             box.press("Enter")
 
+        ask("Plant A at 10:15 on June 7")
+        page.locator('[data-do="ref"]').first.click()
+        expect(page.locator(".hourly-check")).to_contain_text("14,865.95 kWh")
+        page.locator(".loss-simulation summary").click()
+        expect(page.locator(".loss-simulation")).to_contain_text("11,892.76 kWh")
+        expect(page.locator(".loss-simulation")).to_contain_text("Review signal")
+        expect(page.locator("#monitorDetails")).to_contain_text("10:15 IST")
+        page.keyboard.press("Escape")
+
         ask("How much energy did Plant B generate on June 6?")
         expect(page.locator(".answer")).to_contain_text("128,782.96 kWh")
         page.locator(".sources summary").click()
