@@ -1,0 +1,12 @@
+**
+!src/
+!src/**
+!vendor/
+!vendor/openfoundry/
+!vendor/openfoundry/**
+!web/
+!web/**
+!data/
+!data/replay.json
+!data/monitor.json
+!package.json

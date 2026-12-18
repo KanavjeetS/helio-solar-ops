@@ -1,0 +1,17 @@
+services:
+  helio:
+    build: .
+    image: helio-ops:local
+    ports: ["127.0.0.1:8787:8787"]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    volumes:
+      - helio-state:/state
+      - type: bind
+        source: ${IDENTITIES:?Set IDENTITIES to the absolute principals.json path}
+        target: /run/helio/principals.json
+        read_only: true
+    restart: unless-stopped
+volumes:
+  helio-state:
