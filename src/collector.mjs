@@ -37,6 +37,9 @@ export function collector(db, data, sites) {
           (Number.isFinite(config.slope) &&
             config.slope > 0 &&
             config.slope <= 10000)) &&
+        (config.performanceCheck === undefined ||
+          config.performanceCheck === false ||
+          (config.performanceCheck === true && config.slope > 0)) &&
         ["simulation", "plant"].includes(config.kind),
       500,
       "Each known plant must have a unique key and explicit origin.",
@@ -137,7 +140,11 @@ export function collector(db, data, sites) {
     sites: Object.fromEntries(
       Object.entries(sites).map(([s, c]) => [
         s,
-        { kind: c.kind, slope: c.slope ?? null },
+        {
+          kind: c.kind,
+          slope: c.slope ?? null,
+          performanceCheck: c.performanceCheck === true,
+        },
       ]),
     ),
   };
