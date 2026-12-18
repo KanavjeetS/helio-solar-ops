@@ -37,15 +37,44 @@ export function storage(db) {
     },
   };
 }
+// The last verified tuple at each position can avoid a redundant digest.
+// Always reload the authoritative rows, compare all five fields, verify order
+// and chain links, and parse fresh copies. No shared mutable events or grants.
+const checked = new WeakMap();
 export async function verified(store, site) {
   const raw = await store.rows(site);
+  const cache = checked.get(store) ?? new Map(),
+    saved = cache.get(site) ?? [];
+  const entries = [];
   let previous = "0".repeat(64);
   const log = [];
-  for (const row of raw) {
+  for (const record of raw) {
+    const {
+      site: plant,
+      seq: n,
+      token: tokenHash,
+      payload: json,
+      hash: signature,
+    } = record;
+    const row = {
+      site: plant,
+      seq: n,
+      token: tokenHash,
+      payload: json,
+      hash: signature,
+    };
+    const old = saved[log.length];
+    const same =
+      old &&
+      old.site === plant &&
+      old.seq === n &&
+      old.token === tokenHash &&
+      old.payload === json &&
+      old.hash === signature;
     check(
       row.site === site &&
         row.seq === log.length + 1 &&
-        row.hash === (await hashRow(row)),
+        (same || row.hash === (await hashRow(row))),
       503,
       "Audit verification failed",
     );
@@ -54,7 +83,12 @@ export async function verified(store, site) {
     check(event.previous === previous, 503, "Audit chain broken");
     log.push({ ...event, site, seq, token, hash });
     previous = hash;
+    entries.push(same ? old : row);
   }
+  if (entries.length <= 10000) {
+    cache.set(site, entries);
+    checked.set(store, cache);
+  } else cache.delete(site);
   return log;
 }
 export const history = async (store, user) =>
@@ -158,6 +192,8 @@ export async function change(data, store, user, body) {
     note: note.trim(),
     outcome: outcome ?? null,
     assets: target.assets,
+    grouping: target.grouping,
+    common: target.common,
     estimatedGap: target.kwh,
   };
   const row = {
