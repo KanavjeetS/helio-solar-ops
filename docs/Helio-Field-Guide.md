@@ -69,17 +69,18 @@ The working implementation uses [Przyval/openfoundry](https://github.com/Przyval
 
 ## Evidence to bring to an interview
 
-- The batch replay produced 312 qualifying runs and 47 review groups at the selected 70% threshold. The monitor agreed with the batch calculation at all 6,528 plant-time positions when accounting for the four-sample delay. Agreement between two calculations cannot validate a real equipment fault.
-- The application passed 33 checks for routing and permitted citation resolution. A local Qwen2.5 1.5B model supplied 16 accepted primary plans, rules handled ten queries and policy rejected seven. Half of the 14 paraphrased questions still needed the fallback. The project includes both evaluation reports.
+- The batch replay produced 312 qualifying runs and 65 review groups at the selected 70% threshold. The monitor agreed with the batch calculation at all 6,528 plant-time positions when accounting for the four-sample delay. Agreement between two calculations cannot validate a real equipment fault.
+- In 33 routing checks the local planner supplied 16 accepted proposals. Eight used fallback, two went directly to an energy query and seven were declined. The 348-case acceptance suite separately checks scope, dates, measurements and refusals. Only four of those 348 answers accepted a model proposal.
+- On June 2 at 12:30, 22 zero readings left no comparison group. Open the daylight warning and explain why simultaneous zeros could mean a meter issue or a grid event. The project does not establish the cause.
 - Signed simulation packets exercised the authenticated local service. Demonstrate the stale-reading and duplicate controls without implying access to customer telemetry. No physical site has been connected.
 
 ## Interview positioning
 
 A defensible résumé line after you have run and can explain the project
 
-> Developed an OpenFoundry-based solar maintenance pilot that linked 142,917 historical generation and weather records across 44 inverters, grouped 312 flagged intervals into 47 reviews, and enforced role-separated approvals with evidence-linked AI queries.
+> Developed an OpenFoundry-based solar maintenance pilot that linked 142,917 historical generation and weather records across 44 inverters, grouped 312 flagged intervals into 65 reviews, and enforced role-separated approvals with evidence-linked AI queries.
 
-The strongest engineering tradeoff is excluding non-producing peers. This helps detect a silent inverter while neighbors are operating. It can overestimate expected output when productive devices are systematically different, and a plant-wide shutdown may leave too few peers. A second plant-level model using capacity, irradiance, grid limits and meters would complement this detector.
+The strongest engineering tradeoff is excluding non-producing peers. This helps detect a silent inverter while neighbors are operating. It can overestimate expected output when productive devices are systematically different, and a plant-wide shutdown may leave too few peers. The independent daylight screen covers widespread zeros and severe output reductions. In controlled tests it missed every uniform 20% reduction. Meter validation, capacity data and curtailment logs are still needed.
 
 Be precise about AI assistance. A small local model proposes a bounded read tool. The application computes quantities, verifies scope and supplies object references. The hosted sandbox uses deterministic routing by default. The local Qwen planner was tested separately. Describe which parts you reviewed, tested and changed yourself. Do not claim a field deployment, Palantir employment, recovered energy or a measured accuracy improvement.
 

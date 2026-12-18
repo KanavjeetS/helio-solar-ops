@@ -1,0 +1,84 @@
+{
+  "source": "PVAnalytics 0.2.2",
+  "sha256": "4e5022f60aecb5948148d0ca72ca7bf849e5468c78da572e1af17bf944cf44f6",
+  "stale": {
+    "series": "PV Fleets 2173, inserted stale periods",
+    "rows": 3000,
+    "missing": 1149,
+    "positives": 245,
+    "confusion": {
+      "tp": 236,
+      "fp": 0,
+      "tn": 2755,
+      "fn": 9
+    },
+    "precision": 1,
+    "recall": 0.9633,
+    "f1": 0.9813,
+    "specificity": 1,
+    "eventCount": 3,
+    "eventsDetected": 3,
+    "events": [
+      {
+        "samples": 60,
+        "firstDetection": 45
+      },
+      {
+        "samples": 100,
+        "firstDetection": 45
+      },
+      {
+        "samples": 85,
+        "firstDetection": 45
+      }
+    ]
+  },
+  "plantChecks": {
+    "nrel_RSF_II": {
+      "rows": 480,
+      "fit": 192,
+      "forward": 288,
+      "slope": 322.99,
+      "days": {
+        "2022-01-04": {
+          "eligible": 23,
+          "flagged": 0,
+          "first": null
+        },
+        "2022-01-05": {
+          "eligible": 17,
+          "flagged": 0,
+          "first": null
+        },
+        "2022-01-06": {
+          "eligible": 3,
+          "flagged": 3,
+          "first": "2022-01-06T14:45:00"
+        }
+      }
+    },
+    "serf_west_15min": {
+      "rows": 480,
+      "fit": 192,
+      "forward": 288,
+      "slope": 5.11,
+      "days": {
+        "2022-01-04": {
+          "eligible": 25,
+          "flagged": 0,
+          "first": null
+        },
+        "2022-01-05": {
+          "eligible": 20,
+          "flagged": 0,
+          "first": null
+        },
+        "2022-01-06": {
+          "eligible": 14,
+          "flagged": 10,
+          "first": "2022-01-06T10:46:00"
+        }
+      }
+    }
+  }
+}

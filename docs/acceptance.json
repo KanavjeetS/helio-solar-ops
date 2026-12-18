@@ -1,0 +1,82 @@
+{
+  "suite": "semantic acceptance",
+  "source": "fecbfdd22aca74bd5e89c56e7ef5de4a06a02e00bc5125e6fd64ff3855690c32",
+  "model": "off",
+  "fixtures": {
+    "oracle": "0b9706db2fad1dca5da118eeb670b14d84b634073378185894821134f7ed14cc",
+    "operator-cases": "b3bc3f22d382d0f2f797493e8bdadad6e0b9c1249c4ce0e61bebaee131897cf5"
+  },
+  "total": 348,
+  "passed": 348,
+  "byGroup": {
+    "plant": {
+      "passed": 70,
+      "total": 70
+    },
+    "device": {
+      "passed": 68,
+      "total": 68
+    },
+    "kW": {
+      "passed": 70,
+      "total": 70
+    },
+    "kWh": {
+      "passed": 70,
+      "total": 70
+    },
+    "week": {
+      "passed": 22,
+      "total": 22
+    },
+    "current-work": {
+      "passed": 1,
+      "total": 1
+    },
+    "workflow": {
+      "passed": 2,
+      "total": 2
+    },
+    "time": {
+      "passed": 7,
+      "total": 7
+    },
+    "quality": {
+      "passed": 2,
+      "total": 2
+    },
+    "operator": {
+      "passed": 4,
+      "total": 4
+    },
+    "scope": {
+      "passed": 6,
+      "total": 6
+    },
+    "ambiguous": {
+      "passed": 6,
+      "total": 6
+    },
+    "unsupported": {
+      "passed": 13,
+      "total": 13
+    },
+    "unsafe": {
+      "passed": 7,
+      "total": 7
+    }
+  },
+  "checkFailures": {},
+  "modes": {
+    "Verified energy query": 162,
+    "Historical replay": 145,
+    "Rules": 9,
+    "Policy": 32
+  },
+  "elapsedMs": {
+    "p50": 0.854,
+    "p95": 6.448,
+    "max": 127.548
+  },
+  "failures": []
+}

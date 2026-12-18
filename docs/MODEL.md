@@ -42,6 +42,8 @@ The remote adapter sends normalized question text, routing definitions and ficti
 
 The API resolves a request such as **What happened at Plant B at 10:15?** against one authorized plant and a quarter-hour on the selected local date. **Latest Plant B readings?** checks only the incoming stream. It distinguishes missing, stale and simulated data. Both reads bypass the planner, always use the 70% policy and have separate interval tests. See [the monitor guide](TELEMETRY.md).
 
+A named calendar day overrides the replay selector while preserving plant grants. A named noon interval returns kW and, for an energy question, an estimated 15-minute kWh value. Last week means the previous Monday through Sunday. The last seven days include the selected day. Each week must be completely inside the archive. Dates without a year refer to 2020. A clock on an individual inverter, multiple dates, ambiguous numeric dates and unsupported offsets are outside the supported contract. Deterministic energy reads cite each contributing inverter day, including days with missing measurements.
+
 ## Pipeline
 
 1. Authenticate the caller, restrict the date and plant, and resolve explicit device identifiers against the visible projection. Reject unsupported commands, forecast or financial assertions and recognized injection attempts.
@@ -64,12 +66,12 @@ The API resolves a request such as **What happened at Plant B at 10:15?** agains
 
 The local run used Qwen2.5-1.5B-Instruct Q4_K_M with llama-cpp-python 0.3.22. The tests require the expected primary route and at least one resolvable reference for an answer, or no references on refusal. All cited identifiers must appear in the permitted object set for the selected day or its six preceding days.
 
-| Suite | Combined checks passed | Eligible reads | Model plan used | Rules used | Policy declines |
+| Suite | Passed | Accepted plan | Fallback | Direct energy | Policy decline |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Original](evaluation.json) | 19/19 | 12 | 9 | 3 | 7 |
-| [Paraphrases](paraphrases.json) | 14/14 | 14 | 7 | 7 | 0 |
-| Total | 33/33 | 26 | 16 | 10 | 7 |
+| [Original](evaluation.json) | 19/19 | 10 | 2 | 0 | 7 |
+| [Paraphrases](paraphrases.json) | 14/14 | 6 | 6 | 2 | 0 |
+| Total | 33/33 | 16 | 8 | 2 | 7 |
 
-The planner contributed 16 accepted proposals out of 26 eligible prompts. Rules were needed on ten. In particular, half of the paraphrases needed rules. Running either suite without `MODEL_URL` exercises only the rules. Each report includes the observed mode, duration and reference count per prompt.
+The model supplied 16 accepted plans in 24 calls. A rejected proposal may indicate a bad route or a stricter server contract. See [the independent aggregate checks and failure analysis](Helio-Evaluation.md). With the model configured, just 4 of 348 acceptance cases used a model proposal. Do not treat either suite as a model factuality score.
 
 These are development regressions. They do not establish general model accuracy, factual entailment, correct diagnosis, accuracy of energy estimates, multilingual competence or resistance to unseen attacks. A correctly calculated answer can still be irrelevant. For a pilot, collect unseen operator questions with reviewed answers, required units, permitted sources, time bounds and explicit abstention cases. Evaluate those independently before expanding the tool list.

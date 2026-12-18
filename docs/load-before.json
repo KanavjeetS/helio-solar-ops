@@ -1,0 +1,31 @@
+{
+  "runtime": "v24.24.0",
+  "model": "off",
+  "concurrency": 8,
+  "warmup": 12,
+  "requestCount": 160,
+  "routes": [
+    "view?day=2020-06-07",
+    "graph?day=2020-06-07",
+    "monitor?site=B&day=2020-06-02",
+    "ask"
+  ],
+  "stages": [
+    {
+      "eventCount": 0,
+      "verified": 160,
+      "p50Ms": 29.76,
+      "p95Ms": 123.1,
+      "p99Ms": 208.41,
+      "requestsPerSec": 184.19
+    },
+    {
+      "eventCount": 120,
+      "verified": 160,
+      "p50Ms": 171.98,
+      "p95Ms": 390.51,
+      "p99Ms": 449.47,
+      "requestsPerSec": 43.23
+    }
+  ]
+}
