@@ -1,5 +1,9 @@
 # Operating rules and guardrails
 
+## Public replay
+
+Everything served from `dist/` is public. Demo roles illustrate the workflow. Anyone can inspect the bundled summaries across both sites. Never bundle customer data, credentials, private logs, model weights or a production endpoint. The browser builds a fresh practice ledger in memory for each page. Closing or refreshing the tab discards it. A demo approval cannot authorize maintenance, dispatch a technician or create an auditable work record. Only server deployments can enforce identity boundaries and retain a ledger.
+
 ## What the assistant may do
 
 Read authorized records through the seven planning tools in [the model contract](docs/MODEL.md) or the time-specific [monitor](docs/TELEMETRY.md). Use the selected day unless the operator names a supported archive date. A named day never expands site or role scope. Return a complete period label and dated references for energy reads. Report zero samples as unavailable. The monitor always applies the 70% rule and checks site grants independently. Incoming readings are separate from the historical date selector. Decline current-condition requests on stale or disconnected streams and identify simulations. Distinguish generation, estimated peer gap and missing readings. Keep fact values and object identifiers under server control. Say when the cause is unknown. Redirect requests for equipment commands, unverified cost or repair instructions to a human process.
