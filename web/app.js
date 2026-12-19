@@ -1,6 +1,15 @@
 const $ = (s) => document.querySelector(s),
   panel = $("#panel");
 const paths = {
+  play: "M6 4l13 8-13 8Z",
+  check: "M4 12l5 5L20 6",
+  search: "M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5",
+  sort: "M3 5h12M3 11h8M3 17h4M17 9v12m-4-4 4 4 4-4",
+  layers: "M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+  link: "M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l2-2",
+  calendar:
+    "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4M16 3v4",
+
   grid: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
   graph: "M9 5h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 10v3M5 16v-3h14v3",
   clock: "M3 12a9 9 0 1 0 2-5.7L3 9m0-5v5h5m4-2v5l3 2",
@@ -25,7 +34,9 @@ const paths = {
 };
 const icon = (name, n = 17) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" width="${n}" height="${n}" class="icon"><path d="${paths[name]}"/></svg>`;
-const logo = `<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#056353"/><g stroke="#ccf6e2" fill="none" stroke-width="2.1" stroke-linecap="round"><path d="M8 24h24M12 29h16M11 24a9 9 0 0 1 18 0M20 8v3M9 13l2 2M31 13l-2 2"/></g><circle cx="20" cy="23" r="4.3" fill="#f9bf5a"/></svg>`;
+const logo = '<img src="/sun.svg" alt="" width="34" height="34"/>';
+const showcase =
+  document.querySelector("meta[name=helio-mode]")?.content === "public";
 const esc = (s) =>
   String(s ?? "").replace(
     /[&<>"']/g,
@@ -99,7 +110,8 @@ async function api(path, body) {
     "x-demo-plant": techPlant,
   };
   if (token) headers.authorization = "Bearer " + token;
-  const response = await fetch("/api/" + path, {
+  const request = showcase ? (await import("./public.js")).preview : fetch;
+  const response = await request("/api/" + path, {
     method: body ? "POST" : "GET",
     headers,
     body: body ? JSON.stringify(body) : undefined,
@@ -115,9 +127,12 @@ async function api(path, body) {
   return payload;
 }
 function dialog(title, body) {
-  panel.innerHTML = `<div class="dtitle between"><h2>${title}</h2>${button("dismiss", icon("close", 20), "iconbtn", 'aria-label="Close"')}</div><div class="dbody">${body}<div class="error" role="alert" id="err"></div></div>`;
+  panel.setAttribute("aria-labelledby", "panelTitle");
+  panel.innerHTML = `<div class="dtitle between"><h2 id="panelTitle">${title}</h2>${button("dismiss", icon("close", 20), "iconbtn", 'aria-label="Close"')}</div><div class="dbody">${body}<div class="error" role="alert" id="err"></div></div>`;
   if (!panel.open) panel.showModal();
   panel.scrollTop = 0;
+  if (!panel.contains(document.activeElement))
+    panel.querySelector(".dtitle button")?.focus({ preventScroll: true });
 }
 function error(e) {
   if (panel.open && $("#err")) $("#err").textContent = e.message;
@@ -152,77 +167,217 @@ function selectSignal(s) {
     [...data.readings].sort((a, b) => b.energy - a.energy)[0];
   result = null;
 }
+const metrics = {
+  energy: [
+    "Generation",
+    "bolt",
+    "#ff9858",
+    "MWh",
+    "Energy produced across reporting inverters. Each quarter-hour mean is multiplied by 0.25 hours.",
+  ],
+  gap: [
+    "Estimated gap",
+    "activity",
+    "#ff7973",
+    "MWh",
+    "Difference between expected and observed energy during flagged periods. The peer estimate cannot establish recoverable losses.",
+  ],
+  flags: [
+    "Flagged inverters",
+    "warn",
+    "#b999ff",
+    "",
+    "Distinct devices below the selected threshold for four or more qualifying samples in a row.",
+  ],
+  coverage: [
+    "Data coverage",
+    "db",
+    "#59d5b3",
+    "%",
+    "Received inverter and weather readings as a share of expected readings for the day.",
+  ],
+};
+const metricValue = (v, f) =>
+  v == null ? "—" : ["energy", "gap"].includes(f) ? mwh(v) : fmt(v);
 function spark(field, color) {
   const values = data.trend.map((d) => d[field]),
     hi = Math.max(...values),
     lo = Math.min(...values);
-  const line = values
-    .map(
-      (v, i) =>
-        `${i ? "L" : "M"}${2 + (i * 78) / Math.max(1, values.length - 1)} ${hi === lo ? 14 : 26 - (22 * (v - lo)) / (hi - lo)}`,
-    )
-    .join(" ");
-  return `<svg viewBox="0 0 82 32" class="spark" aria-hidden="true"><defs><linearGradient id="s${field}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".16"/><stop offset="1" stop-color="${color}" stop-opacity=".01"/></linearGradient></defs><path d="${line} L80 32H2Z" fill="url(#s${field})"/><path d="${line}" stroke="${color}" stroke-linejoin="round" stroke-width="1.8" fill="none"/><circle cx="80" cy="${hi === lo ? 14 : 26 - (22 * (values.at(-1) - lo)) / (hi - lo)}" r="2" fill="${color}"/></svg>`;
+  const coords = values.map((v, i) => [
+    values.length === 1 ? 106 : 3 + (103 * i) / (values.length - 1),
+    hi === lo ? 18 : 32 - (26 * (v - lo)) / (hi - lo),
+  ]);
+  const d = coords.map(([x, y], i) => `${i ? "L" : "M"}${x} ${y}`).join(" ");
+  return `<svg viewBox="0 0 110 44" class="spark" aria-hidden="true"><defs><linearGradient id="s${field}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${color}" stop-opacity=".28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d}V44H${coords[0][0]}Z" fill="url(#s${field})"/>
+    <path d="${d}" class="trace" pathLength="1" stroke="${color}" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" fill="none"/>
+    <circle cx="106" cy="${coords.at(-1)[1]}" r="3" fill="${color}"/></svg>`;
 }
-function stat(label, field, symbol, value, unit, color = "#0b947a") {
-  return `<div class="stat" title="Trailing ${data.trend.length} replay days"><div class="indicator">${icon(symbol, 16)}${label}</div><div class="statline"><span class="number">${value} <small>${unit}</small></span>${spark(field, color)}</div></div>`;
+function stat(field) {
+  const [label, symbol, color, unit] = metrics[field],
+    s = data.summary;
+  return button(
+    "trend",
+    `<span class="indicator">${icon(symbol, 16)}${label}${icon("open", 13)}</span>
+ <span class="statline"><span class="number">${metricValue(s[field], field)}${field === "coverage" ? "%" : ` <small>${field === "flags" ? "/ " + s.devices : unit}</small>`}</span>${spark(field, color)}</span>`,
+    "stat card",
+    `data-ref="${field}" title="Explore ${data.trend.length} replay days"`,
+  );
 }
+function trend(field) {
+  const [label, , , unit, desc] = metrics[field],
+    days = data.dates.filter((d) => d <= data.day).slice(-7),
+    max = Math.max(1, ...data.trend.map((d) => d[field]));
+  dialog(
+    label,
+    `<div class="cluster">${tag(cfg.site === "all" && data.user.sites.length > 1 ? "All plants" : "Plant " + data.weather[0].site)}<small>${days.length} replay day${days.length === 1 ? "" : "s"} · ${cfg.threshold}% rule</small></div><p>${desc}</p>
+ <div class="stack">${data.trend.map((v, i) => button("dayJump", `<span>${when(days[i]).slice(0, -5)}</span><svg width="100%" height="14" aria-hidden="true"><rect rx="4" y="2" height="10" width="100%" fill="#26292e"/><rect class="bar-fill" rx="4" y="2" height="10" width="${(100 * v[field]) / max}%" fill="${metrics[field][2]}"/></svg><b>${metricValue(v[field], field)} ${unit}</b>`, "day-row", `data-ref="${days[i]}"`)).join("")}</div>
+ <small>Choose a date to inspect its readings. Trends include the selected day.</small>`,
+  );
+}
+let peerVisible = true;
 function chart() {
   const a = reading.actual,
     b = reading.baseline,
     mobile = innerWidth < 600;
-  const width = mobile ? 355 : 720,
-    left = mobile ? 34 : 42,
-    top = 21,
+  const width = mobile ? 355 : 760,
+    left = mobile ? 35 : 45,
+    top = 14,
     right = width - 10,
-    bottom = mobile ? 168 : 203;
+    bottom = mobile ? 172 : 197;
   const X = (h) => left + ((right - left) * (h - 5)) / 15,
     max = Math.max(400, Math.ceil(Math.max(...a, ...b) / 400) * 400),
     Y = (v) => bottom - ((bottom - top) * v) / max;
-  const lines = (vs, fill = false) => {
+  // Keep each gap in the hourly means. Isolated points render without bridging.
+  const lines = (values, fill = false) => {
     let d = "",
       start = null;
-    for (let i = 0; i <= vs.length; i++) {
-      if (vs[i] == null) {
+    for (let i = 0; i <= values.length; i++) {
+      if (values[i] == null) {
         if (start !== null && fill)
-          d += ` L${X(i + 4.5)} ${bottom}H${X(start + 5.5)}Z `;
+          d += `L${X(i + 4.5)} ${bottom}H${X(start + 5.5)}Z `;
         start = null;
         continue;
       }
-      d += ` ${start === null ? "M" : "L"}${X(i + 5.5)} ${Y(vs[i])}`;
+      d += ` ${start === null ? "M" : "L"}${X(i + 5.5)} ${Y(values[i])}`;
       if (start === null) start = i;
     }
     return d;
   };
   const step = Array.from({ length: 5 }, (_, i) => (i * max) / 4);
   const sun = data.weather.find((w) => w.site === reading.site).sun;
-  return `<figure class="plot"><svg role="img" aria-label="Hourly AC power versus same-plant peers, kW. Blank spans are incomplete hours." viewBox="0 0 ${width} ${bottom + 27}">
-    <defs><linearGradient id="power" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0b9e83" stop-opacity=".2"/><stop offset="1" stop-color="#0b9e83" stop-opacity=".015"/></linearGradient></defs>
-    ${signal ? `<rect x="${X(signal.start / 4)}" y="${top}" width="${X(signal.end / 4) - X(signal.start / 4)}" height="${bottom - top}" fill="#fff4e4"/>` : ""}
-    ${step.map((v) => `<path d="M${left} ${Y(v)}H${right}" stroke="#e6ece9" stroke-dasharray="${v ? "3 3" : "0"}"/><text text-anchor="end" x="${left - 7}" y="${Y(v) + 4}">${v}</text>`).join("")}
-    ${[6, 9, 12, 15, 18].map((h) => `<text x="${X(h)}" y="${bottom + 19}" text-anchor="middle">${clock(h * 4)}</text>`).join("")}
-    <path d="${lines(a, true)}" fill="url(#power)"/>
-    <path d="${lines(b)}" stroke="#859794" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" stroke-width="2" fill="none"/>
-    <path d="${lines(a)}" stroke="#07836e" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" fill="none"/>
-    ${a.map((v, i) => `<g tabindex="0" data-tip="${clock((i + 5) * 4)} · Actual ${fmt(v)} kW · Peer ${fmt(b[i])} kW · Sun ${fmt(sun[i], 3)} kW/m²"><path d="M${X(i + 5.5)} ${top}V${bottom}" class="hover" stroke="#92a8a2"/><rect x="${X(i + 5)}" y="${top}" width="${X(6) - X(5)}" height="${bottom - top}" fill="transparent"/></g>`).join("")}
-    </svg><figcaption class="tooltip" hidden></figcaption></figure>`;
+  const begin = signal ? X(Math.max(5, signal.start / 4)) : 0,
+    end = signal ? X(Math.min(20, signal.end / 4)) : 0;
+  const points = (series, fill) =>
+    series
+      .map((v, i) =>
+        v != null
+          ? `<circle cx="${X(i + 5.5)}" cy="${Y(v)}" r="${series[i - 1] == null && series[i + 1] == null ? 3 : 2}" fill="${fill}"/>`
+          : "",
+      )
+      .join("");
+  const hit = (v, i) => {
+    const x = X(i + 5.5);
+    const detail = `${clock((i + 5) * 4)}–${clock((i + 6) * 4)} IST · Actual ${fmt(v)} kW · Peer ${fmt(b[i])} kW · Sun ${fmt(sun[i], 3)} kW/m²`;
+    return `<g tabindex="0" role="button" aria-label="${detail}. Inspect quarter hours." data-do="inspectHour" data-i="${i}" data-tip="${detail}">
+       <g class="hover"><path d="M${x} ${top}V${bottom}" stroke="#cbd4e2" stroke-dasharray="3 3"/>
+       ${v != null ? `<circle cx="${x}" cy="${Y(v)}" r="5" fill="#ff9250" stroke="#fff" stroke-width="2"/>` : ""}
+       ${b[i] != null ? `<circle class="peer" cx="${x}" cy="${Y(b[i])}" r="4.5" fill="#a8bed8" stroke="#fff" stroke-width="2"/>` : ""}</g>
+       <rect x="${X(i + 5)}" y="${top}" width="${X(6) - X(5)}" height="${bottom - top}" fill="transparent"/></g>`;
+  };
+  return `<figure class="plot${peerVisible ? "" : " hide-peer"}"><svg role="group" aria-label="Hourly mean AC power and same-plant peer median in kilowatts. Select an hour for the plant monitor. Missing hours are blank." viewBox="0 0 ${width} ${bottom + 29}">
+   <defs><linearGradient id="power" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff8a42" stop-opacity=".36"/><stop offset="1" stop-color="#ff7e2b" stop-opacity=".02"/></linearGradient>
+   <linearGradient id="amber-band" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ee9951" stop-opacity=".14"/><stop offset="1" stop-color="#f6773c" stop-opacity=".045"/></linearGradient></defs>
+   ${step.map((v) => `<path d="M${left} ${Y(v)}H${right}" stroke="#313338" stroke-dasharray="${v ? "3 4" : "0"}"/><text text-anchor="end" x="${left - 8}" y="${Y(v) + 4}">${fmt(v, 0)}</text>`).join("")}
+   ${[6, 9, 12, 15, 18].map((h) => `<text x="${X(h)}" y="${bottom + 21}" text-anchor="middle">${clock(h * 4)}</text>`).join("")}
+   ${end > begin ? `<rect x="${begin}" y="${top}" width="${end - begin}" height="${bottom - top}" fill="url(#amber-band)"/><path stroke="#cf8957" stroke-opacity=".67" stroke-dasharray="3 4" d="M${begin} ${top}V${bottom}M${end} ${top}V${bottom}"/>` : ""}
+   <g class="chart-reveal"><path d="${lines(a, true)}" fill="url(#power)"/>
+   <g class="peer"><path d="${lines(b)}" stroke="#a4bdd6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5" stroke-width="2.25" fill="none"/>${points(b, "#a4bdd6")}</g>
+   <path d="${lines(a)}" stroke="#ff924b" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none"/>${points(a, "#ff924b")}</g>${a.map(hit).join("")}
+   </svg><figcaption class="tooltip" hidden></figcaption></figure>`;
 }
 function detail() {
   const count = review?.assets.length;
-  return `<div class="between"><div><div class="cluster"><h2>Inverter ${reading.asset}</h2>${signal ? tag(states[review.status], review.status === "new" ? "warm" : "") : tag("No active flag")}</div>
+  return `<div class="between info-head"><div><div class="cluster"><h2>Inverter ${reading.asset}</h2>${signal ? tag(states[review.status], review.status === "new" ? "warm" : "") : tag("No active flag")}</div>
   <div class="sub">Plant ${reading.site} · ${signal ? `${clock(signal.start)}–${clock(signal.end)} IST · ${mwh(signal.kwh)} MWh estimated gap` : "Highest recorded energy in this view"}</div></div>
-  ${button("evidence", "Evidence " + icon("open", 14), "textbtn")}</div>
-  <div class="legend"><span><i class="key"></i>Actual power (kW)</span><span><i class="key dash"></i>Peer median</span>${signal ? '<span><i class="key area"></i>Flagged interval</span>' : ""}</div>
+  ${button("evidence", icon("link", 15) + "Evidence", "btn compact", 'aria-label="Evidence"')}</div>
+  <div class="legend"><span><i class="key"></i>Actual power (kW)</span>${button("peer", '<i class="key dash"></i>Peer median', "toggle-peer", `aria-pressed="${peerVisible}" title="Show or hide the peer median"`)}${signal ? '<span><i class="key area"></i>Flagged interval</span>' : ""}</div>
   ${chart()}
-  <div class="group-title"><div><h3>${!signal ? "No sustained drops detected" : review.shared ? `Shared drop across ${count} inverters` : `Review ${count} inverter${count > 1 ? "s" : ""}`}</h3>
-  <p>${!signal ? "Check data coverage before ruling out an issue." : review.shared ? "Check the plant log before sending a crew. These drops overlap." : "Compare site conditions with the asset log before dispatch."}</p></div>${signal ? button("review", (review.status === "new" ? "Review case" : "View case") + " " + icon("arrow", 15), "btn primary") : button("quality", "Check coverage", "btn")}</div>`;
+  <div class="group-title"><span class="group-ico">${icon("layers", 18)}</span><div class="grow"><h3>${!signal ? "No sustained drops detected" : review.shared ? `Shared drop across ${count} inverters` : `Review ${count} inverter${count > 1 ? "s" : ""}`}</h3>
+  <p>${!signal ? "Check coverage before ruling out an issue." : review.shared ? "Check the plant log for a shared cause." : "Compare site conditions with the asset log."}</p></div>${signal ? button("review", (review.status === "new" ? "Review case" : "View case") + " " + icon("arrow", 15), "btn primary") : button("quality", "Check coverage", "btn")}</div>`;
+}
+let queueOrder = "gap";
+function queueItems(term = "") {
+  const q = term.trim().toLowerCase(),
+    matches = data.signals
+      .map((x, j) => ({ x, j }))
+      .filter(({ x }) =>
+        (
+          x.asset +
+          " plant " +
+          x.site +
+          " " +
+          clock(x.start) +
+          " " +
+          clock(x.end)
+        )
+          .toLowerCase()
+          .includes(q),
+      );
+  if (queueOrder === "time")
+    matches.sort(
+      (a, b) => a.x.start - b.x.start || a.x.asset.localeCompare(b.x.asset),
+    );
+  if (queueOrder === "unit")
+    matches.sort(
+      (a, b) => a.x.asset.localeCompare(b.x.asset) || a.x.start - b.x.start,
+    );
+  return (
+    matches
+      .map(({ x, j }) => {
+        const status = data.reviews.find((r) => r.key === x.review).status;
+        return button(
+          "pick",
+          `<span class="unit">${icon("unit", 18)}</span><span class="grow"><b>${x.asset}</b><small>Plant ${x.site} · ${clock(x.start)}–${clock(x.end)}</small></span>
+ ${status !== "new" ? `<span class="state-dot" title="${states[status]}">${icon(status === "closed" ? "check" : "clock", 14)}</span>` : ""}
+ <span class="amount">${mwh(x.kwh)} <small>MWh</small></span>${icon("right", 15)}`,
+          "list-entry" + (x === signal ? " current" : ""),
+          `data-i="${j}" aria-pressed="${x === signal}" aria-label="${x.asset}, ${clock(x.start)} to ${clock(x.end)}, ${mwh(x.kwh)} MWh gap. ${states[status]}"`,
+        );
+      })
+      .join("") ||
+    `<p class="empty">${q ? "No matches. Try an inverter ID or a start time." : "No qualifying intervals. Try another day or threshold."}</p>`
+  );
+}
+function queue() {
+  return `<section class="queue card"><div class="qhead"><div class="between"><div class="cluster"><h2>Review queue</h2><span class="count">${data.signals.length}</span></div>
+ <div class="row">${button("find", icon("search", 17), "iconbtn", 'aria-label="Search queue" aria-expanded="false" title="Search queue"')}${control(
+   "order",
+   "Sort review queue",
+   options(
+     ["gap", "time", "unit"],
+     queueOrder,
+     (v) => ({ gap: "Gap", time: "Time", unit: "ID" })[v],
+   ),
+   "sort",
+ )}</div></div>
+ <input type="search" id="filter" autocomplete="off" aria-label="Filter by inverter, plant or time" placeholder="Inverter, plant or time" hidden/>
+ </div><div class="scroll">${queueItems()}</div>
+ <div class="qfooter between"><span>${data.reviews.length} review group${data.reviews.length === 1 ? "" : "s"}</span>${button("priority", "Prioritize " + icon("arrow", 14), "textbtn")}</div></section>`;
+}
+function focusQueue() {
+  const box = $(".scroll"),
+    item = $(".current");
+  if (box && item)
+    box.scrollTop = Math.max(0, item.offsetTop - box.offsetTop - 10);
 }
 function render() {
-  const { user, summary: s, signals, dates, threshold } = data;
+  const { user, summary: s, dates, threshold } = data;
   const i = dates.indexOf(cfg.day);
   $("#header").innerHTML =
-    `<div class="wrap bar"><div class="brand">${logo}Helio</div><nav class="nav">
-  ${button("home", icon("grid", 16) + "Operations", "active")}${button("monitor", icon("activity", 16) + "Monitor", "")}${button("ontology", icon("graph", 16) + "Ontology", "")}${button("activity", icon("clock", 16) + "Activity", "")}</nav>
+    `<div class="wrap bar"><div class="brand">${logo}Helio</div><nav class="nav" aria-label="Main navigation">
+  ${button("home", icon("grid", 16) + "Overview", "active", 'aria-current="page"')}${button("monitor", icon("activity", 17) + "Monitor", "")}${button("ontology", icon("graph", 17) + "Ontology", "")}${button("activity", icon("clock", 17) + "Activity", "")}</nav>
+  <div class="row account">${button("ask", icon("spark", 17) + "Ask Helio", "assistant-btn", 'aria-label="Open Ask Helio" title="Ask Helio (/) "')}
   <div class="role"><span class="avatar">${user.role.slice(0, 2).toUpperCase()}</span><div><span class="sub">${data.sandbox ? "Demo role" : "Signed in"}</span>
   ${
     data.sandbox
@@ -235,37 +390,44 @@ function render() {
               ? "tech-a"
               : user.role,
             (x) =>
-              x === "tech-a"
-                ? "Technician A"
-                : x === "technician"
-                  ? "Technician B"
-                  : x === "viewer"
-                    ? "Viewer A"
-                    : x,
+              ({
+                "tech-a": "Technician A",
+                technician: "Technician B",
+                viewer: "Viewer A",
+                operator: "Operator",
+                supervisor: "Supervisor",
+              })[x],
           ),
         )
-      : button("logout", esc(user.id) + " · sign out", "textbtn")
-  }</div></div></div>`;
+      : button("logout", esc(user.id) + " · Sign out", "textbtn")
+  }</div></div></div></div>`;
   $("#workspace").innerHTML =
-    `<section class="title"><div><h1>Fleet overview</h1><p>${icon("clock", 15)}Historical replay · ${s.devices} inverters · India</p></div>
-   <div class="cluster">${control(
-     "site",
-     "Plant",
-     options(
-       user.sites.length === 1 ? ["all"] : ["all", ...user.sites],
-       cfg.site,
-       (x) =>
-         x === "all"
-           ? user.sites.length === 2
-             ? "All plants"
-             : "Plant " + user.sites[0]
-           : "Plant " + x,
-     ),
-     "plant",
-   )}
-    <div class="date">${button("prev", icon("left", 16), "", `aria-label="Previous day" ${i ? "" : "disabled"}`)}<select id="day" aria-label="Replay day">${options(dates, cfg.day, when)}</select>${button("next", icon("right", 16), "", `aria-label="Next day" ${i < dates.length - 1 ? "" : "disabled"}`)}</div>
-    ${button("scenario", icon("tune") + `<span>${threshold === 70 ? "Simulate" : threshold + "% scenario"}</span>`, threshold === 70 ? "btn" : "btn chosen", 'aria-label="Simulate threshold"')}</div></section>
-  ${threshold === 70 ? "" : `<p class="soft between">Read-only scenario · ${threshold}% threshold ${button("reset", "Restore 70%", "textbtn")}</p>`}
+    `<section class="title" aria-labelledby="page-title">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="hero-copy"><div class="eyebrow"><i></i>Historical replay <span></span> India</div>
+  <h1 id="page-title">Fleet overview</h1>
+  <div class="filters">${control(
+    "site",
+    "Plant",
+    options(
+      user.sites.length === 1 ? ["all"] : ["all", ...user.sites],
+      cfg.site,
+      (x) =>
+        x === "all"
+          ? user.sites.length === 2
+            ? "All plants"
+            : "Plant " + user.sites[0]
+          : "Plant " + x,
+    ),
+    "plant",
+  )}
+  <div class="date">${button("prev", icon("left", 16), "", `aria-label="Previous day" ${i ? "" : "disabled"}`)}
+  ${control("day", "Replay day", options(dates, cfg.day, when), "calendar")}
+  ${button("next", icon("right", 16), "", `aria-label="Next day" ${i < dates.length - 1 ? "" : "disabled"}`)}</div>
+  ${button("scenario", icon("tune", 16) + `<span>${threshold === 70 ? "Simulate" : threshold + "% rule"}</span>`, threshold === 70 ? "btn" : "btn chosen", 'aria-label="Simulate threshold"')}</div></div>
+  ${button("playSite", '<span class="play-ico">' + icon("play", 14) + "</span><span>Play replay</span>", "play-site", 'title="Watch the selected plant in 15-minute steps"')}
+  </section>
+  ${threshold === 70 ? "" : `<p class="soft between scenario-info">Read-only scenario · ${threshold}% threshold ${button("reset", "Restore 70%", "textbtn")}</p>`}
   ${
     data.siteChecks?.length
       ? `<details class="plantNotice"><summary>${icon("activity", 16)} ${data.siteChecks.length} plant-wide check${data.siteChecks.length === 1 ? "" : "s"} · ${esc(data.siteChecks[0].site)} at ${esc(data.siteChecks[0].clock)} IST · View evidence</summary>
@@ -273,16 +435,60 @@ function render() {
   ${data.siteChecks.map((c, i) => button("plantCheck", `<b>Plant ${esc(c.site)} · ${esc(c.clock)}</b> ${esc(c.detail)}`, "textbtn", `data-ref="${i}"`)).join("")}</details>`
       : ""
   }
-  <section class="card stats">${stat("Generation", "energy", "bolt", mwh(s.energy), "MWh")}${stat("Estimated gap", "gap", "activity", mwh(s.gap), "MWh", "#dc8a33")}${stat("Flagged inverters", "flags", "warn", s.flags, "/ " + s.devices, "#c67643")}${stat("Data coverage", "coverage", "db", s.coverage + "%", "")}</section>
-  <section class="columns"><section class="queue card"><div class="qhead"><div class="between"><h2>Review queue</h2><span class="count">${signals.length}</span></div><small>Intervals by estimated energy gap</small></div>
-  <div class="scroll">${signals.map((x, j) => button("pick", `<span class="unit">${icon("unit", 18)}</span><span class="grow"><b>${x.asset}</b><small>Plant ${x.site} · ${clock(x.start)}–${clock(x.end)}</small></span><span class="amount">${mwh(x.kwh)}<small>MWh</small></span>`, "list-entry" + (x === signal ? " current" : ""), `data-i="${j}" aria-pressed="${x === signal}"`)).join("") || '<p class="empty">No qualifying intervals. Try another day or change the threshold.</p>'}</div>
-  <div class="qfooter between"><span>${data.reviews.length} review groups</span>${button("priority", "Prioritize " + icon("arrow", 14), "textbtn")}</div></section>
-  <section id="detail" class="card details">${detail()}</section></section>
+  <section class="stats" aria-label="Daily totals and trends">${Object.keys(metrics).map(stat).join("")}</section>
+  <section class="columns"><section id="detail" class="card details">${detail()}</section>${queue()}</section>
   ${askForm(true)}
-  <footer class="foot"><span>Hourly means · 15-minute checks · Estimated gaps are unverified</span><button type="button" hidden class="textbtn" id="device">Use on-device AI</button>${button("about", "Data & methodology " + icon("open", 13), "")}</footer>`;
+  <footer class="foot"><span>${showcase ? "Public demo · Actions reset on reload" : "Hourly means · 15-minute checks"} · Estimated gaps are unverified</span><button type="button" hidden class="textbtn" id="device">Use on-device AI</button>${button("about", "Data & methodology " + icon("open", 13), "")}</footer>`;
   deviceOption();
-  $(".current") &&
-    ($(".scroll").scrollTop = $(".current").offsetTop - $(".scroll").offsetTop);
+  focusQueue();
+}
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-tip]")) {
+    e.preventDefault();
+    e.target
+      .closest("[data-tip]")
+      .dispatchEvent(new MouseEvent("click", { bubbles: true }));
+    return;
+  }
+  if (
+    e.key === "/" &&
+    !e.ctrlKey &&
+    !e.metaKey &&
+    !e.altKey &&
+    !e.target.matches("textarea,input,select") &&
+    !panel.open &&
+    data
+  ) {
+    e.preventDefault();
+    $('[data-do="ask"]').click();
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "filter")
+    $(".scroll").innerHTML = queueItems(e.target.value);
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "order") {
+    queueOrder = e.target.value;
+    $(".scroll").innerHTML = queueItems($("#filter").value);
+    $(".scroll").scrollTop = 0;
+  }
+});
+function startQuestion() {
+  dialog(
+    "Ask Helio",
+    `<div class="assistant-intro">${icon("spark", 29)}<h3>Explore ${reading.asset} and the fleet</h3>
+ <p>${when(data.day)} · ${data.weather.map((w) => "Plant " + w.site).join(" and ")}</p></div>
+ ${askForm()}${chips([
+   ["why", "Why this drop?"],
+   ["atTime", "Check 10:15"],
+   ["compare", "Compare plants"],
+   ["history", "7-day history"],
+   ["priority", "Prioritize inspections"],
+ ])}
+ <small>Answers link to the records you can see. ${showcase ? "Questions and practice decisions stay in this tab." : "Only the review form can record an action."}</small>`,
+  );
+  $("dialog input[name=question]").focus();
 }
 function askForm(home = false) {
   return `<form class="card askbar" data-ask><span class="sparkicon">${icon("spark", 20)}</span><input name="question" maxlength="360" placeholder="Ask Helio about ${reading.asset} or the fleet…" aria-label="Ask Helio" autocomplete="off" required>
@@ -344,7 +550,7 @@ async function query(question) {
     ["sensitivity", "Try another rule"],
     ["priority", "Prioritize work"],
   ])}${askForm()}
-  <small>${r.tool === "monitor" ? "Interval queries run directly against the selected source." : r.mode.startsWith("On-device") ? "The browser suggested a tool. Helio checked its scope and computed all figures." : data.model === "Rules" ? "Using server query rules." : "A model can propose a read-only tool. The server verifies it."} Named dates override the selected replay date.</small>`,
+  <small>${r.tool === "monitor" ? "Interval queries run directly against the selected source." : r.mode.startsWith("On-device") ? "The browser suggested a tool. Helio checked its scope and computed all figures." : data.model === "Rules" ? (showcase ? "Using local query rules." : "Using server query rules.") : "A model can propose a read-only tool. Helio verifies it."} Named dates override the selected replay date.</small>`,
   );
 }
 async function showRef(ref) {
@@ -362,6 +568,31 @@ async function showRef(ref) {
     `<b>${esc(ref)}</b><pre>${esc(JSON.stringify(obj.properties, null, 2))}</pre><h3>Relationships</h3>
   ${edges.map((e) => button("edge", esc(e.type) + " · " + esc(e.from === ref ? e.to : e.from), "textbtn", `data-ref="${esc(e.from === ref ? e.to : e.from)}"`)).join("")}`,
   );
+}
+function relationships(g) {
+  const s = reading.site,
+    a = reading.asset,
+    d = data.day;
+  // Construct only the subset of the scoped graph that is on the selected path.
+  const nodes = [
+    ["plant/" + s, "plant", "Plant " + s, 50, 47],
+    ["inverter/" + a, "unit", a, 150, 47],
+    ["generation/" + a + "/" + d, "bolt", "Generation", 250, 47],
+    ["weather/" + s + "/" + d, "db", "Weather", 50, 153],
+    [signal?.key, "activity", "Signal", 150, 153],
+    [review?.key, "file", "Review", 250, 153],
+  ].filter(([id]) => id && g.objects.some((x) => x.primaryKey === id));
+  const coords = new Map(nodes.map(([k, , , x, y]) => [k, [x, y]]));
+  const lines = g.links
+    .filter((l) => coords.has(l.from) && coords.has(l.to))
+    .map((l) => {
+      const [x, y] = coords.get(l.from),
+        [u, v] = coords.get(l.to);
+      return `<path d="M${x} ${y}L${u} ${v}" pathLength="1"><title>${esc(l.type)}</title></path>`;
+    })
+    .join("");
+  return `<section class="relations" aria-label="Linked objects for ${a}"><svg viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
+  ${nodes.map(([k, i, label]) => button("edge", icon(i, 18) + "<span>" + label + "</span>", "node", `data-ref="${esc(k)}"`)).join("")}</section>`;
 }
 async function evidence(full) {
   const g = await api("graph?" + route()),
@@ -396,7 +627,7 @@ async function evidence(full) {
             ])
           : ""
     }
-  ${path}
+  ${full ? relationships(g) + `<details><summary>Open evidence trail</summary>${path}</details>` : path}
   <div class="soft"><h3>Trace to source</h3><p>CSV row numbers start at the header. The first flagged quarter-hour is shown. Hourly curves omit incomplete hours.</p><p>Snapshot · ${data.source.slice(0, 16)}<br>Rule · ${data.policy}</p></div>
   <div class="actions">${button("export", icon("graph") + "Export visible graph")}${button("about", "Methodology", "textbtn")}</div>`,
   );
@@ -414,7 +645,7 @@ function showCase() {
     `Plant ${review.site} · Case review`,
     `<div class="cluster">${tag(states[review.status], "warm")}<small>${when(data.day)} · ${clock(review.start)}–${clock(review.end)} IST</small></div>
   <div><h2>${review.assets.length} affected inverter${review.assets.length > 1 ? "s" : ""}</h2><p class="muted">${review.assets.join(" · ")}</p></div>
-  <p class="muted">${review.common ? `Common window · ${clock(review.common.start)}–${clock(review.common.end)} IST` : "Legacy review · No common hour. Verify each episode individually."}</p><div class="soft"><h3>${mwh(review.kwh)} MWh estimated group gap</h3><p>${review.shared ? "Several inverters overlap for at least an hour. Check grid constraints, planned work and meter logs first." : "Verify the meter and maintenance history first."} This is a review of historical data. No field instruction is sent.</p></div>
+  <p class="muted">${review.common ? `Common window · ${clock(review.common.start)}–${clock(review.common.end)} IST` : "Legacy review · No common hour. Verify each episode individually."}</p><div class="soft"><h3>${mwh(review.kwh)} MWh estimated group gap</h3><p>${review.shared ? "Several inverters overlap for at least an hour. Check grid constraints, planned work and meter logs first." : "Verify the meter and maintenance history first."} ${showcase ? "Practice only. Your note stays in this tab until reload." : "This is a review of historical data."} No field instruction is sent.</p></div>
   ${events.map((e) => `<div class="item"><div class="between"><b>${esc(e.role)} · ${esc(e.action)}</b>${tag(states[e.status])}</div><span>${esc(e.note)} ${esc(e.outcome)}</span><small>${esc(e.at)} · ${e.hash.slice(0, 12)}</small></div>`).join("")}
   <p>${cfg.threshold !== 70 ? "Return to the official 70% rule to record actions." : roleNext[review.status]} ${!can.length && data.sandbox && review.status !== "closed" && cfg.threshold === 70 ? "Use Demo role in the header to continue." : ""}</p>
   ${
@@ -447,13 +678,13 @@ async function ledger() {
 function about() {
   dialog(
     "Data & methodology",
-    `<p>Helio replays historical generation and weather data from two Indian solar plants. Plant names, case reviews, access roles and maintenance outcomes are illustrative.</p>
+    `<p>${showcase ? "This public demo runs within this tab. Practice decisions disappear when you reload. " : ""}Helio replays historical generation and weather data from two Indian solar plants. Plant names, case reviews, access roles and maintenance outcomes are illustrative.</p>
  <div class="soft"><h3>Why a flag appears</h3><p>The detector uses at least ten other producing inverters at the same plant and time. It requires a peer median of at least 200 kW and irradiance of at least 0.1 kW/m².</p>
  <p>Power below ${data.threshold}% of that median for an uninterrupted hour opens a flag. Missing samples interrupt it. New reviews require a common hour across every interval. Separate daylight checks flag widespread drops even when too few peers are producing.</p></div>
  <p>Energy assumes each power reading represents a quarter hour. The estimated gap sums the difference between peers and observed power during qualifying intervals. It is not a fault diagnosis or a measure of recoverable energy.</p>
- <p>The curves show complete hourly means. The small trend lines cover up to seven replay days. Coverage counts generation and weather samples against 96 per device per day.</p>
- <div><h3>Source records</h3><p><a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/anikannal/solar-power-generation-data">Solar Power Generation Data ↗</a></p><small>SHA-256 · ${data.source}</small></div>
- <p>Query engine and access policies use <a target="_blank" rel="noopener" href="https://github.com/Przyval/openfoundry">OpenFoundry ↗</a>. Helio is independent of Palantir.</p><div class="actions"><a href="/openfoundry-license" target="_blank">Apache 2.0</a><a href="/font-license" target="_blank">Inter license</a></div>`,
+ <p>Select an hour on the graph to inspect quarter-hour readings for its plant. The curves show complete hourly means. The small trend lines cover up to seven replay days. Coverage counts generation and weather samples against 96 per device per day.</p>
+ <div><h3>Source records</h3><p><a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets/anikannal/solar-power-generation-data">Ani Kannal · Solar Power Generation Data ↗</a></p><small>SHA-256 · ${data.source}</small></div>
+ <p>Query engine and access policies use <a target="_blank" rel="noopener" href="https://github.com/Przyval/openfoundry">OpenFoundry ↗</a>. Helio is independent of Palantir.</p><div class="actions"><a href="/openfoundry-license" rel="noopener" target="_blank">Apache 2.0</a><a href="/font-license" rel="noopener" target="_blank">Inter license</a></div>`,
   );
 }
 document.addEventListener("submit", async (e) => {
@@ -510,6 +741,43 @@ document.addEventListener("click", async (e) => {
   if (!b) return;
   const { do: k, i, ref } = b.dataset;
   try {
+    if (k === "ask") return startQuestion();
+    if (k === "find") {
+      const input = $("#filter");
+      input.hidden = !input.hidden;
+      b.setAttribute("aria-expanded", String(!input.hidden));
+      if (input.hidden) {
+        input.value = "";
+        $(".scroll").innerHTML = queueItems();
+        focusQueue();
+      } else input.focus();
+      return;
+    }
+    if (k === "trend") return trend(ref);
+    if (k === "dayJump") {
+      panel.close();
+      cfg.day = ref;
+      return await load();
+    }
+    if (k === "peer") {
+      peerVisible = !peerVisible;
+      b.setAttribute("aria-pressed", String(peerVisible));
+      $(".plot").classList.toggle("hide-peer", !peerVisible);
+      return;
+    }
+    if (k === "inspectHour")
+      return await showMonitor(
+        reading.site,
+        "recorded",
+        Date.parse(cfg.day + "T00:00:00+05:30") + (Number(i) + 5) * 3600000,
+      );
+    if (k === "playSite") {
+      await showMonitor();
+      if (panel.open && $("#scrub") && $('[data-do="play"]')) {
+        $('[data-do="play"]').click();
+      }
+      return;
+    }
     if (Object.hasOwn(prompts, k)) return await query(prompts[k]);
     if (k === "atTime")
       return await query(
@@ -580,11 +848,17 @@ for (const event of ["focusin", "pointerover", "focusout", "pointerout"])
     const target = e.target.closest("[data-tip]");
     if (!target) return;
     const el = $(".tooltip");
-    el.textContent = target.dataset.tip;
+    const [range, ...rows] = target.dataset.tip.split(" · ");
+    el.innerHTML = `<b>${esc(range)}</b>${rows.map((x) => "<span>" + esc(x) + "</span>").join("")}`;
+    el.classList.toggle("on-right", +target.dataset.i < 7);
     el.hidden = event.endsWith("out");
   });
 panel.addEventListener("click", (e) => {
-  if (e.target === panel && e.clientX < panel.getBoundingClientRect().left)
+  if (
+    e.target === panel &&
+    (e.clientX < panel.getBoundingClientRect().left ||
+      e.clientY < panel.getBoundingClientRect().top)
+  )
     panel.close();
 });
 panel.addEventListener("close", () => {
@@ -717,9 +991,9 @@ function outputCheck(f, archived, stale) {
     const pct = fmt(100 * item.ratio, 1) + "%";
     return `<div class="between cluster"><b>${label}</b><span>${fmt(item.observedKwh)} kWh · ${pct}</span></div>
      <svg role="img" aria-label="${label} at ${pct} of the reference" viewBox="0 0 320 16" width="100%">
-     <rect x="0" y="4" width="320" height="8" rx="4" fill="#dde8e5"/>
-     <rect x="0" y="4" width="${width}" height="8" rx="4" fill="${item.watch ? "#b65d21" : "#14836f"}"/>
-     <path d="M256 0V16" stroke="#153c37" stroke-width="2"/></svg>`;
+     <rect x="0" y="4" width="320" height="8" rx="4" fill="#363a41"/>
+     <rect x="0" y="4" width="${width}" height="8" rx="4" fill="${item.watch ? "#ff934b" : "#59d5b3"}"/>
+     <path d="M256 0V16" stroke="#edeff1" stroke-width="2"/></svg>`;
   };
   return `<section class="soft hourly-check" aria-label="Hourly output check">
     <div class="between cluster"><h3>Hourly output check</h3>${tag(p.watch ? "Review signal" : "Read only", p.watch ? "warm" : "dim")}</div>
@@ -768,7 +1042,7 @@ function drawMonitor() {
     const item = positions.get(at);
     const height =
       item?.power != null ? Math.max(2, (item.power / maximum) * 76) : 2;
-    return `<rect x="${2 + 4 * i}" y="${80 - height}" width="3" height="${height}" rx="1" fill="${at > now ? "#dce7e4" : !item || item.power == null ? "#b7b3b0" : item.plant.attention ? "#ab4329" : item.sustained.length ? "#c67632" : item.low.length ? "#e9b16c" : "#15937c"}"/>`;
+    return `<rect x="${2 + 4 * i}" y="${80 - height}" width="3" height="${height}" rx="1" fill="${at > now ? "#424650" : !item || item.power == null ? "#b7b3b0" : item.plant.attention ? "#fb7565" : item.sustained.length ? "#ff8740" : item.low.length ? "#e9b16c" : "#48c7a8"}"/>`;
   }).join("");
   const assets = Object.keys(
     data.readings
@@ -801,7 +1075,7 @@ function drawMonitor() {
   }
   out.innerHTML = `<div class="between"><div><small>${when(today)}</small><h2 class="mono">${f.clock} IST</h2></div>${tag(label, stale || kind === "simulation" ? "warm" : "")}</div>
  <div class="monitorPower"><div class="between"><h3>Reported AC power</h3><b>${latest.power == null ? "Unavailable" : fmt(latest.power / 1000) + " MW"}</b></div>
- <svg viewBox="0 0 388 92" role="img" aria-label="Observed power up to ${f.clock} IST. Orange indicates a drop.">${bars}<path stroke="#143f37" stroke-dasharray="3 3" d="M${4 + 4 * ((now - midnight) / 900000)} 0v85"/></svg>
+ <svg viewBox="0 0 388 92" role="img" aria-label="Observed power up to ${f.clock} IST. Orange indicates a drop.">${bars}<path stroke="#f4f0ef" stroke-dasharray="3 3" d="M${4 + 4 * ((now - midnight) / 900000)} 0v85"/></svg>
  <div class="between sub"><span>00:00</span><span>12:00</span><span>24:00</span></div></div>
  ${dl([
    ["Inverters reporting", f.observed + " / " + monitorData.devices],
@@ -991,7 +1265,7 @@ document.addEventListener("click", (e) => {
     notify(
       deviceEnabled
         ? "This device can suggest a query. Helio verifies it."
-        : "Using server rules.",
+        : "Using query rules.",
     );
   }
 });
