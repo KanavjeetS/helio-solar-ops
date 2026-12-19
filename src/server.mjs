@@ -35,6 +35,8 @@ for (const [route, name, type] of [
   ["/", "web/index.html", "text/html; charset=utf-8"],
   ["/style.css", "web/style.css", "text/css"],
   ["/app.js", "web/app.js", "text/javascript"],
+  ["/sun.svg", "web/sun.svg", "image/svg+xml"],
+  ["/horizon.webp", "web/horizon.webp", "image/webp"],
   ["/inter.woff2", "web/inter.woff2", "font/woff2"],
   ["/font-license", "web/inter-license.txt", "text/plain"],
   ["/openfoundry-license", "vendor/openfoundry/LICENSE", "text/plain"],
