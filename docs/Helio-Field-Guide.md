@@ -2,6 +2,12 @@
 
 **A forward-deployed engineering case study for Kanav Jeet Singh**
 
+## Explore the dashboard
+
+Open the replay on 7 June and select B-02. Choose a fleet metric to compare seven days. Search the review queue for B-14, then return to B-02. Select an hour on the chart to inspect its quarter-hour evidence. The peer line can be hidden to isolate actual output. Close the monitor, press **/** and ask **What happened at Plant B at 10:15?** Follow the citation, then open **Ontology** to inspect a linked record.
+
+On the public dashboard each visitor can practice a request, approval and closure. Refreshing the page clears that visitor’s decisions. Enter only fictional notes. For a persistent history use the local backend. For a real access-control test use separate authenticated accounts.
+
 ## The decision
 
 The proposed customer is an Indian solar operations contractor responsible for several plants. The control-room operator sees low output from a group of inverters. Opening one ticket per alarm can bury the shared event. Waiting can also hide a genuine equipment issue. The operator needs a quick way to decide which evidence to check and which cases deserve a supervisor’s attention.
@@ -10,7 +16,7 @@ The first product would be a read-only pilot on two sites with one decision work
 
 ## What the public records show
 
-Run the supplied Node project locally. Choose **7 Jun 2020**, **All plants**, then **B-02**.
+Choose **7 Jun 2020**, **All plants**, then **B-02**.
 
 | Observation | What it supports |
 | --- | --- |

@@ -5,6 +5,8 @@ const assets = [
   ["/", "web/index.html", "text/html; charset=utf-8"],
   ["/style.css", "web/style.css", "text/css"],
   ["/app.js", "web/app.js", "text/javascript"],
+  ["/sun.svg", "web/sun.svg", "image/svg+xml"],
+  ["/horizon.webp", "web/horizon.webp", "image/webp"],
   ["/inter.woff2", "web/inter.woff2", "font/woff2"],
   ["/font-license", "web/inter-license.txt", "text/plain"],
   ["/openfoundry-license", "vendor/openfoundry/LICENSE", "text/plain"],
@@ -12,7 +14,10 @@ const assets = [
   path,
   {
     type,
-    content: readFileSync(file, type === "font/woff2" ? "base64" : "utf8"),
+    content: readFileSync(
+      file,
+      ["image/webp", "font/woff2"].includes(type) ? "base64" : "utf8",
+    ),
   },
 ]);
 await build({
@@ -34,7 +39,7 @@ await build({
           namespace: "helio",
         }));
         b.onLoad({ filter: /.*/, namespace: "helio" }, () => ({
-          contents: `export const files=new Map(${JSON.stringify(assets)});const f=files.get('/inter.woff2');f.content=Uint8Array.from(atob(f.content),c=>c.charCodeAt(0));`,
+          contents: `export const files=new Map(${JSON.stringify(assets)});for(const path of ['/inter.woff2','/horizon.webp']){const f=files.get(path);f.content=Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))}`,
         }));
       },
     },

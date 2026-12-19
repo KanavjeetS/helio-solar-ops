@@ -3,3 +3,7 @@
 data/replay.json -text
 data/monitor.json -text
 *.png binary
+*.gif binary
+*.jpg binary
+*.webp binary
+web/metrics.json text eol=lf
