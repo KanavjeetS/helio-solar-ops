@@ -11,7 +11,21 @@ Helio is a single solar operations application. It implements the four concerns 
 
 [OpenFoundry integration details](OPENFOUNDRY.md) distinguish the bundled query and access components from the optional export client. There is no dependency on proprietary Foundry services. This project does not implement the whole Foundry platform, a general ontology designer, automatic integration with arbitrary systems, or customer controls outside the process.
 
-## Evaluation gates for version 1.3
+## Dashboard release 1.4
+
+Build the public replay from a clean checkout before generating any private projection files. The only input for the charts is the reviewed display summary. Use the Chromium setup below to test two isolated sessions.
+
+```sh
+npm ci --include=dev
+npm run build
+python tests/public_smoke.py
+```
+
+After ingest, use `npm run check:public` to compare the summary byte for byte with the two pinned inputs. Exercise chart keyboard navigation, seven-day drill-down, queue search and sorting, role changes and the three decisions. In the second tab the log must be empty. Refresh the first tab to confirm the session ended. Review the [publication checklist](RUNBOOK.md#vercel-dashboard).
+
+The artwork can be recreated using `python tools/artwork.py`. Run `npm run build` and `python tools/walkthrough.py` to record the public flow with Chromium and FFmpeg. Use the server smoke test below for the static screenshot.
+
+## Evaluation gates carried forward from 1.3
 
 The default suite reproduces the Indian moderate-loss experiment and checks the detector digest against the separate PVDAQ results. The Python tests exercise timestamp and data quality rules. For a fresh external run, first build the Indian projections and then run `python tools/pvdaq.py`. Compare its output with `docs/pvdaq.json`. The external replay needs network access or the pinned daily files. Check the 20% scenario in the browser and verify that closing it leaves the measured values unchanged.
 

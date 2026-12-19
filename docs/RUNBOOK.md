@@ -1,5 +1,14 @@
 # Deployment, evidence retention and rollback
 
+## Vercel dashboard
+
+Import the repository at its root with Node 24. Use the project settings in [vercel.json](../vercel.json). Leave the framework preset on Other. The build installs locked development dependencies and writes a static site to `dist/`. No secrets or external APIs are required. The production hostname supplies the absolute social image URL. Keep the production domain public and check it while signed out.
+
+1. Run `npm ci --include=dev` and `npm run build`. With Python Playwright and Chromium installed, run `python tests/public_smoke.py`. This launches two tabs against a disposable server.
+2. On the deployed domain verify the social image at `/preview.jpg`, the B-02 chart, a 10:15 citation and an empty Activity view in a second tab. Refresh to clear decisions. A public deployment must never use the server sandbox.
+3. To change the data, review distribution rights, rebuild both local projections, review the pinned hashes in [metrics.mjs](../tools/metrics.mjs), run `node tools/metrics.mjs --prepare-metrics` and inspect the complete output. Update the reviewed summary digest in [showcase.mjs](../tools/showcase.mjs) only after approval. Run `npm run check:public` and the full suite.
+4. For a regression, restore the last verified production deployment in Vercel and revert the offending change in Git. Retest the production URL. Removing a file from a future build cannot retract copies already downloaded.
+
 ## Local modes
 
 **Sandbox.** Run `npm start` with Node 24. It binds to 127.0.0.1 and writes to `helio.sqlite`. The browser can choose a demo role. Never expose it through a public tunnel. To start a fresh practice ledger without erasing history, run `DB_FILE=practice.sqlite npm start` in a POSIX shell.
@@ -55,7 +64,7 @@ To generate the portable ESM entry in a disposable copy, run `npm install --no-s
 
 ## Public portfolio
 
-The included code is suitable for a private repository and local evaluation. Before publishing any data, check the original authors’ usage terms. Run `python tools/portfolio.py` to produce a code-only archive. It removes the owner-private link and excludes both replay files, raw source, local state, weights and secrets. It includes aggregate reports and the data recipe. Check attribution, third-party terms, public suitability of the reports, and your own licensing choice before posting. Review changes to allowlisted source files for secrets.
+The included code is suitable for a private repository and local evaluation. Before publishing any data, check the original authors’ usage terms. Run `python tools/portfolio.py` to produce a source archive with the public statistics and artwork. It removes the owner-private link and excludes both replay files, raw source, local state, weights and secrets. It includes aggregate reports, the browser summary and the data recipe. Check attribution, third-party terms, public suitability of the reports, and your own licensing choice before posting. Review changes to allowlisted source files for secrets.
 
 On a fresh checkout, run `python tools/ingest.py` to rebuild the replay and timeline before starting. CI performs the pinned download when either file is missing. The upstream endpoint must be available. The container embeds derived features, so keep image releases private until authorized for redistribution.
 

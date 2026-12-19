@@ -1,8 +1,14 @@
-# Helio 1.3 · Solar operations evaluation
+# Helio 1.4 · Solar operations evaluation
 
-18 December 2026 · Two Indian plants and a Maryland array · Historical pilot
+19 December 2026 · Two Indian plants and a Maryland array · Historical pilot
 
 **Use this release for supervised demonstrations and shadow evaluation.** Keep automated dispatch disabled. The original two plants lack verified fault tickets. The maintenance screens produce candidates for human review. Actual fault precision, recall, technician time saved and recovered energy remain unknown.
+
+## Dashboard verification in 1.4
+
+The decision policy and historical experiments are unchanged. The local release run passed 73 Node tests and nine Python tests. The deterministic assistant passed 348 answer checks. The replay, moderate-loss experiment and 30-file PVDAQ replay reproduced the checked-in reports. Model measurements below come from earlier runs.
+
+A Chromium check exercised two pages in the same browser context. A visitor could inspect a 10:15 citation, change thresholds, request an inspection, approve it under a different role and close it. The other page showed no decisions. Reloading cleared the first page. The public build contains display statistics and runs its practice ledger in memory. This checks session isolation. Identity, persistence and feed authentication require the server suite.
 
 **Version 1.3 adds a [read-only plant check](#moderate-loss-check).** A sustained 20% reduction can leave every inverter looking normal against peers. The check compares the full plant with a local sunlight reference. It leaves the existing alert logic, action permissions and daily review count unchanged.
 

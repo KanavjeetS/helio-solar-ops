@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="235" viewBox="0 0 1000 235" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Plant B, 7 June 2020. The first four samples from 09:30 IST.</title>
+<desc id="desc">Of ten inverters below threshold at 10:15, eight were low in every sample. Each filled square indicates a below-threshold reading in its row.</desc>
+<rect width="1000" height="235" rx="18" fill="#101215"/>
+<g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<text x="32" y="38" font-weight="600" font-size="14" letter-spacing="2" fill="#FFAB70">PLANT B  /  07 JUN 2020</text>
+<text x="32" y="87" font-size="34" font-weight="600" letter-spacing="-1" fill="white">Four samples</text>
+<text x="32" y="121" font-size="20" fill="#DDE1E6">Eight persistent drops</text>
+<rect x="32" y="165" width="14" height="14" rx="3" fill="#FF9955"/>
+<text x="56" y="178" fill="#CFD5DF" font-size="16">Below threshold</text>
+<text x="32" y="208" fill="#9BA2AE" font-size="15">All times in IST</text>
+<path d="M303 25v185" stroke="#35393E"/>
+<g font-size="15" fill="#A7B1C0" text-anchor="middle">
+<text x="461" y="38">B-02</text>
+<text x="509" y="38">B-03</text>
+<text x="557" y="38">B-04</text>
+<text x="605" y="38">B-06</text>
+<text x="653" y="38">B-07</text>
+<text x="701" y="38">B-12</text>
+<text x="749" y="38">B-13</text>
+<text x="797" y="38">B-14</text>
+<text x="845" y="38">B-18</text>
+<text x="893" y="38">B-19</text>
+<text x="941" y="38">B-20</text>
+</g>
+<g transform="translate(0 58)"><text x="339" y="20" fill="#D4D8E1" font-size="19" font-weight="550">09:30</text>
+<rect x="444" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="492" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="540" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="588" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="636" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="684" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="732" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="780" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="828" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="876" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="924" width="34" height="26" rx="6" fill="#FF9955"/></g>
+<g transform="translate(0 99)"><text x="339" y="20" fill="#D4D8E1" font-size="19" font-weight="550">09:45</text>
+<rect x="444" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="492" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="540" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="588" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="636" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="684" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="732" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="780" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="828" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="876" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="924" width="34" height="26" rx="6" fill="#FF9955"/></g>
+<g transform="translate(0 140)"><text x="339" y="20" fill="#D4D8E1" font-size="19" font-weight="550">10:00</text>
+<rect x="444" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="492" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="540" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="588" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="636" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="684" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="732" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="780" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="828" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="876" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="924" width="34" height="26" rx="6" fill="#FF9955"/></g>
+<g transform="translate(0 181)"><text x="339" y="20" fill="#FFAB70" font-size="19" font-weight="550">10:15</text>
+<rect x="444" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="492" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="540" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="588" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="636" width="34" height="26" rx="6" fill="#262B32"/>
+<rect x="684" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="732" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="780" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="828" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="876" width="34" height="26" rx="6" fill="#FF9955"/>
+<rect x="924" width="34" height="26" rx="6" fill="#FF9955"/></g>
+</g></svg>
