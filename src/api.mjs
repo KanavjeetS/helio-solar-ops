@@ -1,3 +1,4 @@
+// @ts-check
 import {
   ROLES,
   OUTCOMES,
@@ -11,14 +12,28 @@ import { history, change, digest } from "./ledger.mjs";
 import { monitor, intervalAnswer } from "./monitor.mjs";
 import { ask } from "./assistant.mjs";
 
-const headers = {
+// Sent on every response, including errors. frame-ancestors and
+// X-Frame-Options stop another page from framing the dashboard and tricking a
+// signed-in reviewer into clicking approve or close (clickjacking).
+export const securityHeaders = Object.freeze({
   "x-content-type-options": "nosniff",
   "referrer-policy": "no-referrer",
   "cache-control": "no-store",
   "content-security-policy":
-    "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'",
+    "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'",
   "permissions-policy": "geolocation=(), microphone=(), camera=()",
-};
+  "x-frame-options": "DENY",
+  "cross-origin-opener-policy": "same-origin",
+  "cross-origin-resource-policy": "same-origin",
+});
+const headers = securityHeaders;
+export const MAX_JSON_BYTES = 4096;
+const bytes = (/** @type {string} */ text) =>
+  new TextEncoder().encode(text).length;
+/**
+ * @param {unknown} v
+ * @param {number} [status]
+ */
 const json = (v, status = 200) => Response.json(v, { status, headers });
 export async function identify(request, env) {
   if (env.sandbox === true) {
@@ -77,11 +92,7 @@ export async function handle(request, env) {
         "JSON required",
       );
       const raw = await request.text();
-      check(
-        new TextEncoder().encode(raw).length <= 4096,
-        413,
-        "Request too large",
-      );
+      check(bytes(raw) <= MAX_JSON_BYTES, 413, "Request too large");
       const receipt = env.feed.receive(request.headers, raw);
       return json(receipt, receipt.duplicate ? 200 : 201);
     }
@@ -98,7 +109,7 @@ export async function handle(request, env) {
       q = url.searchParams;
     const day =
       q.get("day") ??
-      (dates.includes("2020-06-07") ? "2020-06-07" : dates.at(-1));
+      (dates.includes("2020-06-07") ? "2020-06-07" : (dates.at(-1) ?? ""));
     const site = q.get("site") ?? "all",
       threshold = Number(q.get("threshold") ?? 70);
     if (request.method === "GET") {
@@ -197,12 +208,13 @@ export async function handle(request, env) {
         "JSON required",
       );
       check(
-        Number(request.headers.get("content-length") ?? 0) <= 4096,
+        Number(request.headers.get("content-length") ?? 0) <= MAX_JSON_BYTES,
         413,
         "Request too large",
       );
       const raw = await request.text();
-      check(raw.length <= 4096, 413, "Request too large");
+      // Bytes, not UTF-16 code units: 4096 three-byte characters are 12 KB.
+      check(bytes(raw) <= MAX_JSON_BYTES, 413, "Request too large");
       let body;
       try {
         body = JSON.parse(raw);
@@ -253,7 +265,10 @@ export async function handle(request, env) {
     throw new DomainError(404, "Unknown endpoint");
   } catch (e) {
     if (e instanceof DomainError) return json({ error: e.message }, e.status);
-    console.error("helio_request_failed", e?.name ?? "Unknown");
+    console.error(
+      "helio_request_failed",
+      e instanceof Error ? e.name : "Unknown",
+    );
     return json(
       { error: "Service unavailable. No change was confirmed." },
       503,
