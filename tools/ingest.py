@@ -162,6 +162,11 @@ def main():
         f.write(content)
     with tempfile.NamedTemporaryFile(dir=args.out.parent, delete=False) as t:
         t.write(timeline)
+    # NamedTemporaryFile creates files readable only by their owner (0600).
+    # The snapshots are public data that the container reads as another user,
+    # so give them normal read permissions before moving them into place.
+    os.chmod(t.name, 0o644)
+    os.chmod(f.name, 0o644)
     os.replace(t.name, args.out.with_name('monitor.json'))
     os.replace(f.name, args.out)
     print(len(result['days']), 'days', sha(content))
