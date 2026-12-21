@@ -8,11 +8,13 @@
   <a href="docs/dashboard.png">Full-size screenshot</a>
 </p>
 
+The original alerts missed every 20% uniform drop in 153 controlled hours. A new read-only check flagged 143 of them.
+
 **Ten inverters lose power at the same site. How many inspections should the operator request?** Helio groups overlapping drops into one review. Open a chart, check the weather and peer readings, then hand the evidence to a supervisor. The assistant uses the same OpenFoundry objects and links as the dashboard.
 
 ![Recorded dashboard walkthrough. Inspect the power curve, follow a linked object, ask for a timestamp and open the review.](docs/walkthrough.gif)
 
-| Historical observations | Inverters | Review groups at 70% | Rules-based answer checks |
+| Historical observations | Inverters | Review groups at 70% | Deterministic regression checks |
 | :---: | :---: | :---: | :---: |
 | **142,917** across 34 days | **44** across two plants | **65** for the full replay | **348** in the [test set](docs/acceptance.json) |
 
@@ -134,3 +136,7 @@ Generation and sensor measurements come from [Ani Kannal’s Solar Power Generat
 ## Scope
 
 The public experience uses historical summaries and simulated personnel. The server implementation adds persistent decisions and authenticated pilot mode. No site control system, customer tenant, maintenance vendor, production identity provider or commercial model is connected. Deployment hardening and validation with a plant operator remain before field use.
+
+## Licence
+
+Original Helio code is released under the MIT licence. See [LICENSE](LICENSE). The licence does not extend to the third-party material listed in [THIRD_PARTY.md](THIRD_PARTY.md), which keeps its own terms. The vendored OpenFoundry files remain under Apache-2.0 and the Inter font under the SIL Open Font License. The solar generation dataset and the evaluation data remain subject to their owners’ terms, and no licence to redistribute the raw data is asserted.
