@@ -1,13 +1,18 @@
+// @ts-check
 // Optional Node integration. Only approved reviews become non-executable drafts.
 // The verified event log is the durable source. Receipts are per destination.
 // After a lost response the receiver must deduplicate on the approval hash.
 import { createHmac } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { digest, verified } from "./ledger.mjs";
 import { check, snapshot, principal } from "./ontology.mjs";
-import data from "../data/replay.json" with { type: "json" };
+
+/** @type {any} */
+const data = JSON.parse(
+  readFileSync(new URL("../data/replay.json", import.meta.url), "utf8"),
+);
 
 export async function drafts(db, site) {
   check(Object.hasOwn(data.plants, site), 400, "Choose one plant.");
@@ -178,7 +183,9 @@ if (
     400,
     "Specify an existing ledger and --plan or --deliver.",
   );
-  const db = new DatabaseSync(DB_FILE, { readOnly: mode === "--plan" });
+  const db = new DatabaseSync(/** @type {string} */ (DB_FILE), {
+    readOnly: mode === "--plan",
+  });
   try {
     const results =
       mode === "--plan"

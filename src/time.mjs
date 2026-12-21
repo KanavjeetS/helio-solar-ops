@@ -1,3 +1,4 @@
+// @ts-check
 // Resolve calendar and clock before choosing any domain tool. All dates are IST
 // calendar labels. UTC arithmetic below only advances date labels without DST.
 export function canonical(input) {
@@ -35,7 +36,7 @@ export function period(data, selected, q) {
     clocks = [];
   const range = /\b(last week|(?:last|past|previous) (?:seven|7) days)\b/g;
   const spans = [...q.matchAll(range)];
-  let text = q
+  const text = q
     .replace(iso, (date) => {
       dates.push(date);
       return " ";
@@ -45,8 +46,8 @@ export function period(data, selected, q) {
       return " ";
     })
     .replace(tick, (_, special, hh, mm, ampm, h, m) => {
-      let hour = Number(hh ?? h),
-        minute = Number(mm ?? m ?? 0);
+      let hour = Number(hh ?? h);
+      const minute = Number(mm ?? m ?? 0);
       if (special) hour = special === "noon" ? 12 : 0;
       if (ampm)
         hour =

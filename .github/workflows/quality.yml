@@ -1,0 +1,60 @@
+name: Code quality
+# Data-free checks: they run on a code-only checkout without the Kaggle
+# download, so they stay fast. The replay checks live in checks.yml.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  static:
+    name: Lint, format, type check and audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-fund
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: node --check web/app.js
+      - name: Audit runtime and dev dependencies
+        run: npm audit --audit-level=moderate
+  unit:
+    name: Unit tests with coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --no-fund
+      - name: Unit tests (synthetic fixtures, 60% line floor on loaded src files)
+        run: mkdir -p coverage && npm run coverage:unit | tee coverage/summary.txt
+        shell: bash
+      - name: Coverage summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '### Unit test coverage (src/)'
+            echo '```'
+            sed -n '/start of coverage report/,/end of coverage report/p' coverage/summary.txt | sed 's/^ℹ //'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: unit-coverage
+          path: coverage/
+          retention-days: 14

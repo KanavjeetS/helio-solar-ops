@@ -3,14 +3,21 @@
   "version": "1.4.0",
   "description": "Evidence-backed inverter triage and governed maintenance reviews using OpenFoundry",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
   },
   "scripts": {
-    "check": "node --check web/app.js && node tools/verify.mjs && node --test tests/*.test.mjs && python -m unittest discover -s tests && node tools/evaluate.mjs && node tools/evaluate.mjs --challenge",
+    "check": "npm run lint && npm run format:check && npm run typecheck && node --check web/app.js && node tools/verify.mjs && npm test && python -m unittest discover -s tests && node tools/evaluate.mjs && node tools/evaluate.mjs --challenge",
     "start": "node src/server.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test tests/*.test.mjs tests/unit/*.test.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "coverage:unit": "node -e \"require('node:fs').mkdirSync('coverage',{recursive:true})\" && node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-lines=60 --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info tests/unit/*.test.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "format": "prettier --write \"src/**/*.mjs\" \"tests/**/*.mjs\" \"tools/**/*.mjs\" web/app.js eslint.config.js",
+    "format:check": "prettier --check \"src/**/*.mjs\" \"tests/**/*.mjs\" \"tools/**/*.mjs\" web/app.js eslint.config.js",
     "evaluate": "node tools/evaluate.mjs",
     "evaluate:challenge": "node tools/evaluate.mjs --challenge",
     "report": "node tools/report.mjs",
@@ -27,6 +34,12 @@
     "check:public": "node tools/showcase.mjs --check"
   },
   "devDependencies": {
-    "esbuild": "0.25.10"
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "esbuild": "0.25.10",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2"
   }
 }

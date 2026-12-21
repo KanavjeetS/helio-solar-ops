@@ -1,8 +1,8 @@
+// @ts-check
 import {
   graph,
   select,
   check,
-  allowed,
   ACTIONS,
   OUTCOMES,
   DomainError,
@@ -130,6 +130,8 @@ export async function change(data, store, user, body) {
     typeof note === "string" &&
       note.trim().length >= 8 &&
       note.length <= 400 &&
+      // Control characters are rejected on purpose: notes are plain text.
+      // eslint-disable-next-line no-control-regex
       !/[\x00-\x1f<>]/.test(note),
     422,
     "Use a plain-text note with 8–400 characters.",

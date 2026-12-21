@@ -1,3 +1,4 @@
+// @ts-check
 import { period, canonical } from "./time.mjs";
 import { snapshot, check, clock, round } from "./ontology.mjs";
 
@@ -230,7 +231,7 @@ export async function ask(
     return stop(
       "This request cannot be answered from the authorized historical readings.",
     );
-  let normalized = span.text;
+  const normalized = span.text;
   if (
     /\b(?:both|all) (?:plants?|sites?)\b/.test(original) &&
     (user.sites.length < 2 || (input.site && input.site !== "all"))

@@ -1,12 +1,17 @@
+// @ts-check
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
-import { handle } from "./api.mjs";
+import { listener } from "./http.mjs";
 import { collector } from "./collector.mjs";
 import { sqlite } from "./sqlite.mjs";
 import { storage } from "./ledger.mjs";
 import { principal } from "./ontology.mjs";
-import timeline from "../data/monitor.json" with { type: "json" };
-import data from "../data/replay.json" with { type: "json" };
+
+/** @param {string} name */
+const snapshotFile = (name) =>
+  JSON.parse(readFileSync(new URL("../data/" + name, import.meta.url), "utf8"));
+const timeline = snapshotFile("monitor.json");
+const data = snapshotFile("replay.json");
 
 const {
   MODE = "demo",
@@ -22,7 +27,12 @@ const {
 const sandbox = MODE === "demo";
 if (!["demo", "secure"].includes(MODE) || (sandbox && HOST !== "127.0.0.1"))
   throw Error("Demo must bind to 127.0.0.1");
-const principals = sandbox ? {} : JSON.parse(readFileSync(IDENTITIES, "utf8"));
+if (!sandbox && !IDENTITIES)
+  throw Error("Secure mode requires IDENTITIES (path to the principals file)");
+/** @type {Record<string, { id: string, role: string, sites: string[] }>} */
+const principals = sandbox
+  ? {}
+  : JSON.parse(readFileSync(/** @type {string} */ (IDENTITIES), "utf8"));
 if (!sandbox && !Object.keys(principals).length)
   throw Error("Missing identities");
 for (const [hash, p] of Object.entries(principals)) {
@@ -68,49 +78,7 @@ const env = {
     ? { url: MODEL_URL, api: MODEL_API, model: MODEL_NAME, key: MODEL_KEY }
     : null,
 };
-const rate = new Map();
-const server = createServer(async (req, res) => {
-  try {
-    const key = req.socket.remoteAddress,
-      now = Date.now();
-    if (rate.size > 5000)
-      for (const [id, limit] of rate) if (limit.until < now) rate.delete(id);
-    if (!rate.has(key) || rate.get(key).until < now)
-      rate.set(key, { until: now + 60000, count: 0 });
-    if (++rate.get(key).count > 240) {
-      res.writeHead(429).end();
-      return;
-    }
-    if (
-      sandbox &&
-      !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host)
-    ) {
-      res.writeHead(403).end();
-      return;
-    }
-    let body = "";
-    req.setEncoding("utf8");
-    for await (const chunk of req) {
-      body += chunk;
-      if (body.length > 4096) {
-        res.writeHead(413).end();
-        return;
-      }
-    }
-    const result = await handle(
-      new Request("http://localhost" + req.url, {
-        method: req.method,
-        headers: req.headers,
-        body: body || undefined,
-      }),
-      env,
-    );
-    res.writeHead(result.status, Object.fromEntries(result.headers));
-    res.end(Buffer.from(await result.arrayBuffer()));
-  } catch {
-    res.writeHead(400).end();
-  }
-});
+const server = createServer(listener(env));
 server.requestTimeout = 15000;
 server.listen(Number(PORT), HOST, () =>
   console.log(`Helio • ${MODE} • http://${HOST}:${PORT}`),

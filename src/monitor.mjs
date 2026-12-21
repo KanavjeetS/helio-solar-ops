@@ -1,3 +1,4 @@
+// @ts-check
 import { check, round } from "./ontology.mjs";
 
 import { period, canonical } from "./time.mjs";
@@ -76,6 +77,13 @@ export function assess(known, ac, sun) {
 }
 
 // A gap, even one missing interval, breaks a run. Live data never reads the replay.
+/**
+ * @param {string} site
+ * @param {{ at: number, values: any[] }[]} points
+ * @param {number} [devices]
+ * @param {number | null} [slope]
+ * @param {any} [curve] replay or commissioned reference curve
+ */
 export function project(
   site,
   points,
@@ -83,10 +91,19 @@ export function project(
   slope = null,
   curve = null,
 ) {
-  const checkOutput = screening(curve?.site === site ? curve : null, devices);
-  let plant, stats;
-  let previous = null,
-    runs = new Map();
+  // src/derating.mjs is hash-pinned by docs/shadow.json, so it carries no
+  // JSDoc of its own; describe the screen's result here.
+  const checkOutput = /** @type {(at: number, values: any[]) => any} */ (
+    screening(curve?.site === site ? curve : null, devices)
+  );
+  /** @type {any} */
+  let plant = null;
+  /** @type {any} */
+  let stats = null;
+  /** @type {number | null} */
+  let previous = null;
+  /** @type {Map<number, number>} */
+  let runs = new Map();
   return points.map(({ at, values }) => {
     const [power, sun, observed, eligible, low] = values;
     const localDay = Math.floor((at + 19800000) / 86400000);
@@ -105,7 +122,8 @@ export function project(
     previous = at;
     const performance = checkOutput(at, values);
     if (curve?.commissioned) delete performance.simulation;
-    const name = (i) => site + "-" + String(i).padStart(2, "0");
+    const name = (/** @type {number} */ i) =>
+      site + "-" + String(i).padStart(2, "0");
     const sustained = [...runs]
       .filter(([, count]) => count >= 4)
       .map(([id]) => name(id));
@@ -130,6 +148,15 @@ export function project(
   });
 }
 
+/**
+ * @param {any} env
+ * @param {{ sites: string[] }} user
+ * @param {string} site
+ * @param {string} day
+ * @param {string} source "recorded" or "incoming"
+ * @param {number} [now]
+ * @returns {Promise<any>}
+ */
 export async function monitor(env, user, site, day, source, now = Date.now()) {
   check(user.sites.includes(site), 403, "Plant outside your assignment.");
   const definition = env.data.plants[site],

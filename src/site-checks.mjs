@@ -1,3 +1,4 @@
+// @ts-check
 // Plant-level indicators are separate from peer flags, diagnoses and work orders.
 // Input power is kW. Sun is the plane-of-array proxy in kW/m².
 // Learn one positive median slope from an explicitly earlier window.

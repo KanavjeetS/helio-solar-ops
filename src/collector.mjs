@@ -1,3 +1,4 @@
+// @ts-check
 // Local secure adapter only. No inbound samples are accepted by the hosted sandbox.
 import { createHmac, timingSafeEqual, createHash } from "node:crypto";
 import { check } from "./ontology.mjs";

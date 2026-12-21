@@ -372,7 +372,7 @@ function focusQueue() {
     box.scrollTop = Math.max(0, item.offsetTop - box.offsetTop - 10);
 }
 function render() {
-  const { user, summary: s, dates, threshold } = data;
+  const { user, dates, threshold } = data;
   const i = dates.indexOf(cfg.day);
   $("#header").innerHTML =
     `<div class="wrap bar"><div class="brand">${logo}Helio</div><nav class="nav" aria-label="Main navigation">
