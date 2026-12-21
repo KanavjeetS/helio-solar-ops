@@ -48,6 +48,6 @@ jobs:
         run: |
           python3 tools/issue.py "$RUNNER_TEMP/helio"
           docker run -d --name helio-ci -p 127.0.0.1:8787:8787 -v "$RUNNER_TEMP/helio/principals.json:/run/helio/principals.json:ro" --user "$(id -u):$(id -g)" -e DB_FILE=:memory: helio:ci
-          curl --retry 10 --retry-connrefused --fail http://127.0.0.1:8787/readyz
+          curl --retry 15 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:8787/readyz || { docker logs helio-ci; exit 1; }
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8787/api/view)" = "401"
           docker rm -f helio-ci
