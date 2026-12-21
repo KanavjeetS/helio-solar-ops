@@ -91,7 +91,11 @@ export function project(
   slope = null,
   curve = null,
 ) {
-  const checkOutput = screening(curve?.site === site ? curve : null, devices);
+  // src/derating.mjs is hash-pinned by docs/shadow.json, so it carries no
+  // JSDoc of its own; describe the screen's result here.
+  const checkOutput = /** @type {(at: number, values: any[]) => any} */ (
+    screening(curve?.site === site ? curve : null, devices)
+  );
   /** @type {any} */
   let plant = null;
   /** @type {any} */

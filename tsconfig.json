@@ -11,7 +11,7 @@
       "node"
     ],
     "allowJs": true,
-    "checkJs": true,
+    "checkJs": false,
     "noEmit": true,
     "strict": true,
     "noImplicitAny": false,

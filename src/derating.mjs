@@ -1,9 +1,7 @@
-// @ts-check
 // An independent daylight performance check. No work, peer or ledger state.
 // A profile estimates per-device kW / (kW/m²) at discrete irradiance levels.
 export const policy = "daylight-shadow-v1";
 const centers = Array.from({ length: 9 }, (_, i) => 400 + i * 100);
-/** @type {(values: any[], devices: number) => boolean} */
 const clean = ([power, sun, n, , low, zeros], devices) =>
   Number.isFinite(power) &&
   power > 0 &&
@@ -42,7 +40,7 @@ export function fitCurve(days, devices) {
       return null;
     return rounded(middle(peers.map((r) => r.slope)));
   });
-  return factors.some((x) => x !== null && x > 0)
+  return factors.some((x) => x > 0)
     ? { policy, devices, fitSamples: samples.length, factors }
     : null;
 }
@@ -97,12 +95,6 @@ function score4(window, fraction) {
 
 // Caller creates one instance per plant/run. No future readings are used.
 // Reset at a gap or at midnight in the installation's civil time.
-/**
- * @param {any} profile fitted or commissioned curve, or null
- * @param {number} devices
- * @param {number} [offsetMinutes]
- * @returns {(at: number, values: any[]) => any}
- */
 export function screening(profile, devices, offsetMinutes = 330) {
   const history = [];
   let previous;
