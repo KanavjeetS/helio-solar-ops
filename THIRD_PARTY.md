@@ -12,7 +12,7 @@
 
 The solar horizon is an AI-generated illustration. It does not depict either plant. The cover and link preview use that artwork. The walkthrough records the running dashboard. The [interval graphic](docs/intervals.svg) uses the Plant B threshold sets for the four quarter hours starting at 09:30 IST on 7 June 2020.
 
-Helio is an independent portfolio implementation. No open-source license is selected on the owner’s behalf for original application code. Choose one deliberately before offering that code for reuse. Keep upstream licenses and attribution intact.
+Helio is an independent portfolio implementation. Original application code is released under the MIT license in [LICENSE](LICENSE). That license does not cover the material above, which keeps its upstream licenses and attribution.
 
 ## Evaluation data
 
