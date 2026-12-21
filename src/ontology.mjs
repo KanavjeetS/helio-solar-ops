@@ -1,3 +1,4 @@
+// @ts-check
 import {
   MarkingEvaluator,
   ObjectSetQueryEngine,
@@ -193,6 +194,13 @@ export function graph(
   const policy = acl(user),
     objects = [],
     links = [];
+  /**
+   * @param {string} objectType
+   * @param {string} primaryKey
+   * @param {string} site
+   * @param {Record<string, any>} [properties]
+   * @returns {Record<string, any>}
+   */
   const add = (objectType, primaryKey, site, properties = {}) => {
     const obj = {
       objectType,

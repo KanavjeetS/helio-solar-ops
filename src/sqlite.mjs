@@ -1,3 +1,4 @@
+// @ts-check
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 

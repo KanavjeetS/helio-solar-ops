@@ -1,3 +1,4 @@
+// @ts-check
 // Static public demo only. A new instance per page, no server or shared ledger.
 import { handle } from "./api.mjs";
 export function session({ data, timeline }) {
