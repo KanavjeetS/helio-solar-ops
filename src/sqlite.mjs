@@ -1,4 +1,5 @@
 // @ts-check
+import { sqliteAudit } from "./sqlite-audit.mjs";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 
@@ -18,6 +19,7 @@ export function sqlite(path = ":memory:") {
   );
   return {
     db,
+    audit: sqliteAudit(db),
     prepare(sql) {
       const stmt = db.prepare(sql);
       return {

@@ -24,7 +24,7 @@ npm run evaluate:challenge
 npm start
 ```
 
-On Windows use `.venv\Scripts\Activate.ps1` and set variables in PowerShell with `$env:MODEL_URL="http://127.0.0.1:11435/intent"` and `$env:MODEL_NAME="Qwen2.5-1.5B-Instruct-Q4_K_M"`. The model listener binds only to loopback and processes requests serially. Keep it on a trusted host. The first CPU inference can be slow. The caller uses a 60-second timeout and falls back on failure.
+On Windows use `.venv\Scripts\Activate.ps1` and set variables in PowerShell with `$env:MODEL_URL="http://127.0.0.1:11435/intent"` and `$env:MODEL_NAME="Qwen2.5-1.5B-Instruct-Q4_K_M"`. The model listener binds only to loopback and processes requests serially. Keep it on a trusted host. The first CPU inference can be slow. The server gives inference five seconds including body reads by default; set `MODEL_TIMEOUT_MS` to an integer from 100 to 15000 for a measured deployment. Once four calls are in flight in a process/worker isolate, further requests use rules immediately rather than waiting in a queue. Server-side responses are streamed, limited to 16 KiB after decompression, and decoded as strict UTF-8. Capacity, provider failure, malformed outputs and the deadline never grant extra permissions; failed calls fall back to rules. These budgets bound the application’s own requests, not the provider’s internal work or cross-replica concurrency.
 
 The installer checks SHA-256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`. The local Qwen service uses a constrained one-token grammar. The eight letters A through H map to seven query choices and a decline. No generated explanation is displayed. Test results below were captured with this local route.
 

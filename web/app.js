@@ -667,12 +667,15 @@ function scenario() {
   <p>Previewing a threshold changes the charts and queue. Only the operating rule allows decisions.</p>${button("sensitivity", "Compare results side by side " + icon("arrow"), "textbtn")}`,
   );
 }
-async function ledger() {
-  const log = await api("ledger");
+async function ledger(cursor = null) {
+  const params = new URLSearchParams({ site: cfg.site ?? "all" });
+  if (cursor) params.set("cursor", cursor);
+  const log = await api("ledger?" + params);
   dialog(
     "Activity",
-    `<div class="cluster">${tag("Hash chain verified")}<small>All dates · assigned plants</small></div>
-  ${log.rows.map((r) => `<div class="item"><div class="between"><b>Plant ${r.site} · ${when(r.day)}</b>${tag(states[r.status])}</div><div>${esc(r.role)} · ${esc(r.action)} ${esc(r.outcome)}</div><p>${esc(r.note)}</p><small>${esc(r.at)} · #${r.seq} · ${r.hash.slice(0, 12)}</small>${button("goto", "View case", "textbtn", `data-ref="${esc(r.review)}"`)}</div>`).join("") || "<p>No actions yet. Select a flagged inverter and open its case to request an inspection.</p>"}`,
+    `<div class="cluster">${tag("Hash chain verified")}<small>All dates · ${cfg.site === "all" ? "assigned plants" : "Plant " + esc(cfg.site)}</small></div>
+  ${log.rows.map((r) => `<div class="item"><div class="between"><b>Plant ${r.site} · ${when(r.day)}</b>${tag(states[r.status])}</div><div>${esc(r.role)} · ${esc(r.action)} ${esc(r.outcome)}</div><p>${esc(r.note)}</p><small>${esc(r.at)} · #${r.seq} · ${r.hash.slice(0, 12)}</small>${button("goto", "View case", "textbtn", `data-ref="${esc(r.review)}"`)}</div>`).join("") || "<p>No actions yet. Select a flagged inverter and open its case to request an inspection.</p>"}
+  <div class="actions">${cursor ? button("activity", "Newest activity", "textbtn") : ""}${log.next ? button("older-activity", "Older activity", "textbtn", 'data-cursor="' + esc(log.next) + '"') : ""}</div>`,
   );
 }
 function about() {
@@ -812,6 +815,7 @@ document.addEventListener("click", async (e) => {
     if (k === "review") showCase();
     if (k === "about") about();
     if (k === "activity") await ledger();
+    if (k === "older-activity") await ledger(b.dataset.cursor);
     if (k === "scenario") scenario();
     if (k === "reset" || k === "apply") {
       panel.close();

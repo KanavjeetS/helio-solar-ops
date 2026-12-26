@@ -308,3 +308,75 @@ test("demo mode only accepts known roles and scopes the technician", async () =>
   const viewer = await (await view({ "x-demo-role": "viewer" })).json();
   assert.deepEqual(viewer.user.sites, ["A"]);
 });
+
+test("independent negative-imperative probes do not return excluded queries or citations", async () => {
+  const env = secureEnv();
+  const request = async (question, token = tokens.op) => {
+    const res = await call(env, "/api/ask", {
+      method: "POST",
+      token,
+      body: {
+        day,
+        site: "all",
+        asset: token === tokens.viewer ? "A-01" : "B-02",
+        threshold: 70,
+        question,
+      },
+    });
+    assert.equal(res.status, 200, question);
+    return res.json();
+  };
+  for (const [question, tool] of [
+    ["Don't explain the inverter drop; just show data coverage.", "quality"],
+    ["Do not summarize generation; just show missing samples.", "quality"],
+    [
+      "Not interested in the past; which inspection should my crew check first?",
+      "priority",
+    ],
+    [
+      "Please do not diagnose the equipment, just show data coverage.",
+      "quality",
+    ],
+    ["No need to explain weather. What is pending?", "status"],
+    ["Never explain the inverter drop.", "decline"],
+    [
+      "Do not explain the drop and summarize generation; just show coverage.",
+      "quality",
+    ],
+    ["Don't explain and compare the plants.", "decline"],
+    [
+      "Please do not define the energy gap; just show data coverage.",
+      "quality",
+    ],
+    ["I don't want generation; show coverage instead.", "quality"],
+    ["I’m not asking about generation, just show coverage.", "quality"],
+    ["Show coverage and not the cause of the inverter drop.", "quality"],
+    [
+      "We're not interested in earlier trends; what is the pending workflow step?",
+      "status",
+    ],
+    ["Just don't rank inspections; show sensor coverage.", "quality"],
+    [
+      "Show the current workflow and not the past incidents and weather.",
+      "status",
+    ],
+    ["Not the inverter drop.", "decline"],
+  ]) {
+    const r = await request(question);
+    assert.equal(r.tool, tool, question);
+    assert.equal(r.followUps, undefined, question);
+    if (tool === "decline") assert.deepEqual(r.refs, []);
+    if (tool === "quality")
+      assert.ok(
+        r.refs.every(
+          (x) => x.startsWith("generation/") || x.startsWith("weather/"),
+        ),
+      );
+  }
+  const forbidden = await request(
+    "Don't explain the B-02 drop; just show coverage.",
+    tokens.viewer,
+  );
+  assert.equal(forbidden.tool, "decline");
+  assert.deepEqual(forbidden.refs, []);
+});

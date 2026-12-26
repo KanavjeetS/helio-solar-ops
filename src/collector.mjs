@@ -135,7 +135,11 @@ export function collector(db, data, sites) {
       throw e;
     }
   }
+  const probe = db.prepare("SELECT site FROM intervals LIMIT 1");
   return {
+    ready: () => {
+      probe.get();
+    },
     receive,
     recent,
     sites: Object.fromEntries(

@@ -15,6 +15,7 @@ INCLUDE = (
     "tools/*.py", "tools/*.mjs", "model/*.py", "model/requirements.txt",
     "vendor/openfoundry/*.ts", "vendor/openfoundry/engine.mjs", "vendor/openfoundry/LICENSE",
     "vendor/openfoundry/NOTICE.md", "vendor/openfoundry/SHA256SUMS",
+    "tests/unit/*.mjs", "tests/test_ledger_query_work.py", "tests/paired-eval-cases.json", "tsconfig.json", "eslint.config.js",
     "tests/operator-cases.json", "tests/oracle.json", "docs/replay-report.json", "docs/evaluation.json",
     "docs/paraphrases.json", "docs/acceptance.json", "docs/acceptance-model.json", "docs/baseline.json",
     "docs/external.json", "docs/field-study.json", "docs/review-packet.json", "docs/stress.json",

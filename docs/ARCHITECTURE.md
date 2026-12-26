@@ -57,7 +57,9 @@ A request must carry the day, review key, current archive digest, 70% policy, ex
 
 **Atomicity.** Each plant stream has a primary key on plant and sequence and a second uniqueness constraint on plant and operation token. A writer calculates a proposed sequence from validated history. A competing writer can win only once. A lost race prompts a re-read and either replay of the same receipt or a 409 conflict. Contention on separate cases at the same plant can cause a conservative conflict. There is no multi-plant transaction.
 
-The Node service compares every ledger column to a previous verified copy for that store and plant. A changed row must pass a new digest check. Each read still verifies ordering and links and parses a fresh payload. The cache holds at most 10,000 rows per plant. Workers create a new store per request and receive no cross-request caching benefit. Reads remain linear in ledger size.
+**SQLite verification and cost.** On startup or after an unrecognized write, stream every row of each requested plant, verify its contiguous sequence, payload, predecessor and SHA-256, and remember only its sequence, digest and connection-local version tuple. The tuple uses SQLite’s `data_version` for commits by other connections, `total_changes()` for local writes, and `schema_version` for DDL. Verification and indexed projection share one read transaction. For app-owned writes, compare the observed verified tip under `BEGIN IMMEDIATE`, validate the new link, and check the stored row and one-change delta before publishing an incremental tip. Unrelated writes can conservatively trigger full re-verification. A known tip must still agree with the verified prefix after such a write. A restarted service has no trusted saved tip: use separately retained head digests when verifying recovery.
+
+The activity API seeks by site, event time and sequence and returns a bounded page, newest first. Graph, view and workflow reads use indexed site/day selections, so their cost after verification depends on matching-day events, not lifetime history. An explicit full export still costs O(n); selected dense days can also be large. The browser sandbox and Worker, which lack trusted SQLite connection versions, continue to verify complete assigned plant chains for each request. They do not receive SQLite performance guarantees.
 
 **Audit scope.** Each digest covers plant, sequence, hashed request key and exact serialized payload, including the preceding digest. Verify continuity before projecting any view. SQLite triggers reject ordinary edits and deletes. The Worker uses insert-only application paths. An administrator able to rewrite the database can rebuild the chain or truncate its tail. Archive signed checkpoints in separate storage for stronger guarantees.
 
@@ -66,12 +68,12 @@ The Node service compares every ledger column to a previous verified copy for th
 | Method and route | Input | Result |
 | --- | --- | --- |
 | GET `/healthz` | none | process liveness |
-| GET `/readyz` | none | replay and timeline source and policy agreement, plus database reads |
+| GET `/readyz` | none | matching replay/timeline identity plus one indexed row probe per plant (not a full integrity audit) |
 | GET `/api/monitor` | site, source (recorded or incoming), day for replay | permitted samples with counts, sustained flags and age for incoming data |
 | POST `/ingest/v1/interval` | machine signature and JSON per [collector contract](TELEMETRY.md) | secure Node only, returns new or duplicate receipt |
 | GET `/api/view` | day, site, threshold | scoped summary, seven-day series, curves, flags, reviews, privileges |
 | GET `/api/graph` | same filters | object set with markings and typed edges |
-| GET `/api/ledger` | principal grants | verified history for all assigned sites, private fields suppressed for viewers |
+| GET `/api/ledger` | site (default all assigned), limit 1–100 (default 50), optional opaque cursor | verified rows, next cursor or null; viewers never receive notes/actors; changed history returns 409 |
 | POST `/api/ask` | JSON with day, site, threshold, question and optional asset, signal or slots | tool, mode, answer, evidence keys |
 | POST `/api/decide` | JSON action envelope | sequence, review identifier, status and SHA-256 receipt |
 
@@ -85,7 +87,7 @@ These examples use loopback demo mode. Secure mode requires an Authorization bea
 
 ## Design choices
 
-1. **Relational ledger and object projection.** A bounded graph of 44 inverters fits in memory. Runtime cost grows with each plant’s event history. Introduce indexed review projections, periodically verified checkpoints and pagination before operating a large fleet.
+1. **Relational ledger and object projection.** A bounded graph of 44 inverters fits in memory. SQLite uses an indexed day projection and paged history. Validate dense days, cold verification, multiple writers and independent recovery checkpoints at expected site scale before commissioning.
 2. **Leave-one-out reference.** This is easier for an operator to challenge than an unexplained anomaly score. Plant-wide failure, differing inverter ratings, curtailment and correlated missing data need separate handling. Add normalized rated capacity, settlement meters, weather forecasts and grid restrictions before inferring causes.
 3. **Human approval.** Equipment commands and contractor dispatch are out of scope. A future integration needs an atomic outbox, remote idempotency, a reconciliation task and explicit site authorization.
 4. **Bounded model.** The LLM interprets a question. Server code validates the tool and calculates facts. This trades broad conversation for auditability. Adding another tool requires data scope, units, citations, errors and negative examples.

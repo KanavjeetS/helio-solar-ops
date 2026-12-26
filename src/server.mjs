@@ -1,8 +1,9 @@
 // @ts-check
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
+import { checkSnapshotPair } from "./api.mjs";
 import { listener } from "./http.mjs";
-import { collector } from "./collector.mjs";
+import { openFeed } from "./feed-storage.mjs";
 import { sqlite } from "./sqlite.mjs";
 import { storage } from "./ledger.mjs";
 import { principal } from "./ontology.mjs";
@@ -12,6 +13,7 @@ const snapshotFile = (name) =>
   JSON.parse(readFileSync(new URL("../data/" + name, import.meta.url), "utf8"));
 const timeline = snapshotFile("monitor.json");
 const data = snapshotFile("replay.json");
+checkSnapshotPair(data, timeline);
 
 const {
   MODE = "demo",
@@ -20,6 +22,7 @@ const {
   DB_FILE = "helio.sqlite",
   IDENTITIES,
   MODEL_URL,
+  MODEL_TIMEOUT_MS,
   MODEL_API,
   MODEL_NAME,
   MODEL_KEY,
@@ -57,14 +60,18 @@ for (const [route, name, type] of [
   });
 }
 const connection = sqlite(DB_FILE);
+if (process.env.FEED_DB_FILE && !process.env.FEED_KEYS)
+  throw Error("FEED_DB_FILE requires a configured secure collector");
 if (sandbox && process.env.FEED_KEYS)
   throw Error("The collector requires secure mode");
 const feed = process.env.FEED_KEYS
-  ? collector(
+  ? openFeed(
       connection.db,
+      DB_FILE,
+      process.env.FEED_DB_FILE,
       data,
       JSON.parse(readFileSync(process.env.FEED_KEYS, "utf8")),
-    )
+    ).feed
   : null;
 const env = {
   data,
@@ -72,10 +79,17 @@ const env = {
   files,
   sandbox,
   principals,
+  requireSnapshotPair: true,
   store: storage(connection),
   feed,
   model: MODEL_URL
-    ? { url: MODEL_URL, api: MODEL_API, model: MODEL_NAME, key: MODEL_KEY }
+    ? {
+        url: MODEL_URL,
+        api: MODEL_API,
+        model: MODEL_NAME,
+        key: MODEL_KEY,
+        timeoutMs: MODEL_TIMEOUT_MS,
+      }
     : null,
 };
 const server = createServer(listener(env));

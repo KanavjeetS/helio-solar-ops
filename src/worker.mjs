@@ -8,6 +8,7 @@ export default {
   fetch(request, env) {
     return handle(request, {
       files,
+      requireSnapshotPair: true,
       store: storage(env.DB),
       data,
       timeline,
@@ -18,6 +19,7 @@ export default {
             api: "compatible",
             model: env.MODEL_NAME,
             key: env.MODEL_KEY,
+            timeoutMs: env.MODEL_TIMEOUT_MS,
           }
         : null,
     });

@@ -26,6 +26,15 @@ jobs:
       - run: npm run evaluate
       - run: npm run evaluate:challenge
       - run: node tools/report.mjs
+      - name: Verify mixed telemetry and audit workload
+        if: runner.os == 'Linux'
+        run: node tools/mixed-load.mjs > mixed-ledger-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: runner.os == 'Linux'
+        with:
+          name: mixed-ledger-workload
+          path: mixed-ledger-receipt.json
+          retention-days: 14
       - name: Exercise the dashboard with disposable test data
         if: runner.os == 'Linux'
         run: |
@@ -33,21 +42,33 @@ jobs:
           python -m playwright install --with-deps chromium --only-shell
           python tests/browser_smoke.py
   container:
+    # A local image only: no registry login, package-write access or release tag.
     needs: replay
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
       - name: Rebuild a code-only checkout
         if: hashFiles('data/replay.json') == '' || hashFiles('data/monitor.json') == ''
         run: python3 tools/ingest.py
-      - run: docker build --pull -t helio:ci .
-      - name: Check secure startup
+      - run: node tools/verify.mjs
+      - name: Build disposable image using the repository Dockerfile
         run: |
-          python3 tools/issue.py "$RUNNER_TEMP/helio"
-          docker run -d --name helio-ci -p 127.0.0.1:8787:8787 -v "$RUNNER_TEMP/helio/principals.json:/run/helio/principals.json:ro" --user "$(id -u):$(id -g)" -e DB_FILE=:memory: helio:ci
-          curl --retry 15 --retry-all-errors --retry-delay 1 --fail http://127.0.0.1:8787/readyz || { docker logs helio-ci; exit 1; }
-          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8787/api/view)" = "401"
-          docker rm -f helio-ci
+          set -euo pipefail
+          docker pull node:24-bookworm-slim
+          base="$(docker image inspect node:24-bookworm-slim --format '{{index .RepoDigests 0}}')"
+          [[ "$base" =~ @sha256:[a-f0-9]{64}$ ]]
+          printf 'CI image build base: %s\n' "$base"
+          docker build --build-arg "HELIO_BASE=$base" -t helio:ci .
+      - name: Exercise isolated non-root image and restart
+        run: node tools/container-smoke.mjs
+      - name: Remove test image and any remaining test container
+        if: always()
+        run: |
+          for id in $(docker ps -aq --filter 'name=^/helio-ci-'); do
+            docker rm -fv "$id"
+          done
+          docker image rm helio:ci || true

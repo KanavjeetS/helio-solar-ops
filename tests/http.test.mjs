@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import test from "node:test";
 import assert from "node:assert/strict";
+import { signFrame } from "../src/collector.mjs";
 import { digest } from "../src/ledger.mjs";
 import { createServer } from "node:net";
 
@@ -14,6 +15,12 @@ test(
   async () => {
     const dir = mkdtempSync(join(tmpdir(), "helio-smoke-")),
       file = join(dir, "principals.json");
+    const feedKey = "a".repeat(64),
+      feedManifest = join(dir, "feed.json");
+    writeFileSync(
+      feedManifest,
+      JSON.stringify({ B: { key: feedKey, kind: "simulation" } }),
+    );
     const keys = [crypto.randomUUID(), crypto.randomUUID()];
     writeFileSync(
       file,
@@ -39,6 +46,8 @@ test(
         DB_FILE: join(dir, "smoke.sqlite"),
         IDENTITIES: file,
         MODEL_URL: "",
+        FEED_KEYS: feedManifest,
+        FEED_DB_FILE: join(dir, "feed.sqlite"),
       },
     });
     try {
@@ -70,6 +79,25 @@ test(
       const view = await (await api("/api/view")).json();
       assert.equal(view.user.role, "operator");
       const { day, source, threshold } = view;
+      const at = Math.floor(Date.now() / 900000) * 900000;
+      const raw = JSON.stringify({
+        plantId: "4136001",
+        at,
+        ac: { "B-02": 400 },
+        sun: 0.8,
+      });
+      const frame = () =>
+        fetch("http://127.0.0.1:" + port + "/ingest/v1/interval", {
+          method: "POST",
+          headers: signFrame(feedKey, "B", Date.now(), raw),
+          body: raw,
+        });
+      assert.equal((await frame()).status, 201);
+      const duplicate = await frame();
+      assert.equal(duplicate.status, 200);
+      assert.equal((await duplicate.json()).duplicate, true);
+      assert.equal((await api("/readyz")).status, 200);
+      assert.equal((await (await api("/api/ledger")).json()).rows.length, 0);
       const question = await (
         await api("/api/ask", 0, {
           day,
