@@ -1,5 +1,8 @@
 """Exercise the actual dashboard on a disposable ledger. See docs/RELEASE.md."""
 import os
+import hashlib
+import json
+import sqlite3
 import socket
 import subprocess
 import tempfile
@@ -8,6 +11,20 @@ import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+
+
+def seed_scoped_pages(path):
+    # This writes only the disposable fixture after the web server initialized
+    # its schema. Historical records sit on an unrelated day, not the live case.
+    compact = lambda obj: json.dumps(obj, separators=(",", ":"))
+    digest = lambda txt: hashlib.sha256(txt.encode()).hexdigest()
+    previous = "0" * 64
+    with sqlite3.connect(path) as db:
+        for seq in range(1, 54):
+            token = digest(f"A-seed-{seq}")
+            payload = compact(dict(previous=previous, at="2020-06-01T00:00:00.000Z", site="A", day="2020-06-06", role="operator", actor="fixture", action="request", status="pending", note="Private fixture note", assets=[], review="synthetic"))
+            previous = digest(compact(["A", seq, token, payload]))
+            db.execute("INSERT INTO events VALUES(?,?,?,?,?)", ("A", seq, token, payload, previous))
 
 
 def exercise(origin, out):
@@ -91,6 +108,14 @@ def exercise(origin, out):
         expect(page.locator("#detail h2")).to_contain_text("A-")
         expect(page.locator("#workspace")).not_to_contain_text("B-02")
         page.locator('header [data-do="activity"]').click()
+        expect(page.locator("dialog .item")).to_have_count(50)
+        expect(page.locator("dialog .item").first).to_contain_text("#53 ")
+        page.get_by_role("button", name="Older activity").click()
+        expect(page.locator("dialog .item")).to_have_count(3)
+        expect(page.locator("dialog .item").last).to_contain_text("#1 ")
+        expect(page.locator("dialog")).not_to_contain_text("Private fixture note")
+        page.get_by_role("button", name="Newest activity").click()
+        expect(page.locator("dialog .item").first).to_contain_text("#53 ")
         expect(page.locator("dialog")).not_to_contain_text("Verify the shared plant event.")
         page.keyboard.press("Escape")
         page.set_viewport_size({"width": 390, "height": 844})
@@ -121,6 +146,7 @@ if __name__ == "__main__":
                     time.sleep(0.1)
             else:
                 raise RuntimeError("No ready service")
+            seed_scoped_pages(env["DB_FILE"])
             exercise(url, os.getenv("HELIO_SCREENSHOT"))
         finally:
             child.terminate()

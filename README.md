@@ -18,6 +18,12 @@ The original alerts missed every 20% uniform drop in 153 controlled hours. A new
 | :---: | :---: | :---: | :---: |
 | **142,917** across 34 days | **44** across two plants | **65** for the full replay | **348** in the [test set](docs/acceptance.json) |
 
+### What has actually been checked
+
+- **Assistant correctness:** [Frozen 27-case operator-question regression](docs/PAIRED-EVALUATION.md) measures intent, units and exact evidence. Deterministic rules improved from 24/27 to 27/27 on this developer-authored packet; model benefit and human time savings are unproven.
+- **Scale and recovery:** [Ledger/collector evidence](docs/OPERATIONS-EVIDENCE.md) exercises 12,001 synthetic decisions, signed simulated frames and a verified SQLite restore. Production operator labels and external recovery guarantees are not assumed.
+- **Field validity:** historical generation and weather are real observations, but the source has no matched maintenance tickets. Screening flags are not confirmed failures; synthetic injections are not field precision or recall.
+
 ## The first decision
 
 At **09:30 IST on 7 June 2020**, B-02 reports zero AC power in daylight. The shift operator can see a drop. Establishing persistence takes four samples. At **10:15**, ten inverters are below the threshold. Only eight have been low in all four samples.

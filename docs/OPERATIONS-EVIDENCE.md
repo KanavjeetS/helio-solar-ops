@@ -1,0 +1,13 @@
+# Operations evidence and its limits
+
+Run from the repository root after installing the dev dependencies and rebuilding the pinned replay. No external account, customer data, inference key or live write is needed.
+
+| Claim | How to reproduce | What was observed |
+|---|---|---|
+| SQLite paginates without rescanning on normal reads | `node --test tests/unit/ledger-scale.test.mjs` then `python -m unittest discover -s tests` | The 10,001-row cold scan validates the whole history. Warm limit-3 pages select at most four records on one site; an unrelated day selects zero. Tied timestamps, exact retries, 409 on stale cursor and historical corruption remain covered. |
+| Isolation matters when the collector is active | `npm run load:mixed` | Same 12,001-row synthetic chain, 16 unique signed frames plus 16 duplicates, 20-row pages. Shared database rehashed 204,017 rows; dedicated telemetry rehashed 12,001, including cold start, while both projected 357. One Node 24.24.0 / SQLite 3.54.1 run had post-insert page p50/p95 of 65.58/80.84 ms shared and 0.58/1.43 ms separated. These are sequential same-host handler timings, not networked load SLOs. |
+| Restore matches a separately retained point | `node --test tests/recovery.test.mjs` | Read-only checker reproduces both site heads; a consistent SQLite backup matches its original checkpoint. A different, internally valid earlier history fails against that checkpoint. No claim of remote backup or independently signed attestation. |
+| Authenticated entry points and UI preserve behavior | `node --test tests/http.test.mjs`; `python tests/browser_smoke.py`; `python tests/public_smoke.py` | Actual local secure socket, signed simulated ingestion/duplicate receipt, scoped decisions; actual browser desktop/mobile, viewer redaction, activity pagination, read-only public demo. Browser tests require Playwright and a compatible Chromium. |
+| Optional model does not exhaust every operator request | `node --test tests/unit/planner-limits.test.mjs` | In-process provider streams cover byte cap, cancellation after headers, capacity rejection, slot reuse, invalid UTF-8 and schema failure. Mock transport behavior is **not** real-model accuracy nor distributed admission control. |
+
+**Boundaries.** The Node/SQLite optimization does not change the conservative full-history fallback on Worker/D1 and the browser demo. Cold or externally modified operations files still need a full verification; dense-day projections scale with that day's count. [Telemetry setup](TELEMETRY.md) is optional for a new collector database, not an automatic migration. Keep [restore checkpoints](RUNBOOK.md) in a separately controlled store. None of the evidence here demonstrates field-detected faults or reduced operating cost.

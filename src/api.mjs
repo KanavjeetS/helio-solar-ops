@@ -88,6 +88,7 @@ export async function handle(request, env) {
         await Promise.all(
           Object.keys(env.data.plants).map((site) => env.store.ready(site)),
         );
+        env.feed?.ready?.();
         return json({ ready: true });
       }
       const file = env.files.get(path);

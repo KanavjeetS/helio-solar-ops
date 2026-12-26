@@ -208,10 +208,9 @@ test(
     assert.equal(report.rules.n, packet.cases.length);
     assert.equal(report.pairs.length, packet.cases.length);
     assert.equal(report.rules.checks.http.passed, packet.cases.length);
-    // Known baseline misses may become passes; prior passes may not regress.
-    const baselineMisses = new Set(["status-2", "overlap-1", "overlap-3"]);
-    for (const p of report.pairs)
-      if (!baselineMisses.has(p.id)) assert.ok(p.rules.pass, p.id);
+    // The original 24/27 result is retained in docs/PAIRED-EVALUATION.md.
+    // All 27 fixed developer cases are now regressions, not a blind holdout.
+    for (const p of report.pairs) assert.ok(p.rules.pass, p.id);
     assert.equal(report.configuredModel, null);
     assert.equal(report.comparison, null);
     assert.match(report.modelStatus, /not measured/);

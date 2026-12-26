@@ -28,6 +28,7 @@
     "evaluate:shadow": "node tools/shadow.mjs",
     "evaluate:pvdaq": "python tools/pvdaq.py",
     "study": "node tools/field-study.mjs",
+    "load:mixed": "node tools/mixed-load.mjs",
     "load:local": "node tools/load.mjs",
     "drafts": "node src/handoff.mjs --plan",
     "build": "node tools/showcase.mjs",

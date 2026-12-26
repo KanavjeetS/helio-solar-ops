@@ -91,6 +91,10 @@ queries. Subsequent fixes should be tested on held-out prompts as well as this
 frozen regression packet. This result must not be replaced with later results;
 record new runs separately with exact runtime hashes.
 
+### Post-fix regression (same frozen packet)
+
+After the intent-routing change in `638ec2d`, all **27/27** rules-only cases passed every task check, including exact relevant references. The packet and snapshots did not change. This closes the three known defects without proving detection accuracy, unrelated language coverage, or an advantage from adding a model. The integration test now requires all 27. Exact source hashes, runtime, and per-case responses are available in the JSON emitted by the command above.
+
 ## Independent holdout preregistration and handoff
 
 1. Before finalizing the candidate, have a curator outside the implementation
