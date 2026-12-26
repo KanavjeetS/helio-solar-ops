@@ -65,10 +65,16 @@ test("an adjudication packet requires all unique records and unknowns suppress f
       return run("field-study", file);
     };
     const all = JSON.parse(verify().stdout);
-    assert.equal(all.fieldPrecision, 1);
-    assert.ok(Math.abs(all.fieldRecall - 166 / 1632) < 1e-9);
+    assert.equal(all.fieldPrecision, null);
+    assert.equal(all.fieldRecall, null);
+    assert.equal(all.provenance.independentlyAuthenticated, false);
+    assert.equal(all.provenance.distinctEvidenceIds, 1);
+    assert.equal(all.unverifiedLabelEstimate.precision, 1);
+    assert.ok(Math.abs(all.unverifiedLabelEstimate.recall - 166 / 1632) < 1e-9);
     rows[0].label = "unknown";
-    assert.equal(JSON.parse(verify().stdout).fieldPrecision, null);
+    const incomplete = JSON.parse(verify().stdout);
+    assert.equal(incomplete.fieldPrecision, null);
+    assert.equal(incomplete.unverifiedLabelEstimate, undefined);
     rows[0] = rows[1];
     assert.notEqual(verify().status, 0);
   } finally {

@@ -128,15 +128,29 @@ if (arg === "--packet") {
       weighted[key] +=
         strata[item.stratum].length / Math.min(strata[item.stratum].length, 24);
     }
+    const distinctEvidenceIds = new Set(rows.map((r) => r.evidenceId)).size;
+    report.provenance = {
+      independentlyAuthenticated: false,
+      distinctEvidenceIds,
+      repeatedReferences: rows.length - distinctEvidenceIds,
+      scope: "Identifiers supplied by caller; no underlying records inspected.",
+    };
     report.tally = tally;
     report.adjudication = tally.unknown
       ? "incomplete"
       : "labels supplied, provenance needs audit";
+    // Syntactic evidence IDs cannot establish record existence, identity,
+    // reviewer independence or that a clear label has affirmative evidence.
+    // Keep these estimates separate from verified field performance, even
+    // when a caller supplies a complete label packet.
     if (!tally.unknown) {
       const { tp, fp, fn } = weighted;
       report.weightedCounts = weighted;
-      report.fieldPrecision = tp + fp ? tp / (tp + fp) : null;
-      report.fieldRecall = tp + fn ? tp / (tp + fn) : null;
+      report.unverifiedLabelEstimate = {
+        precision: tp + fp ? tp / (tp + fp) : null,
+        recall: tp + fn ? tp / (tp + fn) : null,
+        provenance: "not independently authenticated",
+      };
     }
   }
   console.log(JSON.stringify(report, null, 2));

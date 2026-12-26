@@ -33,15 +33,28 @@ const topics = {
 // Only intent selection uses these spans: time, safety, entity and access
 // checks continue to inspect the complete original question.
 function positiveRequests(question) {
-  return question
-    .split(/\b(?:and|also|then|plus)\b|[?!.;]+/)
-    .map((part) =>
-      part
+  const excluded =
+    /^(?:please\s+)?(?:do not|don['’]t|never|no need (?:to|for)|not interested in|not asking (?:for|about)|i (?:do not|don['’]t) (?:want|need|care about))\b/;
+  const clauses = [];
+  // A new sentence or an explicit change of request ends the exclusion.
+  // With "don't explain and compare", the scope of that conjunction is
+  // ambiguous. Conservatively omit the conjunction, rather than volunteering
+  // a result that may also have been explicitly excluded.
+  const groups = question.split(
+    /[?!.;]+|,\s*(?=(?:just|only|instead|rather|please|(?:can|could|would) you)\b)|\b(?:but|and|then)\s+(?=(?:just|only|instead|rather|please)\b)/,
+  );
+  for (const group of groups) {
+    for (const part of group.split(/\b(?:and|also|then|plus)\b/)) {
+      const clause = part
         .replace(/\b(?:before|after)\s+(?!on\b)[^,]*/g, " ")
         .replace(/(?:,\s*|\bbut\s+)not\s+[^,]*/g, " ")
-        .trim(),
-    )
-    .filter(Boolean);
+        .trim();
+      // A negative interrogative ("didn't ...?") is not a negative imperative.
+      if (excluded.test(clause)) break;
+      if (clause) clauses.push(clause);
+    }
+  }
+  return clauses;
 }
 function matchedIntents(part) {
   return Object.keys(topics).filter((t) => topics[t].test(part));
@@ -320,15 +333,18 @@ export async function ask(
       (input.site && input.site !== "all" && input.site !== explicitSite))
   )
     return stop(info);
+  const requestedText = positiveRequests(normalized).join(" ");
+  if (!requestedText) return stop(info);
   if (
     /\b(?:define|meaning of|what (?:does|is) (?:the |an? )?(?:energy|peer) gap.*mean)\b/.test(
-      normalized,
+      requestedText,
     )
   )
     return stop(
       "The estimated gap is the peer energy estimate minus observed energy during flagged intervals. It cannot establish a physical fault or recoverable energy.",
     );
-  if (energyRequest(normalized)) return energy(data, user, input, span);
+  if (energyRequest(requestedText) && energyRequest(normalized))
+    return energy(data, user, input, span);
   if (span.days.length > 1) {
     if (
       !topics.history.test(normalized) ||
