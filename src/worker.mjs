@@ -8,6 +8,7 @@ export default {
   fetch(request, env) {
     return handle(request, {
       files,
+      requireSnapshotPair: true,
       store: storage(env.DB),
       data,
       timeline,

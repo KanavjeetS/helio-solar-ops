@@ -1,6 +1,7 @@
 // @ts-check
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
+import { checkSnapshotPair } from "./api.mjs";
 import { listener } from "./http.mjs";
 import { collector } from "./collector.mjs";
 import { sqlite } from "./sqlite.mjs";
@@ -12,6 +13,7 @@ const snapshotFile = (name) =>
   JSON.parse(readFileSync(new URL("../data/" + name, import.meta.url), "utf8"));
 const timeline = snapshotFile("monitor.json");
 const data = snapshotFile("replay.json");
+checkSnapshotPair(data, timeline);
 
 const {
   MODE = "demo",
@@ -72,6 +74,7 @@ const env = {
   files,
   sandbox,
   principals,
+  requireSnapshotPair: true,
   store: storage(connection),
   feed,
   model: MODEL_URL

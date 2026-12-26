@@ -8,7 +8,7 @@ import {
   graph,
   snapshot,
 } from "./ontology.mjs";
-import { history, change, digest } from "./ledger.mjs";
+import { dayHistory, ledgerPage, sitesFor, change, digest } from "./ledger.mjs";
 import { monitor, intervalAnswer } from "./monitor.mjs";
 import { ask } from "./assistant.mjs";
 
@@ -57,12 +57,27 @@ export async function identify(request, env) {
   check(entry, 401, "Invalid or expired access token.");
   return principal(entry.id, entry.role, entry.sites);
 }
+export function checkSnapshotPair(data, timeline) {
+  check(
+    timeline &&
+      data &&
+      typeof data.source === "string" &&
+      typeof data.policy === "string" &&
+      timeline.source === data.source &&
+      timeline.policy === data.policy,
+    503,
+    "Snapshot unavailable",
+  );
+}
 export async function handle(request, env) {
   try {
     const url = new URL(request.url),
       path = url.pathname;
+    if (request.method === "GET" && path === "/healthz")
+      return json({ ok: true });
+    if (env.requireSnapshotPair || env.timeline)
+      checkSnapshotPair(env.data, env.timeline);
     if (request.method === "GET") {
-      if (path === "/healthz") return json({ ok: true });
       if (path === "/readyz") {
         check(
           env.timeline?.source === env.data.source &&
@@ -71,7 +86,7 @@ export async function handle(request, env) {
           "Snapshot unavailable",
         );
         await Promise.all(
-          Object.keys(env.data.plants).map((site) => env.store.rows(site)),
+          Object.keys(env.data.plants).map((site) => env.store.ready(site)),
         );
         return json({ ready: true });
       }
@@ -117,46 +132,54 @@ export async function handle(request, env) {
         return json(
           await monitor(env, user, site, day, q.get("source") ?? "recorded"),
         );
-      const events = await history(env.store, user);
+      if (
+        path !== "/api/view" &&
+        path !== "/api/graph" &&
+        path !== "/api/ledger"
+      )
+        throw new DomainError(404, "Unknown endpoint");
+      sitesFor(user, site);
+      if (path === "/api/ledger") {
+        const { rows: page, next } = await ledgerPage(env.store, user, site, q);
+        const rows = page.map(
+          ({
+            day,
+            review,
+            action,
+            site,
+            status,
+            at,
+            hash,
+            seq,
+            previous,
+            role,
+            outcome,
+            note,
+            actor,
+            assets,
+          }) => ({
+            day,
+            review,
+            action,
+            site,
+            status,
+            at,
+            hash,
+            seq,
+            previous,
+            role,
+            outcome,
+            assets,
+            ...(user.role === "viewer" ? {} : { actor, note }),
+          }),
+        );
+        return json({ verified: true, rows, next });
+      }
+      check(Object.hasOwn(data.days, day), 400, "Unknown replay date");
+      check([50, 70, 85].includes(threshold), 400, "Unapproved scenario");
+      const events = await dayHistory(env.store, user, site, day);
       if (path === "/api/graph")
         return json(graph(data, user, day, events, threshold, site));
-      if (path === "/api/ledger") {
-        const rows = events
-          .map(
-            ({
-              day,
-              review,
-              action,
-              site,
-              status,
-              at,
-              hash,
-              seq,
-              previous,
-              role,
-              outcome,
-              note,
-              actor,
-              assets,
-            }) => ({
-              day,
-              review,
-              action,
-              site,
-              status,
-              at,
-              hash,
-              seq,
-              previous,
-              role,
-              outcome,
-              assets,
-              ...(user.role === "viewer" ? {} : { actor, note }),
-            }),
-          )
-          .sort((a, b) => b.at.localeCompare(a.at));
-        return json({ verified: true, rows });
-      }
       if (path === "/api/view") {
         const state = snapshot(data, user, day, events, threshold, site);
         const trend = dates
@@ -255,7 +278,8 @@ export async function handle(request, env) {
           await ask(
             data,
             user,
-            await history(env.store, user),
+            (resolvedDay) =>
+              dayHistory(env.store, user, body.site ?? "all", resolvedDay),
             body,
             env.model,
           ),

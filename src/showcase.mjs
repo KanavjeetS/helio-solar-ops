@@ -18,7 +18,14 @@ export function session({ data, timeline }) {
       records.push({ ...row });
     },
   };
-  const env = { data, timeline, sandbox: true, files: new Map(), store };
+  const env = {
+    data,
+    timeline,
+    sandbox: true,
+    requireSnapshotPair: true,
+    files: new Map(),
+    store,
+  };
   return (path, options) => {
     const url = new URL(path, "https://helio.invalid");
     if (

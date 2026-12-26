@@ -277,6 +277,7 @@ export async function ask(
     input.question = normalized + " last 7 days";
   }
   if (input.question.trim().length < 3) return stop(info);
+  if (typeof events === "function") events = await events(input.day);
   const primary = await lookup(data, user, events, input, config, call);
   if (primary.tool === "decline") return primary;
   const q = input.question.toLowerCase();
