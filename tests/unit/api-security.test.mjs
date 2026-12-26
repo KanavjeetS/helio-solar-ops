@@ -349,6 +349,18 @@ test("independent negative-imperative probes do not return excluded queries or c
       "quality",
     ],
     ["I don't want generation; show coverage instead.", "quality"],
+    ["I’m not asking about generation, just show coverage.", "quality"],
+    ["Show coverage and not the cause of the inverter drop.", "quality"],
+    [
+      "We're not interested in earlier trends; what is the pending workflow step?",
+      "status",
+    ],
+    ["Just don't rank inspections; show sensor coverage.", "quality"],
+    [
+      "Show the current workflow and not the past incidents and weather.",
+      "status",
+    ],
+    ["Not the inverter drop.", "decline"],
   ]) {
     const r = await request(question);
     assert.equal(r.tool, tool, question);

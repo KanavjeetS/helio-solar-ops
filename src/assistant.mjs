@@ -33,8 +33,13 @@ const topics = {
 // Only intent selection uses these spans: time, safety, entity and access
 // checks continue to inspect the complete original question.
 function positiveRequests(question) {
+  // Clause-leading exclusions take precedence over topic vocabulary. This
+  // covers negative commands, direct negation after conjunctions, and
+  // first-person statements of what the operator does not want. Treat an
+  // uncertain exclusion as excluded (e.g. "not only" is not a safe request
+  // boundary); negative *questions* such as "didn't A-01 flag?" remain reads.
   const excluded =
-    /^(?:please\s+)?(?:do not|don['’]t|never|no need (?:to|for)|not interested in|not asking (?:for|about)|i (?:do not|don['’]t) (?:want|need|care about))\b/;
+    /^(?:(?:please|just|rather)\s+)*(?:do not|don['’]t|never|not|no need (?:to|for)|(?:i|we) (?:do not|don['’]t|would not|wouldn['’]t) (?:want|need|care|ask|request|like)|(?:i am|i['’]m|we are|we['’]re) not)\b/;
   const clauses = [];
   // A new sentence or an explicit change of request ends the exclusion.
   // With "don't explain and compare", the scope of that conjunction is
