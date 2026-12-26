@@ -16,7 +16,7 @@ const tools = {
 };
 const topics = {
   history:
-    /history|recur|previous|last week|last (?:seven|7) days|past|repeat|trend|again|how often|before/,
+    /history|recur|previous|last week|last (?:seven|7) days|past|prior (?:pattern|incidents?|days?)|repeat|trend|again|how often|\bbefore(?=\s*(?:[?.!;]|$|on\b))/,
   sensitivity: /threshold|what if|sensitivity|stricter|looser|50%|85%/,
   quality:
     /miss(?:ing|ed)?\b|observations|complete\b|quality|readings|coverage|source|reliable|completeness|trust|gaps? in (the )?data/,
@@ -29,6 +29,23 @@ const topics = {
   explain:
     /why|happen|explain|weather|sun|irradian|peer|fault|anomaly|underperform|output|flag|drop|diagnos|cause|evidence|inverter|deviation/,
 };
+// A keyword inside a purpose/sequence clause is not a second request.
+// Only intent selection uses these spans: time, safety, entity and access
+// checks continue to inspect the complete original question.
+function positiveRequests(question) {
+  return question
+    .split(/\b(?:and|also|then|plus)\b|[?!.;]+/)
+    .map((part) =>
+      part
+        .replace(/\b(?:before|after)\s+(?!on\b)[^,]*/g, " ")
+        .replace(/(?:,\s*|\bbut\s+)not\s+[^,]*/g, " ")
+        .trim(),
+    )
+    .filter(Boolean);
+}
+function matchedIntents(part) {
+  return Object.keys(topics).filter((t) => topics[t].test(part));
+}
 const schema = {
   type: "object",
   properties: { tool: { type: "string", enum: Object.keys(tools) } },
@@ -280,17 +297,18 @@ export async function ask(
   if (typeof events === "function") events = await events(input.day);
   const primary = await lookup(data, user, events, input, config, call);
   if (primary.tool === "decline") return primary;
-  const q = input.question.toLowerCase();
-  if (!/\b(and|also|then|plus)\b|\?\s+\w/.test(q)) return primary;
-  // Expand only independently supported follow-ups, using the identical authority and date.
+  const clauses = positiveRequests(input.question);
+  if (clauses.length < 2) return primary;
+  // At most one main intent per requested clause. Reusing every incidental
+  // noun in a compound question used to add unrequested facts/citations.
   const tasks = [
-    "history",
-    "quality",
-    "sensitivity",
-    "status",
-    "priority",
-    "explain",
-  ].filter((t) => t !== primary.tool && topics[t].test(q));
+    ...new Set(
+      clauses
+        .map((c) => matchedIntents(c)[0])
+        .filter((t) => t && t !== primary.tool),
+    ),
+  ];
+  if (!tasks.length) return primary;
   const follow = [];
   for (const t of tasks.slice(0, 2)) {
     const extra = await lookup(data, user, events, input, null, null, t);
@@ -351,9 +369,7 @@ async function lookup(data, user, events, input, config, call, force) {
     requested ??
     state.signals.find((x) => !sites.length || x.site === sites[0])?.asset ??
     state.readings.find((x) => !sites.length || x.site === sites[0]).asset;
-  const candidates = Object.keys(topics).filter((t) =>
-    topics[t].test(question),
-  );
+  const candidates = matchedIntents(positiveRequests(question).join(" "));
   if (
     !candidates.length &&
     !ids.length &&
