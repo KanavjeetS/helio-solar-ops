@@ -1,4 +1,5 @@
-FROM node:24-bookworm-slim
+ARG HELIO_BASE=node:24-bookworm-slim
+FROM ${HELIO_BASE}
 WORKDIR /srv/helio
 RUN mkdir /state && chown node:node /state
 COPY --chown=node:node src ./src
